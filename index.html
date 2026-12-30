@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AA-EUEN · 免费看券、用户活跃度与长期收益</title>
+<meta name="description" content="从随机发券实验到长期策略价值，研究用户活跃度、广告体验和会员权益之间的动态反馈。">
+<style>:root{--nav:#122c40;--ink:#122e42;--mute:#577082;--line:#dce5e9;--teal:#08796a;--sw:276px}
+*{box-sizing:border-box}html{scroll-padding-top:88px}body{margin:0;font:16px/1.86 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;background:#fbfcfd;color:#324b5c}
+[hidden]{display:none!important}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:transparent;border:none}button:focus-visible,a:focus-visible,summary:focus-visible,.tbl:focus-visible{outline:3px solid #e9a85b;outline-offset:2px}button:hover{color:var(--teal)}.skip{position:fixed;top:-80px;left:10px;background:white;padding:5px 14px;z-index:10}.skip:focus{top:10px}
+aside{position:fixed;inset:0 auto 0 0;width:var(--sw);z-index:5;color:#d3e1eb;background:var(--nav);display:flex;flex-direction:column;line-height:1.5}
+.brand,.brand a,.search,.group summary,.sidefoot,header,.tools,.tools button,.eyebrow,.charthead,.legend,.checktop,.calc,.end{display:flex;align-items:center}
+.brand{padding:30px 23px 24px;justify-content:space-between}.brand a{gap:12px;color:white;font-weight:740;line-height:1.1;font-size:23px;letter-spacing:.3px;text-decoration:none}.brand small{display:block;font-size:9px;letter-spacing:2px;color:#9cbccc;margin-top:7px}
+.search{margin:0 18px 18px;padding:0 11px;gap:8px;border:1px solid #41586b;background:#20394d;border-radius:8px;color:#b1c5d4;min-height:43px}.search:focus-within{border-color:#7dd6c1}.search input{color:white;background:transparent;width:100%;min-width:0;border:0;font-size:13px;outline:0}.search input::placeholder{color:#b0c5d4}kbd{font:12px monospace;border:1px solid #536779;border-radius:4px;padding:2px 5px}
+nav,#matches{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#45637a transparent;padding:0 14px 25px}.group{padding:5px 0;border-top:1px solid #ffffff12}.group summary{list-style:none;gap:10px;padding:10px 11px;font-size:15px;font-weight:620;color:#edf4f9}.group summary::-webkit-details-marker{display:none}.group summary i{font:12px monospace;color:#89b9c1}.group summary b{margin-left:auto;width:7px;height:7px;border-right:1.6px solid #a9bfce;border-bottom:1.6px solid #a9bfce;transform:rotate(-45deg)}.group[open] summary b{transform:rotate(45deg)}
+.group a,#matches a{display:block;padding:8px 11px 8px 36px;color:#b9cedc;font-size:13.5px;border-radius:6px;text-decoration:none;margin:2px 0;position:relative}.group a:hover,#matches a:hover,summary:hover{background:#ffffff0d}.group a.active{color:#c1f7e8;background:#284a5e;font-weight:600}.group a.active:before{content:'';position:absolute;left:13px;top:10px;bottom:10px;width:3px;border-radius:2px;background:#84dfc6}#matches a{padding:12px;color:#b7f2e1}#matches small{display:block;color:#bcd1db;overflow-wrap:anywhere;margin-top:4px}#matches p{font-size:13px;margin:8px}
+.sidefoot{border-top:1px solid #ffffff19;padding:15px 24px 21px;justify-content:space-between;flex-wrap:wrap;color:#afc7d7;font-size:12px}.sidefoot strong{color:#8ce1cd}.sidefoot div{width:100%;height:3px;background:#355466;margin-top:9px}.sidefoot i{display:block;background:#85dac3;height:100%;width:0}
+.page{margin-left:var(--sw)}header{position:sticky;top:0;background:#ffffffef;backdrop-filter:blur(14px);height:60px;padding:0 4vw;border-bottom:1px solid var(--line);z-index:3;gap:14px;font-size:13px;color:var(--mute)}header span{font-weight:700}header em{color:#b2c5d1}header b{color:var(--ink);font-weight:550}.tools{margin-left:auto;gap:19px}.tools a{color:var(--mute)}.tools button{gap:7px;border:1px solid var(--line);padding:4px 11px;border-radius:7px}#menu,#close,.wide{display:none}#shade{position:fixed;inset:0;background:#102a3ea1;z-index:4}
+main{width:min(88%,952px);margin:auto;padding:clamp(30px,4vw,62px) 0 65px}
+h1,h2,h3,b,strong{color:var(--ink)}h1,h2,h3{line-height:1.4;letter-spacing:-.025em;margin:0 0 20px}h1{font-size:clamp(30px,3.45vw,49px);line-height:1.32;font-weight:790;margin:16px 0 13px;letter-spacing:-.035em;text-wrap:balance}h1 span{color:var(--teal)}h2{font-size:clamp(23px,2.1vw,30px)}h3{font-size:20px;margin:32px 0 10px}p{margin:14px 0}.lead{font-size:17px;color:#486578;max-width:46em;margin-top:0}
+.eyebrow,.chapter,.charthead small{font:bold 11px/1.5 system-ui,sans-serif;letter-spacing:1.9px;color:var(--teal);gap:10px}.chapter{font-size:13px;margin:5px 0 13px}.eyebrow i{width:23px;height:2px;background:#279982}.eyebrow span{letter-spacing:.5px;background:#e2f4ee;padding:3px 9px;border-radius:5px}
+section+section{margin-top:46px;padding-top:38px;border-top:1px solid var(--line)}#road{margin-top:36px;padding:0;border:0}#road h2{font-size:23px}
+figure{margin:24px 0;border:1px solid #d6e3e8;border-radius:17px;background:#fff;box-shadow:0 5px 20px #15394c06;overflow:hidden}.chart{padding:24px 28px 15px;margin-top:28px}.charthead{justify-content:space-between;gap:10px;flex-wrap:wrap}.charthead h2{font-size:22px;margin:5px 0}.charthead small{color:#996019;letter-spacing:1px}.seg{background:#eff4f6;border-radius:9px;display:flex;padding:4px;gap:3px;font-size:13px}.seg button{padding:5px 16px;border-radius:6px;font-weight:600}.seg button[aria-pressed=true]{background:#153a50;color:white;box-shadow:0 2px 4px #112e4124}
+.plot{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,27%);align-items:center;gap:4%;margin:17px 0 12px}.plot svg{width:100%;display:block;max-height:244px}.legend{font-size:13px;gap:16px;line-height:1.4;margin-bottom:5px}.legend small{margin-left:auto;font-size:12px;color:var(--mute)}.legend span:before{display:inline-block;content:'';width:9px;height:9px;border-radius:50%;background:#3862af;margin-right:6px}.legend span+span:before{background:#098371}
+.choice{background:#edf7f4;border-radius:11px;padding:21px;color:#1b675d}.choice strong{display:block;font-size:30px;line-height:1.25;margin:10px 0 4px}.choice div{font-size:15px;font-weight:650}.choice p{font-size:13px;color:#466861;margin:12px 0 0;border-top:1px solid #cee6de;padding-top:12px;line-height:1.7}.chart figcaption{border-top:1px solid #e6edef;margin-top:16px;padding-top:12px;font-size:12px;color:var(--mute)}
+.route{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.route a{background:white;border:1px solid var(--line);padding:17px;border-radius:12px;text-decoration:none;position:relative}.route a:hover{border-color:#63b49f;background:#f1faf7}.route a:after{content:"↗";position:absolute;right:14px;top:10px;color:#689b99}.route b{display:block;color:var(--teal);font:600 13px monospace;margin-bottom:10px}.route span{display:block;color:var(--mute);font-size:13px}
+.hy{display:grid;grid-template-columns:auto 1fr;margin:18px 0}.hy dt,.hy dd{border-top:1px solid var(--line);padding:15px 0;margin:0}.hy dt{font-weight:650;color:#126c65;padding-right:26px}.call{background:#eaf6f2;border-left:3px solid #27947f;border-radius:0 9px 9px 0;padding:17px 22px;color:#224e4c;margin-top:24px}
+.tbl{overflow:auto;background:white;border:1px solid var(--line);border-radius:11px;margin:17px 0 21px}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.65;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:12px 15px;min-width:90px}th{background:#eaf0f4;color:#314f65;white-space:nowrap}td{border-top:1px solid #e2eaef}td:first-child{font-weight:550;color:#254458}tr:hover td{background:#f2f9f8}td b{color:var(--teal)}.rate{font-size:13px;color:#0a8470;white-space:nowrap;letter-spacing:1px}
+.demo,.pending{font-size:13px;color:#90550c;font-weight:600;margin:24px 0 7px}.pending{color:var(--mute)}.demo+.tbl,.pending+.tbl{margin-top:0}.eq{overflow:auto;border-radius:9px;margin:14px 0;padding:18px;background:#f0f5f8;color:#1c4159;font-size:19px}.eq math{min-width:max-content;margin:0 auto}.diagram{text-align:center;padding:23px 8px 17px}.diagram figcaption{font-weight:650;color:var(--ink)}.diagram footer,.end,.checktop small,.refs small{font-size:13px;color:var(--mute)}.scroll{overflow:auto;margin:18px 0}.diagram svg{display:block;width:100%;min-width:368px;max-width:525px;margin:auto}.g0 svg{max-width:325px;min-width:245px}.g2 svg{min-width:396px}.node{cursor:pointer}.node[aria-pressed=true] path,.node:focus path{stroke:#ef983f;stroke-width:2.5}.dim{opacity:.14}.lit path{stroke:#078477;stroke-width:2}.lit polygon{fill:#078477;stroke:#078477}
+.calc,.checktop{gap:12px;flex-wrap:wrap;font-size:14px}.calc{background:#fff5e6;padding:14px 18px;border-radius:10px;color:#815319}.calc input{width:100px;border-radius:5px;border:1px solid #d6b583;padding:4px 9px}.calc output{margin-left:auto;font-size:20px;font-weight:700}.checktop{justify-content:space-between;color:var(--teal)}.checks{margin:12px 0;background:white;border:1px solid var(--line);border-radius:10px;padding:0 16px}.checks label{display:flex;align-items:baseline;gap:10px;cursor:pointer;padding:12px 0;font-size:15px}.checks label+label{border-top:1px solid var(--line)}.checks input{accent-color:var(--teal);width:16px;height:16px;flex:none;margin:0;align-self:center}.refs{padding-left:23px}.refs li{padding:10px 0}.refs small{display:block}.end{justify-content:space-between;margin-top:40px}
+@media(max-width:1120px){:root{--sw:246px}main{width:90%}.route{grid-template-columns:1fr 1fr}.choice{padding:15px}.plot{gap:16px}.chart{padding:20px}.seg button{padding:5px 10px}}
+@media(max-width:900px){.page{margin-left:0}aside{width:min(310px,88vw);visibility:hidden;transform:translateX(-101%)}body.open aside{visibility:visible;transform:none}body.open{overflow:hidden}#menu,#close{display:block;font-size:21px;padding:0 5px}header{gap:12px;height:54px}h1{font-size:clamp(29px,4vw,36px)}}
+@media(max-width:680px){.plot{display:block}.choice{margin-top:14px;display:flex;gap:5px 12px;align-items:center;flex-wrap:wrap}.choice strong{font-size:21px;margin:0}.choice div{font-size:14px}.choice p{width:100%;margin:3px 0 0;padding-top:7px}.chart{padding:15px}.charthead h2{font-size:20px}.legend{font-size:12px;gap:8px}.legend small{font-size:10px}.hy{display:block}.hy dt{padding-bottom:0}.hy dd{border:none;padding-top:5px}.route{gap:9px}.route a{padding:12px}.lead,body{font-size:15px}.tools{gap:10px}.tools button{padding:3px 7px}.tools svg,header span,header em{display:none}section+section{margin-top:32px;padding-top:28px}th,td{padding:10px 12px;min-width:105px}td:first-child{min-width:94px}.call{padding:14px}.chart figcaption{font-size:11px}.eq{font-size:17px}.calc output{margin:0}.route span{font-size:12px}}
+@media print{aside,header,.seg,.skip,.diagram footer,#shade{display:none!important}.page{margin:0}main{width:100%;padding:0}body{background:white;font-size:11pt}table{font-size:9pt}.dim{opacity:1}.tbl,.scroll,.eq{overflow:visible}th,td{min-width:0;padding:6px}th{white-space:normal}figure,tr,.call,.eq,.route,.tbl{break-inside:avoid}h2,h3,.chapter,.demo,.pending{break-after:avoid}.diagram svg{max-height:65vh}.route{grid-template-columns:repeat(4,1fr)}*{print-color-adjust:exact}section+section{padding-top:16px;margin-top:20px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">跳至正文</a>
+<div id="shade" hidden></div>
+<aside id="side">
+<div class="brand"><a href="#overview"><svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#2b4e60"/><path d="M7 29 18 10l12 19M11 23h18" stroke="#90e1c9" stroke-width="2.6" stroke-linejoin="round"/><circle cx="29" cy="23" r="4.6" fill="#fac17d" stroke="#2b4e60" stroke-width="1.8"/><circle cx="18" cy="10" r="3" fill="#b6ffe7"/></svg><span>AA-EUEN<small>RESEARCH NOTEBOOK</small></span></a><button id="close" aria-label="收起目录">×</button></div>
+<label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="搜索章节、指标或实验" aria-label="搜索全文"><kbd>/</kbd></label>
+<div id="matches" hidden></div>
+<nav><details class="group" open><summary><i>00</i>研究总览<b></b></summary><a href="#overview">研究问题</a><a href="#road">四阶段路线</a><a href="#hyp">研究假设 H1–H4</a></details><details class="group" open><summary><i>01</i>现象发现<b></b></summary><a href="#effect">发券与活跃度</a><a href="#duration">短期刺激与持续影响</a><a href="#horizon">短期和长期策略</a></details><details class="group" open><summary><i>02</i>机制探索<b></b></summary><a href="#mediator">直接与间接路径</a><a href="#feedback">广告与会员反馈</a><a href="#paths">五条研究路径</a><a href="#identify">机制验证与识别条件</a></details><details class="group" open><summary><i>03</i>方法设计<b></b></summary><a href="#choice">从证据选择模型</a><a href="#network">动态反馈候选网络</a></details><details class="group" open><summary><i>04</i>效果验证<b></b></summary><a href="#metrics">因果效应评估</a><a href="#measure">机制评估</a><a href="#ranking">短长期决策差异</a><a href="#model">增量排序与校准</a><a href="#value">长期策略价值</a></details><details class="group" open><summary><i>05</i>实验计划<b></b></summary><a href="#experiments">六个探索性实验</a><a href="#check">数据核查清单</a><a href="#papers">文献与方法</a></details></nav>
+<div class="sidefoot"><span>阅读进度</span><strong id="percent">0%</strong><div><i id="bar"></i></div></div>
+</aside>
+<div class="page">
+<header><button id="menu" aria-label="展开目录" aria-controls="side">☰</button><span>AA-EUEN</span><em>/</em><b id="crumb">研究总览</b><div class="tools"><a href="https://github.com/wangwenkai2003/AA-EUEN" target="_blank" rel="noopener">GitHub ↗</a><button id="print" title="打印或保存为 PDF"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM16 11.5h2"/></svg>打印</button></div></header>
+<main>
+<section id="overview">
+<div class="eyebrow"><i></i> ACTIVITY-AWARE EUEN <span>研究方案</span></div>
+<h1>免费看券如何改变用户活跃度<br class="wide">与<span>长期收益</span>？</h1>
+<p class="lead">免费权益降低了观看门槛。用户可能多看视频，也可能推迟购买会员。如果只看前七天的收入，我们会错过哪些长期有价值的用户？</p>
+<figure class="chart">
+<div class="charthead"><div><small>决策示例　/　假设数据</small><h2>只有一张券，应该发给谁？</h2></div>
+<div class="seg" role="group" aria-label="观察窗口"><button aria-pressed="true">7 天</button><button aria-pressed="false">30 天</button><button aria-pressed="false">90 天</button></div></div>
+<div class="plot">
+<div><div class="legend"><span>用户 A</span><span>用户 B</span><small>累计净增量 · 元/人</small></div>
+<svg viewBox="0 0 470 216" role="img" aria-label="假设用户 A 在第 7、30、90 天累计净增量为 0.8、0.9、1 元，用户 B 为负 0.2、1.2、3.5 元。">
+<g stroke="#e0e8ec" stroke-dasharray="4 3"><path d="M36 41H454 M36 83H454 M36 125H454"/><path d="M36 167H454" stroke="#a1b6c4" stroke-dasharray="0"/></g>
+<g fill="#6a8190" font-size="12"><text x="15" y="45">3</text><text x="15" y="87">2</text><text x="15" y="129">1</text><text x="15" y="171">0</text></g>
+<rect id="focus" x="38" y="10" width="52" height="178" rx="9" fill="#168674" opacity=".08"/>
+<g fill="none" stroke-width="3.1" stroke-linejoin="round"><path d="M64 133.4 L166 129.2 L430 125" stroke="#3862af"/><path d="M64 175.4 L166 116.6 L430 20" stroke="#098371"/></g>
+<g fill="white" stroke-width="2.7"><g stroke="#3862af"><circle cx="64" cy="133.4" r="5"/><circle cx="166" cy="129.2" r="5"/><circle cx="430" cy="125" r="5"/></g>
+<g stroke="#098371"><circle cx="64" cy="175.4" r="5"/><circle cx="166" cy="116.6" r="5"/><circle cx="430" cy="20" r="5"/></g></g>
+<g font-size="13" font-weight="600" text-anchor="middle" fill="#3862af"><text x="64" y="120">+0.80</text><text x="166" y="150">+0.90</text><text x="430" y="146">+1.00</text></g>
+<g font-size="13" font-weight="600" text-anchor="middle" fill="#087966"><text x="65" y="162">−0.20</text><text x="166" y="104">+1.20</text><text x="396" y="20">+3.50</text></g>
+<g font-size="13" text-anchor="middle" fill="#58717f"><text x="64" y="208">第 7 天</text><text x="166" y="208">第 30 天</text><text x="430" y="208">第 90 天</text></g></svg></div>
+<div class="choice" aria-live="polite"><small id="horizonLabel">按 7 天净增量选择</small><strong id="winner">用户 A</strong><div id="gap">比 B 多 1.00 元</div><p id="reason">B 的短期净增量为负。只看这一周，A 会被优先选中。</p></div>
+</div><figcaption>连线只连接三个假设观察点。真实实验中，同一用户只能观测到发券或不发券的一种结果。</figcaption>
+</figure>
+</section>
+<section id="road"><h2>研究路线</h2>
+<div class="route">
+<a href="#effect"><b>01</b><strong>现象发现</strong><span>确定行为变化与持续时间</span></a>
+<a href="#mediator"><b>02</b><strong>机制探索</strong><span>追踪广告与会员的反馈</span></a>
+<a href="#choice"><b>03</b><strong>方法设计</strong><span>依据证据选择网络结构</span></a>
+<a href="#metrics"><b>04</b><strong>效果验证</strong><span>比较相同预算下的收益</span></a>
+</div>
+<p>前两步回答用户是否改变、为什么改变，以及这些变化能否影响长期收入。再决定怎样建模，最后通过因果效应估计、机制与模块消融、长期策略评估检验改进。<a href="#experiments">查看六个探索性实验 →</a></p>
+</section>
+<section id="hyp"><h2>四条待验证假设</h2>
+<dl class="hy">
+<dt>H1　行为响应</dt><dd>免费看券会改变内容消费，不同历史状态的用户对发券的响应幅度不同。</dd>
+<dt>H2　动态反馈</dt><dd>新增观看会影响广告消费与会员购买，广告体验和会员权益也会改变后续活跃度。</dd>
+<dt>H3　长期决策偏差</dt><dd>当行为变化持续存在时，按短期收入发券可能损失长期收益。</dd>
+<dt>H4　机制建模价值</dt><dd>显式学习行为响应和反馈，可能改善长期收入异质性效应估计和个性化发券决策。</dd>
+</dl><p class="call">研究起点是区分「原本活跃」和「因为发券而额外活跃」。收入标签可能已经包含行为变化带来的收益。加入行为监督能带来多少额外价值，需要与同窗口的收入模型比较。</p>
+</section>
+<section id="effect"><div class="chapter">01　现象发现　/　PHENOMENON</div>
+<h2>发券后，用户会多看视频吗？</h2>
+<p>以随机分组日为起点。用 <b>T</b> 表示是否随机获得免费看权益，用 <b>M</b> 表示用户活跃度，用 <b>Y</b> 表示平台收入。首先只检验 T 对 M 的影响。</p>
+<h3>实验一 · 活跃度的因果效应</h3>
+<div class="tbl t1" tabindex="0" role="region" aria-label="表格 2"><table><thead><tr><th>指标</th><th>含义</th><th>研究价值</th><th>优先级</th></tr></thead><tbody><tr><td>人均有效观看时长</td><td>用户实际消费视频的时间</td><td>衡量内容消费强度</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>人均活跃天数</td><td>用户访问平台的天数</td><td>衡量消费习惯</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>人均有效播放次数</td><td>用户观看视频的次数</td><td>衡量消费频率</td><td><span class="rate" aria-label="4 星">★★★★</span></td></tr><tr><td>VIP 内容观看时长</td><td>用户消费会员内容的时间</td><td>衡量付费门槛释放</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>次日留存率</td><td>第二天是否再次访问</td><td>衡量短期召回</td><td><span class="rate" aria-label="4 星">★★★★</span></td></tr><tr><td>7 日留存率</td><td>第七天是否再次访问</td><td>衡量持续活跃</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>30 日留存率</td><td>第三十天是否再次访问</td><td>衡量长期留存</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>激励广告完成次数</td><td>用户完成广告的次数</td><td>衡量广告参与行为</td><td><span class="rate" aria-label="3 星">★★★</span></td></tr></tbody></table></div>
+<p>主指标选人均有效观看时长和人均活跃天数，分别反映消费强度和访问习惯。激励广告完成次数单独分析，避免将广告参与等同于内容消费。</p>
+<h3>用两组均值之差估计平均处理效应</h3>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>T</mi><msub><mi>E</mi><mi>M</mi></msub><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>M</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">ATE_M=E[M(1)-M(0)]</annotation></semantics></math></div> <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mrow><mi>A</mi><mi>T</mi><mi>E</mi></mrow><mo accent="true">̂</mo></mover><mi>M</mi></msub><mo>=</mo><msub><mover><mi>M</mi><mo accent="true">¯</mo></mover><mrow><mi>t</mi><mi>r</mi><mi>e</mi><mi>a</mi><mi>t</mi></mrow></msub><mo>−</mo><msub><mover><mi>M</mi><mo accent="true">¯</mo></mover><mrow><mi>c</mi><mi>o</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>o</mi><mi>l</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\widehat{ATE}_M=\overline M_{treat}-\overline M_{control}</annotation></semantics></math></div>
+<p>在简单随机分组下，比较全部实验组和对照组用户的平均行为。相对提升等于均值差除以对照组均值，留存率的绝对变化用百分点（pp）表示。</p>
+<div class="demo">假设示例 · 两组行为指标</div><div class="tbl t2" tabindex="0" role="region" aria-label="表格 3"><table><thead><tr><th>指标</th><th>实验组</th><th>对照组</th><th>ATE</th><th>相对提升</th></tr></thead><tbody><tr><td>日均观看时长</td><td>52 min</td><td>40 min</td><td>+12 min</td><td>+30%</td></tr><tr><td>7 天活跃天数</td><td>4.2</td><td>3.5</td><td>+0.7</td><td>+20%</td></tr><tr><td>次日留存</td><td>45%</td><td>40%</td><td>+5 pp</td><td>+12.5%</td></tr><tr><td>7 日留存</td><td>30%</td><td>25%</td><td>+5 pp</td><td>+20%</td></tr></tbody></table></div>
+<p class="call">按初始分组分析，保留未领券、未用券和未观看的用户。区分真实零行为和日志缺失。报告 95% 置信区间，并判断增幅是否达到事先设定的业务门槛。</p>
+</section>
+<section id="duration"><h2>券到期后，活跃度能持续多久？</h2>
+<p>将每天的实验组与同期对照组比较。券到期后仍回来、恢复原有习惯和减少观看，是三种需要区分的轨迹。</p>
+<div class="tbl t3" tabindex="0" role="region" aria-label="表格 4"><table><thead><tr><th>情况</th><th>发券期间</th><th>权益结束后</th><th>可能的机制</th></tr></thead><tbody><tr><td>短期刺激型</td><td>活跃度上升</td><td>恢复原有水平</td><td>临时释放消费需求</td></tr><tr><td>习惯培养型</td><td>活跃度上升</td><td>仍然高于原有水平</td><td>形成内容消费习惯</td></tr><tr><td>免费依赖型</td><td>活跃度上升</td><td>低于原有水平</td><td>对免费权益形成依赖</td></tr></tbody></table></div>
+<h3>以 7 天权益为例划分观察窗口</h3>
+<div class="tbl t4" tabindex="0" role="region" aria-label="表格 5"><table><thead><tr><th>观察窗口</th><th>研究目标</th></tr></thead><tbody><tr><td>D−14～D−1</td><td>发券前的基准状态</td></tr><tr><td>D1～D3</td><td>即时行为响应</td></tr><tr><td>D4～D7</td><td>权益持续期间的行为变化</td></tr><tr><td>D8～D14</td><td>权益结束后的短期影响</td></tr><tr><td>D15～D30</td><td>用户习惯是否持续</td></tr><tr><td>D31～D60</td><td>更长期的行为变化</td></tr></tbody></table></div> <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>M</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>M</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>M</mi><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\tau_M(t)=E[M_t(1)-M_t(0)]</annotation></semantics></math></div>
+<p>横轴为距随机发券的天数，纵轴为每日活跃度增量，绘制 95% 置信区间。若权益始终有效，只能判断持续干预期间的变化。要讨论习惯形成或免费依赖，需记录到期时间、再次发券和到期后的完整随访。</p>
+</section>
+<section id="horizon"><h2>短期最优会错过长期价值吗？</h2>
+<p>回到开头只有一张券的例子。第 7 天选择 A，第 30 天和第 90 天会选择 B。要检验现实中是否存在这种反转，需要比较两套策略选了谁，以及同一长期窗口内产生的收益。</p>
+<div class="demo">假设示例 · 人均累计净增量 · 元</div><div class="tbl t5" tabindex="0" role="region" aria-label="表格 6"><table><thead><tr><th>用户</th><th>7 天净收益增量</th><th>30 天净收益增量</th><th>90 天净收益增量</th></tr></thead><tbody><tr><td>A</td><td><b>+0.80</b></td><td>+0.90</td><td>+1.00</td></tr><tr><td>B</td><td>−0.20</td><td>+1.20</td><td><b>+3.50</b></td></tr></tbody></table></div>
+<h3>实验二 · 对照多时间窗口的收入</h3>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Y</mi><mi>H</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>Y</mi><mrow><mi>a</mi><mi>d</mi><mo>,</mo><mi>t</mi></mrow></msub><mo>+</mo><msub><mi>Y</mi><mrow><mi>v</mi><mi>i</mi><mi>p</mi><mo>,</mo><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Y_H=\sum_{t=1}^{H}
+(Y_{ad,t}+Y_{vip,t})</annotation></semantics></math></div> <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>14</mn><mo>,</mo><mn>30</mn><mo>,</mo><mn>60</mn><mo>,</mo><mn>90</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">H\in\{1,7,14,30,60,90\}</annotation></semantics></math></div>
+<p>将窗口内的广告收入与会员收入相加。分别估计活跃度、广告、会员和总收入的增量。会员收入减少时，其处理效应为负，计算总账时保留这个符号。</p>
+<h3>实验三 · 用同一批用户交叉评估发券策略</h3>
+<p>固定模型结构、特征、训练人群和调参规则，仅改变标签时间窗口。用独立、随访完整的测试集，在相同发券比例下比较，例如各选前 30%。</p>
+<div class="tbl t6" tabindex="0" role="region" aria-label="表格 7"><table><thead><tr><th>模型</th><th>训练目标</th></tr></thead><tbody><tr><td>Model-7D</td><td>最大化 7 天净收入增量</td></tr><tr><td>Model-30D</td><td>最大化 30 天净收入增量</td></tr><tr><td>Model-60D</td><td>最大化 60 天净收入增量</td></tr></tbody></table></div> <div class="pending">待填结果 · 独立测试集</div><div class="tbl t7" tabindex="0" role="region" aria-label="表格 8"><table><thead><tr><th>发券策略</th><th>7 天净收益</th><th>30 天净收益</th><th>60 天净收益</th></tr></thead><tbody><tr><td>随机发券</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>Model-7D</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>Model-30D</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>Model-60D</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr></tbody></table></div>
+<p class="call">累计 7 天和 30 天的 ATE 不同，无法单独证明决策损失。若短期策略在 7 天占优，长期策略在 30 天胜出，且差异超出统计不确定性，再结合目标人群变化分析哪些用户被遗漏。</p>
+<p><a href="#ref1">Targeting for Long-Term Outcomes</a> 通过两项营销实验研究了如何利用短期信号优化长期订阅收入，可作为策略对比的参考。</p>
+</section>
+<section id="mediator"><div class="chapter">02　机制探索　/　MECHANISM</div><h2>发券通过哪些路径影响收入？</h2>
+<p>免费权益可能直接带来广告机会，也可能替代原本的会员付费。用户还可能因为观看门槛降低而看得更多，随后改变广告消费和会员购买。后一条路径中的活跃度是候选中介变量。</p>
+<figure class="diagram g0"><figcaption>图 1　免费权益与收入的直接、间接路径</figcaption><div class="scroll"><svg role="group" aria-label="免费权益与收入的直接、间接路径"
+ viewBox="0.00 0.00 258.64 261.64" xmlns="http://www.w3.org/2000/svg">
+<g class="graph" transform="scale(1 1) rotate(0) translate(4.32 257.32)">
+
+<g class="edge">
+<title>T&#45;&gt;M</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M125,-215.84C125,-207.44 125,-197.27 125,-188.14"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="127.31,-188 125,-181.4 122.69,-188 127.31,-188"/>
+</g>
+
+<g class="edge">
+<title>T&#45;&gt;A</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M84.52,-215.93C70.32,-207.55 55.94,-196.02 48,-181 37.36,-160.87 41.14,-134.58 46.35,-115.71"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="48.64,-116.1 48.31,-109.11 44.22,-114.78 48.64,-116.1"/>
+</g>
+
+<g class="edge">
+<title>T&#45;&gt;V</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M165.48,-215.93C179.68,-207.55 194.06,-196.02 202,-181 212.64,-160.87 208.86,-134.58 203.65,-115.71"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="205.78,-114.78 201.69,-109.11 201.36,-116.1 205.78,-114.78"/>
+</g>
+
+<g class="edge">
+<title>M&#45;&gt;A</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M107.34,-143.84C98.37,-134.87 87.37,-123.87 77.77,-114.27"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="79.2,-112.44 72.9,-109.4 75.94,-115.7 79.2,-112.44"/>
+</g>
+
+<g class="edge">
+<title>M&#45;&gt;V</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M142.66,-143.84C151.63,-134.87 162.63,-123.87 172.23,-114.27"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="174.06,-115.7 177.1,-109.4 170.8,-112.44 174.06,-115.7"/>
+</g>
+
+<g class="edge">
+<title>A&#45;&gt;Y</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M72.66,-71.84C81.63,-62.87 92.63,-51.87 102.23,-42.27"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="104.06,-43.7 107.1,-37.4 100.8,-40.44 104.06,-43.7"/>
+</g>
+
+<g class="edge">
+<title>V&#45;&gt;Y</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M177.34,-71.84C168.37,-62.87 157.37,-51.87 147.77,-42.27"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="149.2,-40.44 142.9,-37.4 145.94,-43.7 149.2,-40.44"/>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>T</title>
+<path fill="#193b53" stroke="#193b53" stroke-width="1.1" d="M168,-253C168,-253 82,-253 82,-253 76,-253 70,-247 70,-241 70,-241 70,-228 70,-228 70,-222 76,-216 82,-216 82,-216 168,-216 168,-216 174,-216 180,-222 180,-228 180,-228 180,-241 180,-241 180,-247 174,-253 168,-253"/>
+<text text-anchor="middle" x="125" y="-231.2" font-family="sans-serif" font-size="13.50" fill="#ffffff">发放免费看券</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>M</title>
+<path fill="#dff6ef" stroke="#3aa68f" stroke-width="1.1" d="M174.5,-181C174.5,-181 75.5,-181 75.5,-181 69.5,-181 63.5,-175 63.5,-169 63.5,-169 63.5,-156 63.5,-156 63.5,-150 69.5,-144 75.5,-144 75.5,-144 174.5,-144 174.5,-144 180.5,-144 186.5,-150 186.5,-156 186.5,-156 186.5,-169 186.5,-169 186.5,-175 180.5,-181 174.5,-181"/>
+<text text-anchor="middle" x="125" y="-159.2" font-family="sans-serif" font-size="13.50" fill="#085f52">用户活跃度变化</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>A</title>
+<path fill="#f1f6fa" stroke="#aac2d2" stroke-width="1.1" d="M98,-109C98,-109 12,-109 12,-109 6,-109 0,-103 0,-97 0,-97 0,-84 0,-84 0,-78 6,-72 12,-72 12,-72 98,-72 98,-72 104,-72 110,-78 110,-84 110,-84 110,-97 110,-97 110,-103 104,-109 98,-109"/>
+<text text-anchor="middle" x="55" y="-87.2" font-family="sans-serif" font-size="13.50" fill="#1b3c52">广告收入变化</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>V</title>
+<path fill="#fff3e2" stroke="#dda663" stroke-width="1.1" d="M238,-109C238,-109 152,-109 152,-109 146,-109 140,-103 140,-97 140,-97 140,-84 140,-84 140,-78 146,-72 152,-72 152,-72 238,-72 238,-72 244,-72 250,-78 250,-84 250,-84 250,-97 250,-97 250,-103 244,-109 238,-109"/>
+<text text-anchor="middle" x="195" y="-87.2" font-family="sans-serif" font-size="13.50" fill="#875219">会员收入变化</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>Y</title>
+<path fill="#193b53" stroke="#193b53" stroke-width="1.1" d="M174.5,-37C174.5,-37 75.5,-37 75.5,-37 69.5,-37 63.5,-31 63.5,-25 63.5,-25 63.5,-12 63.5,-12 63.5,-6 69.5,0 75.5,0 75.5,0 174.5,0 174.5,0 180.5,0 186.5,-6 186.5,-12 186.5,-12 186.5,-25 186.5,-25 186.5,-31 180.5,-37 174.5,-37"/>
+<text text-anchor="middle" x="125" y="-15.2" font-family="sans-serif" font-size="13.50" fill="#ffffff">平台净收益变化</text>
+</g>
+</g>
+</svg>
+</div><footer>选择节点，查看相邻路径 · 再次选择还原</footer></figure>
+</section>
+<section id="feedback"><h2>广告与会员如何反过来影响活跃度？</h2>
+<p>用户能感知广告中断的频率和长度，也能感知会员解锁的内容。将这些体验与平台赚到的金额分开记录，才能检验哪些变化会影响下一次访问。</p>
+<div class="tbl t8" tabindex="0" role="region" aria-label="表格 9"><table><thead><tr><th>类型</th><th>广告渠道</th><th>会员渠道</th></tr></thead><tbody><tr><td>用户行为</td><td>广告曝光、完成次数、观看时长</td><td>开通会员、续费、权益使用</td></tr><tr><td>用户体验</td><td>广告负担、中断频率</td><td>内容解锁、免广告体验</td></tr><tr><td>平台收入</td><td>广告变现收入</td><td>会员付费收入</td></tr></tbody></table></div>
+<h3>把反馈放到下一期观察</h3>
+<p>下标 1 表示即时响应，2 表示后续行为。广告过多可能降低后续活跃度，也可能促进免广告会员购买。获得会员可能增加观看并减少广告曝光。长期免费解锁也可能降低未来的付费意愿。</p>
+<figure class="diagram g1"><figcaption>图 2　跨期反馈与双渠道收入</figcaption><div class="scroll"><svg role="group" aria-label="跨期反馈与双渠道收入"
+ viewBox="0.00 0.00 374.18 426.64" xmlns="http://www.w3.org/2000/svg">
+<g class="graph" transform="scale(1 1) rotate(0) translate(4.32 422.32)">
+
+<g class="edge">
+<title>X&#45;&gt;M1</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M88.27,-380.89C107.37,-370.78 131.46,-358.02 151.52,-347.4"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="152.85,-349.31 157.6,-344.18 150.69,-345.23 152.85,-349.31"/>
+</g>
+
+<g class="edge">
+<title>T&#45;&gt;M1</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M194.01,-380.7C193.51,-371.72 192.9,-360.69 192.36,-350.93"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="194.65,-350.55 191.98,-344.09 190.04,-350.81 194.65,-350.55"/>
+</g>
+
+<g class="edge">
+<title>T&#45;&gt;A1</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M215.53,-380.84C226.55,-370.74 239.9,-357.43 250,-344 266.04,-322.69 280.18,-295.6 289.29,-276.44"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="291.47,-277.22 292.18,-270.27 287.29,-275.26 291.47,-277.22"/>
+</g>
+
+<g class="edge">
+<title>T&#45;&gt;V1</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M171.28,-380.88C158.74,-370.89 143.6,-357.68 132,-344 114.06,-322.85 98.05,-295.35 87.79,-276.04"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="89.77,-274.86 84.66,-270.08 85.68,-277 89.77,-274.86"/>
+</g>
+
+<g class="edge">
+<title>M1&#45;&gt;A1</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M217.66,-306.89C232.71,-296.95 251.62,-284.46 267.52,-273.95"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="269,-275.75 273.23,-270.18 266.45,-271.89 269,-275.75"/>
+</g>
+
+<g class="edge">
+<title>M1&#45;&gt;V1</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M162.87,-306.89C147,-296.95 127.04,-284.46 110.26,-273.95"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="111.06,-271.73 104.24,-270.18 108.61,-275.64 111.06,-271.73"/>
+</g>
+
+<g class="edge">
+<title>M1&#45;&gt;M2</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M191,-306.8C191,-278.76 191,-224.08 191,-192.2"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="193.31,-191.98 191,-185.38 188.69,-191.98 193.31,-191.98"/>
+</g>
+
+<g class="edge">
+<title>A1&#45;&gt;M2</title>
+<path fill="none" stroke="#198675" stroke-width="1.8" d="M267.02,-232.87C257.98,-227.54 248.37,-221.39 240,-215 230.33,-207.62 220.53,-198.51 212.27,-190.26"/>
+<polygon fill="#198675" stroke="#198675" stroke-width="1.8" points="213.61,-188.33 207.33,-185.25 210.32,-191.57 213.61,-188.33"/>
+<text text-anchor="middle" x="274" y="-206.2" font-family="sans-serif" font-size="11.00" fill="#12736a">广告体验反馈</text>
+</g>
+
+<g class="edge">
+<title>A1&#45;&gt;V2</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M307.58,-232.98C310.55,-224.05 312.85,-212.99 311,-203 305.3,-172.21 291.28,-138.89 281.01,-117.19"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="283.03,-116.07 278.08,-111.12 278.87,-118.07 283.03,-116.07"/>
+</g>
+
+<g class="edge">
+<title>A1&#45;&gt;Y</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M321.25,-232.72C326.2,-227.52 330.92,-221.47 334,-215 361.04,-158.17 382.33,-126.08 347,-74 336.63,-58.72 321.23,-47.72 304.45,-39.81"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="305.18,-37.61 298.21,-37.03 303.3,-41.83 305.18,-37.61"/>
+</g>
+
+<g class="edge">
+<title>V1&#45;&gt;M2</title>
+<path fill="none" stroke="#198675" stroke-width="1.8" d="M81.43,-232.71C85.25,-222.83 91.25,-210.95 100,-203 107.9,-195.82 117.42,-190.03 127.28,-185.37"/>
+<polygon fill="#198675" stroke="#198675" stroke-width="1.8" points="128.36,-187.42 133.45,-182.62 126.48,-183.2 128.36,-187.42"/>
+<text text-anchor="middle" x="134" y="-206.2" font-family="sans-serif" font-size="11.00" fill="#12736a">会员权益反馈</text>
+</g>
+
+<g class="edge">
+<title>V1&#45;&gt;A2</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M78.54,-232.82C79.95,-223.85 81.84,-212.8 84,-203 90.54,-173.35 100.08,-139.73 106.63,-117.65"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="108.88,-118.18 108.56,-111.19 104.46,-116.85 108.88,-118.18"/>
+</g>
+
+<g class="edge">
+<title>V1&#45;&gt;Y</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M63.58,-232.84C41.28,-198.76 0,-123 36,-74 54.47,-48.86 84.5,-35 114.46,-27.46"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="115.36,-29.62 121.25,-25.85 114.3,-25.12 115.36,-29.62"/>
+</g>
+
+<g class="edge">
+<title>M2&#45;&gt;A2</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M171.97,-147.7C161.62,-138.02 148.72,-125.96 137.72,-115.68"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="139.21,-113.91 132.81,-111.09 136.06,-117.29 139.21,-113.91"/>
+</g>
+
+<g class="edge">
+<title>M2&#45;&gt;V2</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M210.28,-147.7C220.77,-138.02 233.83,-125.96 244.97,-115.68"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="246.66,-117.27 249.94,-111.09 243.52,-113.87 246.66,-117.27"/>
+</g>
+
+<g class="edge">
+<title>A2&#45;&gt;Y</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M137.73,-73.7C150.87,-63.85 167.29,-51.53 181.17,-41.12"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="182.65,-42.9 186.54,-37.09 179.88,-39.21 182.65,-42.9"/>
+</g>
+
+<g class="edge">
+<title>V2&#45;&gt;Y</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M254.42,-73.7C246.63,-64.2 236.96,-52.4 228.63,-42.24"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="230.39,-40.73 224.42,-37.09 226.81,-43.66 230.39,-40.73"/>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>X</title>
+<path fill="#f1f6fa" stroke="#aac2d2" stroke-width="1.1" d="M98,-418C98,-418 12,-418 12,-418 6,-418 0,-412 0,-406 0,-406 0,-393 0,-393 0,-387 6,-381 12,-381 12,-381 98,-381 98,-381 104,-381 110,-387 110,-393 110,-393 110,-406 110,-406 110,-412 104,-418 98,-418"/>
+<text text-anchor="middle" x="55" y="-396.2" font-family="sans-serif" font-size="13.50" fill="#1b3c52">用户历史状态</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>T</title>
+<path fill="#193b53" stroke="#193b53" stroke-width="1.1" d="M238,-418C238,-418 152,-418 152,-418 146,-418 140,-412 140,-406 140,-406 140,-393 140,-393 140,-387 146,-381 152,-381 152,-381 238,-381 238,-381 244,-381 250,-387 250,-393 250,-393 250,-406 250,-406 250,-412 244,-418 238,-418"/>
+<text text-anchor="middle" x="195" y="-396.2" font-family="sans-serif" font-size="13.50" fill="#ffffff">免费权益干预</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>M1</title>
+<path fill="#dff6ef" stroke="#3aa68f" stroke-width="1.1" d="M223,-344C223,-344 159,-344 159,-344 153,-344 147,-338 147,-332 147,-332 147,-319 147,-319 147,-313 153,-307 159,-307 159,-307 223,-307 223,-307 229,-307 235,-313 235,-319 235,-319 235,-332 235,-332 235,-338 229,-344 223,-344"/>
+<text text-anchor="middle" x="191" y="-322.2" font-family="sans-serif" font-size="13.50" fill="#085f52">活跃度 M₁</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>A1</title>
+<path fill="#f1f6fa" stroke="#aac2d2" stroke-width="1.1" d="M350.5,-270C350.5,-270 249.5,-270 249.5,-270 243.5,-270 237.5,-264 237.5,-258 237.5,-258 237.5,-245 237.5,-245 237.5,-239 243.5,-233 249.5,-233 249.5,-233 350.5,-233 350.5,-233 356.5,-233 362.5,-239 362.5,-245 362.5,-245 362.5,-258 362.5,-258 362.5,-264 356.5,-270 350.5,-270"/>
+<text text-anchor="middle" x="300" y="-248.2" font-family="sans-serif" font-size="13.50" fill="#1b3c52">广告观看行为 A₁</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>V1</title>
+<path fill="#fff3e2" stroke="#dda663" stroke-width="1.1" d="M133,-270C133,-270 19,-270 19,-270 13,-270 7,-264 7,-258 7,-258 7,-245 7,-245 7,-239 13,-233 19,-233 19,-233 133,-233 133,-233 139,-233 145,-239 145,-245 145,-245 145,-258 145,-258 145,-264 139,-270 133,-270"/>
+<text text-anchor="middle" x="76" y="-248.2" font-family="sans-serif" font-size="13.50" fill="#875219">会员购买与权益 V₁</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>M2</title>
+<path fill="#dff6ef" stroke="#3aa68f" stroke-width="1.1" d="M236.5,-185C236.5,-185 145.5,-185 145.5,-185 139.5,-185 133.5,-179 133.5,-173 133.5,-173 133.5,-160 133.5,-160 133.5,-154 139.5,-148 145.5,-148 145.5,-148 236.5,-148 236.5,-148 242.5,-148 248.5,-154 248.5,-160 248.5,-160 248.5,-173 248.5,-173 248.5,-179 242.5,-185 236.5,-185"/>
+<text text-anchor="middle" x="191" y="-163.2" font-family="sans-serif" font-size="13.50" fill="#085f52">后续活跃度 M₂</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>A2</title>
+<path fill="#f1f6fa" stroke="#aac2d2" stroke-width="1.1" d="M164.5,-111C164.5,-111 63.5,-111 63.5,-111 57.5,-111 51.5,-105 51.5,-99 51.5,-99 51.5,-86 51.5,-86 51.5,-80 57.5,-74 63.5,-74 63.5,-74 164.5,-74 164.5,-74 170.5,-74 176.5,-80 176.5,-86 176.5,-86 176.5,-99 176.5,-99 176.5,-105 170.5,-111 164.5,-111"/>
+<text text-anchor="middle" x="114" y="-89.2" font-family="sans-serif" font-size="13.50" fill="#1b3c52">后续广告行为 A₂</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>V2</title>
+<path fill="#fff3e2" stroke="#dda663" stroke-width="1.1" d="M319.5,-111C319.5,-111 218.5,-111 218.5,-111 212.5,-111 206.5,-105 206.5,-99 206.5,-99 206.5,-86 206.5,-86 206.5,-80 212.5,-74 218.5,-74 218.5,-74 319.5,-74 319.5,-74 325.5,-74 331.5,-80 331.5,-86 331.5,-86 331.5,-99 331.5,-99 331.5,-105 325.5,-111 319.5,-111"/>
+<text text-anchor="middle" x="269" y="-89.2" font-family="sans-serif" font-size="13.50" fill="#875219">后续会员行为 V₂</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>Y</title>
+<path fill="#193b53" stroke="#193b53" stroke-width="1.1" d="M286.5,-37C286.5,-37 133.5,-37 133.5,-37 127.5,-37 121.5,-31 121.5,-25 121.5,-25 121.5,-12 121.5,-12 121.5,-6 127.5,0 133.5,0 133.5,0 286.5,0 286.5,0 292.5,0 298.5,-6 298.5,-12 298.5,-12 298.5,-25 298.5,-25 298.5,-31 292.5,-37 286.5,-37"/>
+<text text-anchor="middle" x="210" y="-15.2" font-family="sans-serif" font-size="13.50" fill="#ffffff">长期广告收入与会员收入</text>
+</g>
+</g>
+</svg>
+</div><footer>选择节点，查看相邻路径 · 再次选择还原</footer></figure>
+<p>箭头表示待验证的路径。记录各事件发生时间，先确认内容观看、广告触发、会员开通的实际顺序。图中省略了部分历史特征和共同原因。</p></section>
+<section id="paths"><h2>五条路径分别要验证什么？</h2><div class="tbl t9" tabindex="0" role="region" aria-label="表格 10"><table><thead><tr><th>编号</th><th>研究路径</th><th>科学问题</th></tr></thead><tbody><tr><td>M1</td><td>发券 → 活跃度</td><td>免费权益能否释放内容消费需求？</td></tr><tr><td>M2</td><td>活跃度 → 广告行为</td><td>新增内容消费能否转化为广告收入？</td></tr><tr><td>M3</td><td>活跃度 → 会员行为</td><td>新增消费能否培养用户的付费需求？</td></tr><tr><td>M4</td><td>广告行为 → 后续活跃度</td><td>广告负担是否会损害用户体验？</td></tr><tr><td>M5</td><td>会员权益 → 后续活跃度</td><td>获得会员是否会进一步促进内容消费？</td></tr></tbody></table></div>
+<p><a href="#ref2">Pandora 的长期随机实验</a>覆盖近 3500 万听众，维持分组 21 个月。广告负载提高后，收听时长和活跃天数下降，部分用户更愿意购买无广告订阅。完整影响经过一年多才显现。</p>
+<p class="call">音频插播和主动选择的视频激励广告，给用户的体验可能不同。这项研究为 M4 提供实验设计参考，视频场景仍需单独验证。</p></section>
+<section id="identify"><h2>如何区分相关性与因果机制？</h2>
+<p>随机分配的是免费看权益，用户自己选择看多少广告、是否开会员。下面两组人的留存差距，也可能来自原本的内容需求。</p>
+<div class="demo">假设示例 · 广告观看与留存</div><div class="tbl t10" tabindex="0" role="region" aria-label="表格 11"><table><thead><tr><th>用户群体</th><th>平均广告观看次数</th><th>次日留存率</th></tr></thead><tbody><tr><td>低广告观看用户</td><td>1 次</td><td>20%</td></tr><tr><td>高广告观看用户</td><td>10 次</td><td>80%</td></tr></tbody></table></div>
+<h3>第一层 · 时间关系与相关性</h3><p>按发券前活跃度分层，比较各层活跃度增量、广告增量和会员增量。用 Spearman 描述层级关系，用滞后回归探索当期广告负担、会员开通与下一期活跃度的关联。避免按真实的发券后响应分群作因果比较。</p>
+<h3>第二层 · 中介效应分解</h3><p>在定义清楚的中介干预与识别假设下，将总效应拆为直接效应与经活跃度产生的间接效应。对两个收入渠道分别估计后再相加。</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mi>E</mi><mo>=</mo><mi>D</mi><mi>E</mi><mo>+</mo><mi>I</mi><mi>E</mi></mrow><annotation encoding="application/x-tex">TE=DE+IE</annotation></semantics></math></div> <div class="tbl t11" tabindex="0" role="region" aria-label="表格 12"><table><thead><tr><th>指标</th><th>英文</th><th>含义</th></tr></thead><tbody><tr><td>TE</td><td>Total Effect</td><td>发券对收入的总效应</td></tr><tr><td>DE</td><td>Direct Effect</td><td>不经过指定活跃度路径的效应</td></tr><tr><td>IE</td><td>Indirect Effect</td><td>通过活跃度变化产生的效应</td></tr></tbody></table></div> <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>E</mi><mrow><mi>a</mi><mi>d</mi></mrow></msub><mo>=</mo><mi>D</mi><msub><mi>E</mi><mrow><mi>a</mi><mi>d</mi></mrow></msub><mo>+</mo><mi>I</mi><msub><mi>E</mi><mrow><mi>a</mi><mi>d</mi></mrow></msub></mrow><annotation encoding="application/x-tex">TE_{ad}=DE_{ad}+IE_{ad}</annotation></semantics></math></div> <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><msub><mi>E</mi><mrow><mi>v</mi><mi>i</mi><mi>p</mi></mrow></msub><mo>=</mo><mi>D</mi><msub><mi>E</mi><mrow><mi>v</mi><mi>i</mi><mi>p</mi></mrow></msub><mo>+</mo><mi>I</mi><msub><mi>E</mi><mrow><mi>v</mi><mi>i</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">TE_{vip}=DE_{vip}+IE_{vip}</annotation></semantics></math></div> <div class="demo">假设示例 · 效应分解 · 元/人</div><div class="tbl t12" tabindex="0" role="region" aria-label="表格 13"><table><thead><tr><th>收入渠道</th><th>直接效应</th><th>活跃度间接效应</th><th>总效应</th></tr></thead><tbody><tr><td>广告收入</td><td>+0.04</td><td>+0.12</td><td>+0.16</td></tr><tr><td>会员收入</td><td>−0.15</td><td>+0.08</td><td>−0.07</td></tr><tr><td>净收入</td><td>−0.11</td><td>+0.20</td><td>+0.09</td></tr></tbody></table></div>
+<p>示例中，直接路径每人减少 0.11 元，经活跃度产生的间接路径每人增加 0.20 元，合计增加 0.09 元。两条路径方向相反，只看总数难以区分。</p>
+<p class="call">即使发券随机，未观测需求仍可能同时影响活跃度与收入。先核查中介先于结果、充分控制共同原因等条件，并做<a href="#ref3">敏感性分析</a>。若早期处理还会改变后续混杂因素，需评估纵向中介方法是否适用。</p>
+<h3>第三层 · 额外随机实验</h3><div class="tbl t13" tabindex="0" role="region" aria-label="表格 14"><table><thead><tr><th>实验</th><th>控制变量</th><th>改变变量</th><th>验证机制</th></tr></thead><tbody><tr><td>A</td><td>用户资格、观察周期</td><td>是否提供免费看权益</td><td>发券对活跃度的影响</td></tr><tr><td>B</td><td>免费解锁内容和时长</td><td>广告负载</td><td>广告体验对未来活跃度的影响</td></tr><tr><td>C</td><td>广告规则</td><td>免费权益持续时间</td><td>消费习惯的形成</td></tr><tr><td>D</td><td>其他权益和推荐策略</td><td>是否提供临时会员体验</td><td>会员体验对活跃度的影响</td></tr></tbody></table></div>
+<p>每次只改变一个可控条件。临时授予会员体验和用户主动购买会员对应不同的因果问题，应分别陈述结论。</p></section>
+<section id="choice"><div class="chapter">03　方法设计　/　METHODOLOGY</div><h2>哪些证据值得增加一个网络模块？</h2>
+<p>先以相同时间窗口的收入模型作基线。根据行为变化、异质性与跨期反馈的证据逐项增加模块，记录每项改动能否带来独立测试集上的策略收益。</p>
+<div class="tbl t14" tabindex="0" role="region" aria-label="表格 15"><table><thead><tr><th>前期实验发现</th><th>对应的模型设计</th><th>设计依据</th></tr></thead><tbody><tr><td>发券显著影响活跃度</td><td>多任务 Uplift 网络</td><td>引入行为监督信号</td></tr><tr><td>活跃度增量具有显著异质性</td><td>Activity Uplift Tower</td><td>单独学习行为响应</td></tr><tr><td>活跃度具有可识别的中介效应</td><td>Causal Mediation Network</td><td>显式建模中介作用</td></tr><tr><td>广告与会员存在竞争关系</td><td>MMoE / PLE 等多任务结构</td><td>缓解任务冲突</td></tr><tr><td>活跃度和变现行为存在动态反馈</td><td>时序因果模型</td><td>学习跨时间状态变化</td></tr><tr><td>短期最优与长期最优不一致</td><td>多时间窗口 Uplift / Long-term Targeting</td><td>优化长期决策</td></tr><tr><td>存在连续多次发券决策</td><td>Dynamic Treatment Regime</td><td>优化序列干预策略</td></tr></tbody></table></div>
+<p>先比较单一总账目标与广告、会员双任务，再加入活跃度辅助监督，最后测试显式行为响应和跨期状态更新。若反馈弱或只在短期出现，保留简单结构作为候选。</p></section>
+<section id="network"><h2>动态反馈成立时，网络如何预测？</h2>
+<p>输入发券前的历史特征，编码初始状态。对同一用户分别设定不发券（T = 0）和发券（T = 1），预测即时响应。将预测的活跃度、广告行为和会员行为用于更新状态，再预测后续活跃与两项收入。</p>
+<figure class="diagram g2"><figcaption>图 3　候选网络的两种干预条件</figcaption><div class="scroll"><svg role="group" aria-label="候选网络的两种干预条件"
+ viewBox="0.00 0.00 434.64 621.64" xmlns="http://www.w3.org/2000/svg">
+<g class="graph" transform="scale(1 1) rotate(0) translate(4.32 617.32)">
+
+<g class="edge">
+<title>X&#45;&gt;S</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M75,-575.84C75,-567.44 75,-557.27 75,-548.14"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="77.31,-548 75,-541.4 72.69,-548 77.31,-548"/>
+</g>
+
+<g class="edge">
+<title>S&#45;&gt;M</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M120.42,-503.84C145.78,-493.97 177.45,-481.66 203.7,-471.45"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="204.59,-473.58 209.91,-469.04 202.92,-469.28 204.59,-473.58"/>
+</g>
+
+<g class="edge">
+<title>S&#45;&gt;F</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M71.45,-503.85C66.01,-471.37 59.55,-401.67 94,-360 116.21,-333.14 152.09,-319.82 184.82,-313.3"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="185.26,-315.57 191.32,-312.08 184.41,-311.03 185.26,-315.57"/>
+</g>
+
+<g class="edge">
+<title>T&#45;&gt;M</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M255,-503.84C255,-495.44 255,-485.27 255,-476.14"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="257.31,-476 255,-469.4 252.69,-476 257.31,-476"/>
+</g>
+
+<g class="edge">
+<title>T&#45;&gt;A</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M205.13,-503.95C189.51,-495.84 174.01,-484.48 165,-469 153.59,-449.38 154.87,-423.02 158.08,-403.99"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="160.38,-404.25 159.33,-397.33 155.84,-403.39 160.38,-404.25"/>
+</g>
+
+<g class="edge">
+<title>T&#45;&gt;V</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M299.8,-503.88C316.07,-495.5 333.31,-483.97 345,-469 359.72,-450.14 366.11,-423.22 368.88,-403.83"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="371.2,-403.9 369.75,-397.06 366.62,-403.31 371.2,-403.9"/>
+</g>
+
+<g class="edge">
+<title>M&#45;&gt;A</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M232.04,-431.84C219.97,-422.55 205.06,-411.09 192.29,-401.26"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="193.6,-399.35 186.96,-397.16 190.78,-403.01 193.6,-399.35"/>
+</g>
+
+<g class="edge">
+<title>M&#45;&gt;V</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M284.27,-431.84C299.93,-422.39 319.33,-410.68 335.81,-400.73"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="337.28,-402.55 341.74,-397.16 334.89,-398.59 337.28,-402.55"/>
+</g>
+
+<g class="edge">
+<title>M&#45;&gt;F</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M255.62,-431.8C256.51,-406.72 258.13,-360.71 259.13,-332.25"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="261.45,-332.1 259.37,-325.42 256.83,-331.93 261.45,-332.1"/>
+</g>
+
+<g class="edge">
+<title>A&#45;&gt;F</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M188.22,-359.84C200.96,-350.55 216.68,-339.09 230.16,-329.26"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="231.81,-330.91 235.78,-325.16 229.09,-327.18 231.81,-330.91"/>
+</g>
+
+<g class="edge">
+<title>A&#45;&gt;LA</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M164.98,-359.99C167.11,-321.97 172.17,-231.82 174.62,-188.11"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="176.94,-187.97 175,-181.25 172.33,-187.71 176.94,-187.97"/>
+</g>
+
+<g class="edge">
+<title>V&#45;&gt;F</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M342.99,-359.84C328,-350.39 309.44,-338.68 293.67,-328.73"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="294.82,-326.72 288,-325.16 292.35,-330.63 294.82,-326.72"/>
+</g>
+
+<g class="edge">
+<title>V&#45;&gt;LV</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M368.71,-359.99C363.72,-321.9 351.89,-231.44 346.18,-187.84"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="348.47,-187.5 345.32,-181.25 343.89,-188.1 348.47,-187.5"/>
+</g>
+
+<g class="edge">
+<title>F&#45;&gt;N</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M260,-287.84C260,-279.44 260,-269.27 260,-260.14"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="262.31,-260 260,-253.4 257.69,-260 262.31,-260"/>
+</g>
+
+<g class="edge">
+<title>N&#45;&gt;LA</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M238.8,-215.84C227.76,-206.63 214.15,-195.29 202.43,-185.52"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="203.74,-183.61 197.19,-181.16 200.78,-187.16 203.74,-183.61"/>
+</g>
+
+<g class="edge">
+<title>N&#45;&gt;LV</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M280.94,-215.84C291.86,-206.63 305.3,-195.29 316.89,-185.52"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="318.51,-187.18 322.06,-181.16 315.53,-183.65 318.51,-187.18"/>
+</g>
+
+<g class="edge">
+<title>LA&#45;&gt;U</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M196.94,-143.84C207.86,-134.63 221.3,-123.29 232.89,-113.52"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="234.51,-115.18 238.06,-109.16 231.53,-111.65 234.51,-115.18"/>
+</g>
+
+<g class="edge">
+<title>LV&#45;&gt;U</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M321.8,-143.84C310.76,-134.63 297.15,-123.29 285.43,-113.52"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="286.74,-111.61 280.19,-109.16 283.78,-115.16 286.74,-111.61"/>
+</g>
+
+<g class="edge">
+<title>U&#45;&gt;P</title>
+<path fill="none" stroke="#8195a7" stroke-width="1.25" d="M259,-71.84C259,-63.44 259,-53.27 259,-44.14"/>
+<polygon fill="#8195a7" stroke="#8195a7" stroke-width="1.25" points="261.31,-44 259,-37.4 256.69,-44 261.31,-44"/>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>X</title>
+<path fill="#f1f6fa" stroke="#aac2d2" stroke-width="1.1" d="M130,-613C130,-613 20,-613 20,-613 14,-613 8,-607 8,-601 8,-601 8,-588 8,-588 8,-582 14,-576 20,-576 20,-576 130,-576 130,-576 136,-576 142,-582 142,-588 142,-588 142,-601 142,-601 142,-607 136,-613 130,-613"/>
+<text text-anchor="middle" x="75" y="-591.2" font-family="sans-serif" font-size="13.50" fill="#1b3c52">发券前用户特征 X</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>S</title>
+<path fill="#f1f6fa" stroke="#aac2d2" stroke-width="1.1" d="M138,-541C138,-541 12,-541 12,-541 6,-541 0,-535 0,-529 0,-529 0,-516 0,-516 0,-510 6,-504 12,-504 12,-504 138,-504 138,-504 144,-504 150,-510 150,-516 150,-516 150,-529 150,-529 150,-535 144,-541 138,-541"/>
+<text text-anchor="middle" x="75" y="-519.2" font-family="sans-serif" font-size="13.50" fill="#1b3c52">用户初始状态编码器</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>T</title>
+<path fill="#193b53" stroke="#193b53" stroke-width="1.1" d="M314.5,-541C314.5,-541 195.5,-541 195.5,-541 189.5,-541 183.5,-535 183.5,-529 183.5,-529 183.5,-516 183.5,-516 183.5,-510 189.5,-504 195.5,-504 195.5,-504 314.5,-504 314.5,-504 320.5,-504 326.5,-510 326.5,-516 326.5,-516 326.5,-529 326.5,-529 326.5,-535 320.5,-541 314.5,-541"/>
+<text text-anchor="middle" x="255" y="-519.2" font-family="sans-serif" font-size="13.50" fill="#ffffff">干预条件 T=0 / T=1</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>M</title>
+<path fill="#dff6ef" stroke="#3aa68f" stroke-width="1.1" d="M318,-469C318,-469 192,-469 192,-469 186,-469 180,-463 180,-457 180,-457 180,-444 180,-444 180,-438 186,-432 192,-432 192,-432 318,-432 318,-432 324,-432 330,-438 330,-444 330,-444 330,-457 330,-457 330,-463 324,-469 318,-469"/>
+<text text-anchor="middle" x="255" y="-447.2" font-family="sans-serif" font-size="13.50" fill="#085f52">用户活跃度响应预测</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>A</title>
+<path fill="#f1f6fa" stroke="#aac2d2" stroke-width="1.1" d="M207,-397C207,-397 121,-397 121,-397 115,-397 109,-391 109,-385 109,-385 109,-372 109,-372 109,-366 115,-360 121,-360 121,-360 207,-360 207,-360 213,-360 219,-366 219,-372 219,-372 219,-385 219,-385 219,-391 213,-397 207,-397"/>
+<text text-anchor="middle" x="164" y="-375.2" font-family="sans-serif" font-size="13.50" fill="#1b3c52">广告行为预测</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>V</title>
+<path fill="#fff3e2" stroke="#dda663" stroke-width="1.1" d="M414,-397C414,-397 328,-397 328,-397 322,-397 316,-391 316,-385 316,-385 316,-372 316,-372 316,-366 322,-360 328,-360 328,-360 414,-360 414,-360 420,-360 426,-366 426,-372 426,-372 426,-385 426,-385 426,-391 420,-397 414,-397"/>
+<text text-anchor="middle" x="371" y="-375.2" font-family="sans-serif" font-size="13.50" fill="#875219">会员行为预测</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>F</title>
+<path fill="#dff6ef" stroke="#3aa68f" stroke-width="1.1" d="M316.5,-325C316.5,-325 203.5,-325 203.5,-325 197.5,-325 191.5,-319 191.5,-313 191.5,-313 191.5,-300 191.5,-300 191.5,-294 197.5,-288 203.5,-288 203.5,-288 316.5,-288 316.5,-288 322.5,-288 328.5,-294 328.5,-300 328.5,-300 328.5,-313 328.5,-313 328.5,-319 322.5,-325 316.5,-325"/>
+<text text-anchor="middle" x="260" y="-303.2" font-family="sans-serif" font-size="13.50" fill="#085f52">用户状态更新模块</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>N</title>
+<path fill="#dff6ef" stroke="#3aa68f" stroke-width="1.1" d="M309.5,-253C309.5,-253 210.5,-253 210.5,-253 204.5,-253 198.5,-247 198.5,-241 198.5,-241 198.5,-228 198.5,-228 198.5,-222 204.5,-216 210.5,-216 210.5,-216 309.5,-216 309.5,-216 315.5,-216 321.5,-222 321.5,-228 321.5,-228 321.5,-241 321.5,-241 321.5,-247 315.5,-253 309.5,-253"/>
+<text text-anchor="middle" x="260" y="-231.2" font-family="sans-serif" font-size="13.50" fill="#085f52">未来活跃度预测</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>LA</title>
+<path fill="#f1f6fa" stroke="#aac2d2" stroke-width="1.1" d="M232.5,-181C232.5,-181 119.5,-181 119.5,-181 113.5,-181 107.5,-175 107.5,-169 107.5,-169 107.5,-156 107.5,-156 107.5,-150 113.5,-144 119.5,-144 119.5,-144 232.5,-144 232.5,-144 238.5,-144 244.5,-150 244.5,-156 244.5,-156 244.5,-169 244.5,-169 244.5,-175 238.5,-181 232.5,-181"/>
+<text text-anchor="middle" x="176" y="-159.2" font-family="sans-serif" font-size="13.50" fill="#1b3c52">长期广告收入预测</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>LV</title>
+<path fill="#fff3e2" stroke="#dda663" stroke-width="1.1" d="M399.5,-181C399.5,-181 286.5,-181 286.5,-181 280.5,-181 274.5,-175 274.5,-169 274.5,-169 274.5,-156 274.5,-156 274.5,-150 280.5,-144 286.5,-144 286.5,-144 399.5,-144 399.5,-144 405.5,-144 411.5,-150 411.5,-156 411.5,-156 411.5,-169 411.5,-169 411.5,-175 405.5,-181 399.5,-181"/>
+<text text-anchor="middle" x="343" y="-159.2" font-family="sans-serif" font-size="13.50" fill="#875219">长期会员收入预测</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>U</title>
+<path fill="#193b53" stroke="#193b53" stroke-width="1.1" d="M314,-109C314,-109 204,-109 204,-109 198,-109 192,-103 192,-97 192,-97 192,-84 192,-84 192,-78 198,-72 204,-72 204,-72 314,-72 314,-72 320,-72 326,-78 326,-84 326,-84 326,-97 326,-97 326,-103 320,-109 314,-109"/>
+<text text-anchor="middle" x="259" y="-87.2" font-family="sans-serif" font-size="13.50" fill="#ffffff">长期净收益 Uplift</text>
+</g>
+
+<g class="node" tabindex="0" role="button" aria-pressed="false">
+<title>P</title>
+<path fill="#193b53" stroke="#193b53" stroke-width="1.1" d="M308.5,-37C308.5,-37 209.5,-37 209.5,-37 203.5,-37 197.5,-31 197.5,-25 197.5,-25 197.5,-12 197.5,-12 197.5,-6 203.5,0 209.5,0 209.5,0 308.5,0 308.5,0 314.5,0 320.5,-6 320.5,-12 320.5,-12 320.5,-25 320.5,-25 320.5,-31 314.5,-37 308.5,-37"/>
+<text text-anchor="middle" x="259" y="-15.2" font-family="sans-serif" font-size="13.50" fill="#ffffff">个性化发券决策</text>
+</g>
+</g>
+</svg>
+</div><footer>选择节点，查看相邻路径 · 再次选择还原</footer></figure>
+<h3>两条预测轨迹的累计收入差</h3><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>τ</mi><mrow><mi>n</mi><mi>e</mi><mi>t</mi></mrow><mi>H</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>X</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><mi>H</mi></munderover><mrow><mo stretchy="true" form="prefix">[</mo><msub><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mover><mi>Y</mi><mo accent="true">̂</mo></mover><mi>t</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\tau_{net}^{H}(X)
+=
+\sum_{t=1}^{H}
+\left[
+\hat Y_t(1)-\hat Y_t(0)
+\right]</annotation></semantics></math></div>
+<p>Ŷ 表示当日广告与会员收入之和的预测。按两种干预条件下的累计差额排序，并在相同预算下选择用户。这里模拟的是一次分配或预先固定的权益方案。若每天都重新决定是否发券，需要单独定义整套序列策略。</p>
+<p class="call">发券后的真实行为只能用于训练监督和评估。决策时使用发券前信息与预测值。网络连线可以表达机制假设，因果识别仍取决于实验设计和数据条件。</p></section>
+<section id="metrics"><div class="chapter">04　效果验证　/　EVALUATION</div><h2>怎样检验发券带来的行为变化？</h2>
+<div class="tbl t15" tabindex="0" role="region" aria-label="表格 16"><table><thead><tr><th>评估体系</th><th>回答的问题</th></tr></thead><tbody><tr><td>因果效应评估</td><td>发券有没有改变用户？</td></tr><tr><td>机制评估</td><td>用户行为是如何发生变化的？</td></tr><tr><td>模型评估</td><td>模型能否识别具有不同响应的用户？</td></tr><tr><td>策略评估</td><td>模型能否真正提高平台长期收入？</td></tr></tbody></table></div> <div class="tbl t16" tabindex="0" role="region" aria-label="表格 17"><table><thead><tr><th>指标</th><th>计算方式或含义</th><th>重要程度</th></tr></thead><tbody><tr><td>ATE</td><td>实验组与对照组平均结果差异</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>Relative Lift</td><td>相对于对照组的提升比例</td><td><span class="rate" aria-label="4 星">★★★★</span></td></tr><tr><td>GATE</td><td>不同历史特征人群的处理效应</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>Dynamic ATE</td><td>不同时间点的 ATE</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>Cumulative ATE</td><td>不同时间窗口的累计增量</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>95% CI</td><td>估计结果的不确定性</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>p-value</td><td>检验预先指定的零假设</td><td><span class="rate" aria-label="3 星">★★★</span></td></tr><tr><td>MDE</td><td>实验能够检测到的最小效应</td><td><span class="rate" aria-label="4 星">★★★★</span></td></tr></tbody></table></div>
+<h3>四张核心结果图</h3><p>以发券时间为零点，绘制活跃度每日 ATE、广告收入累计 ATE、会员收入累计 ATE、净收入累计 ATE。标出权益结束日和 95% 置信区间，观察增量何时出现、持续多久、是否反转。</p>
+<p>发券前确定主要时间窗口、指标、最小可检测效应（MDE）与业务门槛。同一人跨日重复时，按随机化单位聚类计算不确定性。不要将多天记录当成独立用户。</p></section>
+<section id="measure"><h2>怎样衡量中介和反馈？</h2><div class="tbl t17" tabindex="0" role="region" aria-label="表格 18"><table><thead><tr><th>指标</th><th>评估内容</th></tr></thead><tbody><tr><td>Spearman</td><td>不同分层的增量是否存在单调关联</td></tr><tr><td>Lagged Association</td><td>当期行为与未来行为的滞后关联</td></tr><tr><td>ACME</td><td>平均因果中介效应</td></tr><tr><td>ADE</td><td>平均直接效应</td></tr><tr><td>Interventional Indirect Effect</td><td>干预型间接效应，适用于部分复杂中介场景</td></tr><tr><td>Sensitivity Analysis</td><td>未观测混杂对结论的影响</td></tr><tr><td>Treatment × Subgroup Interaction</td><td>不同用户群体的因果效应是否存在差异</td></tr></tbody></table></div>
+<h3>中介效应占比的使用边界</h3><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mi>M</mi><mo>=</mo><mfrac><mrow><mi>I</mi><mi>E</mi></mrow><mrow><mi>T</mi><mi>E</mi></mrow></mfrac></mrow><annotation encoding="application/x-tex">PM=\frac{IE}{TE}</annotation></semantics></math></div>
+<p>广告增量与会员损失可能抵消。当总效应接近零，或者直接和间接效应方向相反时，占比可能极不稳定、为负或超过 100%。优先报告直接与间接效应各自的元/人估计和区间。</p></section>
+<section id="ranking"><h2>短期和长期策略差在哪里？</h2>
+<h3>01　整个人群的排序是否一致？</h3><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mi>S</mi><mi>p</mi><mi>e</mi><mi>a</mi><mi>r</mi><mi>m</mi><mi>a</mi><mi>n</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mrow><mn>7</mn><mi>D</mi></mrow></msub><mo>,</mo><msub><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mrow><mn>30</mn><mi>D</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\rho=
+Spearman(\hat\tau_{7D},\hat\tau_{30D})</annotation></semantics></math></div>
+<p>Spearman 相关系数衡量两种预测的排序一致程度。即便全体排序相近，预算线附近的用户也有可能发生替换。</p>
+<h3>02　前 K 名选中了多少相同的人？</h3><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mi>v</mi><mi>e</mi><mi>r</mi><mi>l</mi><mi>a</mi><mi>p</mi><mi>@</mi><mi>K</mi><mo>=</mo><mfrac><mrow><mo stretchy="true" form="prefix">|</mo><msubsup><mi>S</mi><mrow><mi>s</mi><mi>h</mi><mi>o</mi><mi>r</mi><mi>t</mi></mrow><mi>K</mi></msubsup><mo>∩</mo><msubsup><mi>S</mi><mrow><mi>l</mi><mi>o</mi><mi>n</mi><mi>g</mi></mrow><mi>K</mi></msubsup><mo stretchy="true" form="postfix">|</mo></mrow><mi>K</mi></mfrac></mrow><annotation encoding="application/x-tex">Overlap@K=
+\frac{|S_{short}^{K}\cap S_{long}^{K}|}{K}</annotation></semantics></math></div>
+<p>各选 1,000 人，交集为 400 人时，重合率是 40%。预先约定同分处理规则，防止输入顺序改变名单。</p>
+<h3>03　同一长期窗口多赚了多少钱？</h3><div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>V</mi><mi>H</mi></msub><mo>=</mo><msub><mi>V</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mrow><mi>l</mi><mi>o</mi><mi>n</mi><mi>g</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>V</mi><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>π</mi><mrow><mi>s</mi><mi>h</mi><mi>o</mi><mi>r</mi><mi>t</mi></mrow></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Delta V_H
+=
+V_H(\pi_{long})-V_H(\pi_{short})</annotation></semantics></math></div>
+<p>V 表示每名合格用户的策略价值。用长期训练策略减去短期训练策略，比较时固定观察窗口 H 和发券预算。</p><div class="demo">假设示例 · 策略增量 · 元/人</div><div class="tbl t18" tabindex="0" role="region" aria-label="表格 19"><table><thead><tr><th>策略</th><th>7 天人均增量</th><th>30 天人均增量</th></tr></thead><tbody><tr><td>短期策略</td><td>+0.15</td><td>+0.20</td></tr><tr><td>长期策略</td><td>+0.10</td><td>+0.32</td></tr></tbody></table></div> <div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><msub><mi>V</mi><mn>30</mn></msub><mo>=</mo><mn>0.32</mn><mo>−</mo><mn>0.20</mn><mo>=</mo><mn>0.12</mn></mrow><annotation encoding="application/x-tex">\Delta V_{30}=0.32-0.20=0.12</annotation></semantics></math></div>
+<div class="calc"><label for="people">合格用户数（万人）</label><input id="people" type="number" min="0" max="100000" step="any" value="1000"><span>× 0.12 元/人</span><output for="people">120 万元</output></div>
+<p>以上折算沿用假设数据。人均增量的分母已包含所有合格用户，无需再次乘发券比例。排序和重合率显示两套策略如何选人，长期策略价值差才衡量经济影响。</p>
+</section>
+<section id="model"><h2>模型能否识别高增量人群？</h2><div class="tbl t19" tabindex="0" role="region" aria-label="表格 20"><table><thead><tr><th>指标</th><th>作用</th><th>推荐程度</th></tr></thead><tbody><tr><td>未归一化 AUUC</td><td>衡量整体增量排序能力</td><td><span class="rate" aria-label="4 星">★★★★</span></td></tr><tr><td>Qini</td><td>评估相对于随机发券的累计增益</td><td><span class="rate" aria-label="4 星">★★★★</span></td></tr><tr><td>Top-K GATE</td><td>衡量目标发券人群的真实增量</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>RATE / AUTOC</td><td>评估处理效应排序及其统计显著性</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>Uplift Calibration</td><td>预测增量与实际分组增量的一致性</td><td><span class="rate" aria-label="4 星">★★★★</span></td></tr><tr><td>Policy Value</td><td>评估实际策略价值</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>Incremental Revenue</td><td>评估新增收入</td><td><span class="rate" aria-label="5 星">★★★★★</span></td></tr><tr><td>Long-term Retention</td><td>评估长期用户留存</td><td><span class="rate" aria-label="4 星">★★★★</span></td></tr></tbody></table></div>
+<p><a href="#ref4">RATE</a> 可用于检验处理效应优先级排序。比较模型时同时报告未归一化增益曲线、Top-K 分层效应、预测校准和同分占比。净 ATE 接近零或分数大量并列时，归一化 AUUC 容易误导，需配合随机及常数基线。</p></section>
+<section id="value"><h2>主指标 · 固定预算下的长期策略价值</h2>
+<p>利用独立随机实验，以逆概率加权（IPW）或双重稳健估计（DR）评估策略。下式计算一项策略相对全不发券的人均收入增量。</p>
+<div class="eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mrow><mi>Δ</mi><mi>V</mi></mrow><mo accent="true">̂</mo></mover><mi>H</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>π</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mi>π</mi><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>X</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">[</mo><mfrac><mrow><msub><mi>T</mi><mi>i</mi></msub><msub><mi>Y</mi><mrow><mi>i</mi><mo>,</mo><mi>H</mi></mrow></msub></mrow><msub><mi>p</mi><mi>i</mi></msub></mfrac><mo>−</mo><mfrac><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>T</mi><mi>i</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>Y</mi><mrow><mi>i</mi><mo>,</mo><mi>H</mi></mrow></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\widehat{\Delta V}_H(\pi)
+=
+\frac{1}{N}
+\sum_{i=1}^{N}
+\pi(X_i)
+\left[
+\frac{T_iY_{i,H}}{p_i}
+-
+\frac{(1-T_i)Y_{i,H}}{1-p_i}
+\right]</annotation></semantics></math></div>
+<p>π(Xᵢ) 表示该策略是否给用户 i 发券，Tᵢ 表示实际分配，pᵢ 为实验设计中的真实分配概率，Yᵢ,ᴴ 为 H 天累计收入，N 包括全部合格用户。每类待评估人群都需要有机会进入处理与对照组。</p>
+<h3>最终对照实验</h3><div class="pending">待填结果 · 独立测试集</div><div class="tbl t20" tabindex="0" role="region" aria-label="表格 21"><table><thead><tr><th>方法</th><th>7D 净增量</th><th>30D 净增量</th><th>60D 净增量</th><th>30D 留存增量</th></tr></thead><tbody><tr><td>Random</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>EUEN-Short</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>EUEN-Long</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>TARNet-Long</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>R-Learner-Long</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>Multi-task EUEN</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>Ours</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr></tbody></table></div>
+<p>统一发券预算、测试人群、随访窗口和数据截点，模型选择与最终测试分离。比较两项策略时在同一批用户上估计差值及其配对置信区间。最后以在线随机实验验证实际业务增量。</p></section>
+<section id="experiments"><div class="chapter">05　实验计划　/　FIELD NOTES</div><h2>先做六个探索性实验</h2>
+<p>先验证发券影响谁、影响持续多久，再判断短期与长期目标是否会产生不同决策。以下均为计划，未填入真实实验结果。</p>
+<div class="tbl t21" tabindex="0" role="region" aria-label="表格 22"><table><thead><tr><th>编号</th><th>实验名称</th><th>核心指标</th><th>目的</th></tr></thead><tbody><tr><td>Exp-01</td><td>发券对活跃度的影响</td><td>ATE、95% CI</td><td>验证活跃度变化</td></tr><tr><td>Exp-02</td><td>活跃度变化持续性</td><td>Dynamic ATE</td><td>验证长期行为影响</td></tr><tr><td>Exp-03</td><td>活跃度响应异质性</td><td>GATE、交互效应</td><td>验证不同用户的响应差异</td></tr><tr><td>Exp-04</td><td>多时间窗口收入分析</td><td>Cumulative ATE</td><td>验证收益随时间的变化</td></tr><tr><td>Exp-05</td><td>短期与长期策略一致性</td><td>Spearman、Overlap@K</td><td>验证目标用户是否改变</td></tr><tr><td>Exp-06</td><td>短期策略长期收益损失</td><td>Policy Value、95% CI</td><td>验证研究的实际业务价值</td></tr></tbody></table></div>
+<p class="call">如果短期和长期策略选人不同，但长期价值差的置信区间仍很宽，结论应保留为证据不足。先检查样本量和随访完整性，再决定是否增加模型复杂度。</p></section>
+<section id="check"><h2>实验前的数据核查</h2>
+<div class="checktop"><span id="count" aria-live="polite">已核查 0 / 7</span><small id="save">勾选状态仅保存在当前浏览器</small></div>
+<div class="checks">
+<label><input type="checkbox">能否通过用户 ID 跨天追踪同一用户？</label>
+<label><input type="checkbox">用户的随机实验分组是否长期固定？</label>
+<label><input type="checkbox">是否能获得发券前的真实历史活跃度？</label>
+<label><input type="checkbox">能否区分发券、领券、用券和权益失效时间？</label>
+<label><input type="checkbox">是否有广告行为及会员权益明细？</label>
+<label><input type="checkbox">是否有至少一个完整的长期收入观察窗口？</label>
+<label><input type="checkbox">是否已确认重复发券规则，以及后续发券是否受到历史行为影响？</label>
+</div><p>若后续发券由之前的活跃度决定，需逐期记录用户状态、决策资格与分配概率，再评估动态干预和时变混杂。</p></section>
+<section id="papers"><h2>文献与方法</h2>
+<ol class="refs">
+<li id="ref1"><a href="https://arxiv.org/abs/2010.15835">Targeting for Long-Term Outcomes ↗</a><small>短期信号与长期订阅收入策略</small></li>
+<li id="ref2"><a href="https://davidreiley.com/papers/PandoraListenerDemandCurve.html">Measuring Consumer Sensitivity to Audio Advertising: A Long-Run Field Experiment on Pandora Internet Radio ↗</a><small>广告负载、用户参与和订阅行为</small></li>
+<li id="ref3"><a href="https://imai.fas.harvard.edu/research/files/mediation.pdf">Identification, Inference and Sensitivity Analysis for Causal Mediation Effects ↗</a><small>中介效应识别与敏感性分析</small></li>
+<li id="ref4"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12002561/">Evaluating Treatment Prioritization Rules via Rank-Weighted Average Treatment Effects ↗</a><small>RATE 与排序评估</small></li>
+<li><a href="https://onlinelibrary.wiley.com/doi/10.3982/ECTA15732">Policy Learning With Observational Data ↗</a><small>约束下的策略学习</small></li>
+</ol>
+<p class="call">一张券可能改变用户今天的观看行为，也可能改变他明天的付费选择。判断策略好坏，最终要看同样的发券预算在足够长的时间里能带来多少新增收入。</p>
+<footer class="end">AA-EUEN　 / 　研究方案 <a href="#overview">回到顶部 ↑</a></footer></section>
+</main></div>
+<script>'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const buttons=all('.seg button');
+const examples=[
+[7,38,'A','B','1.00','B 的短期净增量为负。只看这一周，A 会被优先选中。'],
+[30,140,'B','A','0.30','到第 30 天，B 的累计净增量已超过 A，选择随之反转。'],
+[90,404,'B','A','2.50','到第 90 天，差距扩大。需要用相同长期窗口比较策略价值。']
+];
+buttons.forEach((b,i)=>b.onclick=()=>{
+ const [days,x,winner,other,gap,reason]=examples[i];
+ buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ $('#focus').setAttribute('x',x);
+ $('#horizonLabel').textContent='按 '+days+' 天净增量选择';
+ $('#winner').textContent='用户 '+winner;
+ $('#gap').textContent='比 '+other+' 多 '+gap+' 元';
+ $('#reason').textContent=reason;
+});
+all('.diagram').forEach(fig=>{
+ const nodes=Array.from(fig.querySelectorAll('.node')),edges=Array.from(fig.querySelectorAll('.edge'));
+ const key=n=>n.querySelector('title').textContent;
+ nodes.forEach(n=>{
+   n.setAttribute('aria-label',n.querySelector('text').textContent);
+   const select=()=>{
+    const reset=n.getAttribute('aria-pressed')==='true', near=new Set([key(n)]);
+    edges.forEach(e=>{
+      const pair=key(e).split('->'),hit=pair.includes(key(n));
+      if(hit)pair.forEach(x=>near.add(x));
+      e.classList.toggle('dim',!reset&&!hit);e.classList.toggle('lit',!reset&&hit);
+    });
+    nodes.forEach(t=>{t.classList.toggle('dim',!reset&&!near.has(key(t)));t.setAttribute('aria-pressed',String(!reset&&n===t))});
+   };
+   n.addEventListener('click',select);
+   n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}});
+ });
+});
+const sections=all('main section'),links=all('nav a'),search=$('.search input'),matches=$('#matches'),nav=$('nav');
+let current=-1;
+function track(){
+ const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+ const pct=Math.min(100,Math.max(0,Math.round(100*scrollY/max)));
+ $('#percent').textContent=pct+'%';$('#bar').style.width=pct+'%';
+ let idx=0;
+ sections.forEach((sec,i)=>{if(sec.getBoundingClientRect().top<=115)idx=i});
+ if(scrollY>=max-3)idx=sections.length-1;
+ if(idx===current)return;
+ current=idx;
+ links.forEach((a,i)=>{a.classList.toggle('active',i===idx);if(i===idx)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ const a=links[idx];a.parentElement.open=true;
+ $('#crumb').textContent=a.parentElement.querySelector('summary').childNodes[1].textContent;
+ const box=a.getBoundingClientRect(),wrap=nav.getBoundingClientRect();
+ if(box.bottom>wrap.bottom-20||box.top<wrap.top)nav.scrollTop+=box.top-wrap.top-nav.clientHeight*.45;
+}
+window.addEventListener('scroll',track,{passive:true});window.addEventListener('resize',track);window.addEventListener('load',track);track();
+function drawer(open){
+ document.body.classList.toggle('open',open);$('#shade').hidden=!open;$('#menu').setAttribute('aria-expanded',String(open));
+ if(open){current=-1;track();$('#close').focus()}else if(matchMedia('(max-width:900px)').matches)$('#menu').focus({preventScroll:true})
+}
+$('#menu').onclick=()=>drawer(true);$('#close').onclick=$('#shade').onclick=()=>drawer(false);
+window.addEventListener('resize',()=>{if(innerWidth>900&&document.body.classList.contains('open'))drawer(false)});
+function find(){
+ const q=search.value.trim().toLowerCase();
+ matches.replaceChildren();nav.hidden=!!q;matches.hidden=!q;
+ if(!q)return;
+ sections.forEach((sec,i)=>{
+  const s=(links[i].textContent+' '+sec.textContent).replace(/\s+/g,' ');
+  const hit=s.toLowerCase().indexOf(q);
+  if(hit===-1)return;
+  const a=document.createElement('a'),sub=document.createElement('small');
+  a.href='#'+sec.id;a.textContent=links[i].textContent;sub.textContent=s.slice(Math.max(0,hit-12),hit+q.length+32)+'…';
+  a.append(sub);matches.append(a)
+ });
+ if(!matches.children.length){const p=document.createElement('p');p.textContent='未找到相关章节，试试「活跃度」或「ATE」。';matches.append(p)}
+}
+search.addEventListener('input',find);
+$('#side').addEventListener('click',e=>{
+ if(!e.target.closest('a'))return;
+ search.value='';find();drawer(false);current=-1;requestAnimationFrame(track)
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(search.value){search.value='';find()}else{search.blur();drawer(false)}}
+ if(e.key==='Enter'&&e.target===search)matches.querySelector('a')?.click();
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.target.tagName!=='INPUT'){
+  e.preventDefault();if(innerWidth<=900)drawer(true);search.focus()
+ }
+});
+$('#print').onclick=()=>window.print();
+const n=$('#people');
+n.oninput=()=>{$('output').textContent=!n.value||!n.validity.valid?'请输入有效人数':(n.valueAsNumber*.12).toLocaleString('zh-CN',{maximumFractionDigits:4})+' 万元'};
+const checks=all('.checks input'),storageKey='aa-euen-check-v1';
+function unavailable(){$('#save').textContent='此浏览器仅在当前页面保留勾选'}
+function progress(){$('#count').textContent='已核查 '+checks.filter(c=>c.checked).length+' / '+checks.length}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');checks.forEach((c,i)=>c.checked=saved[i]===true)}catch{unavailable()}
+checks.forEach(c=>c.onchange=()=>{progress();try{localStorage.setItem(storageKey,JSON.stringify(checks.map(c=>c.checked)))}catch{unavailable()}});
+progress();
+</script></body></html>
