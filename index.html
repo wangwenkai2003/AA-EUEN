@@ -39,12 +39,34 @@ figure{margin:24px 0;border:1px solid #d6e3e8;border-radius:17px;background:#fff
 @media print{#side,.topbar,#toc,.pager,#shade,.seg,.skip,.diagram footer{display:none!important}.workspace{margin:0}.layout{display:block;padding:0}article{padding:0;border:0;box-shadow:none}body{background:white;font-size:11pt}.dim{opacity:1}.tbl,.scroll,.eq{overflow:visible}table{font-size:9pt}th,td{min-width:0;padding:6px}th{white-space:normal}figure,tr,.call,.formula,.route,.tbl{break-inside:avoid}h2,h3,.demo,.pending{break-after:avoid}.diagram svg{max-height:65vh;min-width:0}.route{grid-template-columns:repeat(2,1fr)}*{print-color-adjust:exact}}
 
 .focus-table{margin:18px 0 20px}.focus-table th,.focus-table td{font-size:15px;padding:15px 20px}.focus-table th:first-child{width:18%}.focus-table tbody th{background:#f3f8f8;border-top:1px solid var(--line)}.focus-table tbody th a{color:#19685e;font-weight:700}.focus-table td div{display:flex;flex-wrap:wrap;column-gap:19px;row-gap:4px;margin-top:6px}.focus-table td div a{font-size:12.5px;color:#346b90}.focus-table td div a:after{content:" →"}@media(max-width:700px){.focus-table th,.focus-table td{padding:12px 9px;font-size:14px}.focus-table th:first-child{width:66px;min-width:66px}.focus-table td div a{font-size:12px}.focus-table tbody th{vertical-align:top}}
+#side .p-menu .tree a{font-size:12.5px;padding-right:3px}.p-menu .tree{padding-left:4px}
+.protocol{overflow-wrap:anywhere}.protocol li{margin:.6em 0}.protocol ul,.protocol ol{padding-left:1.6em}
+.protocol :is(th,td){white-space:normal;overflow-wrap:anywhere;vertical-align:top;min-width:128px}
+.protocol th:first-child{width:23%;min-width:118px}.protocol th:not(:first-child){min-width:180px}
+#protocol-report th,#protocol-offset .tbl:last-of-type th{min-width:98px}
+.protocol pre{background:#142b40;color:#e0effa;padding:20px 24px;overflow:auto;border-radius:9px;font:13px/1.8 ui-monospace,Consolas,monospace;tab-size:2}
+.protocol .p-actions,.p-presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.p-actions{margin:18px 0 6px}
+.p-actions a,.protocol button{font-size:13px;padding:5px 10px;border-radius:6px;background:white;border:1px solid #c8d8e3;color:#255e7e;font-weight:550}
+.p-actions a:hover,.protocol button:hover{background:#ebf4fa;text-decoration:none}
+.protocol .p-download{background:#21695f;color:white;border-color:#21695f}.protocol .p-download:hover{background:#175348}
+.p-example{margin:18px 0 26px;background:#f4f8fa;border:1px solid #d7e3eb;padding:20px 24px;border-radius:11px;font-size:14px;font-variant-numeric:tabular-nums;break-inside:avoid}
+.p-example figcaption,.p-example label,.p-scale{display:flex;justify-content:space-between;gap:4px 12px;align-items:center;flex-wrap:wrap}
+.p-example figcaption strong{font-size:17px}.p-example small,.p-scale{color:#506578;font-size:12px}
+.p-example input{display:block;width:100%;margin:6px 0 0;height:22px;cursor:pointer;accent-color:#1d766c}
+.p-example label{font-weight:600}.p-example label b{color:#19685e;font-size:16px}
+.p-numbers{display:grid;grid-template-columns:repeat(3,1fr);margin:12px 0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.p-numbers div{text-align:center;padding:10px 0;color:#52687a;font-size:13px}.p-numbers div+div{border-left:1px solid var(--line)}
+.p-numbers strong{display:block;font-size:22px;color:#17645b;line-height:1.5}.p-numbers strong[data-sign=loss]{color:#9d4228}
+#p-explain{color:#233e52;font-weight:600}.p-presets{margin-bottom:10px}.p-presets button[aria-pressed=true]{background:#205672;color:white;border-color:#205672}
+@media(max-width:650px){.p-example{padding:14px}.p-numbers strong{font-size:18px}.p-numbers div{font-size:11px}.protocol pre{font-size:12px;padding:14px}.protocol button,.p-actions a{font-size:12px;padding:5px 7px}.p-presets{gap:5px}.protocol :is(td,th){font-size:13px}.protocol th:first-child{min-width:96px}}
+@media print{.p-actions,.protocol button,.p-presets,.p-scale,.p-example input{display:none!important}.protocol .tbl{break-inside:auto;overflow:visible}.protocol table{width:100%;table-layout:fixed}.protocol .tbl th,.protocol .tbl td{min-width:0!important;font-size:9pt;padding:5px}.protocol pre{white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;background:#f1f5f8;color:#142b40;font-size:9pt}.protocol .eq{font-size:11pt}.protocol .formula summary{list-style:none}}
+
 </style></head><body>
 <a class="skip" href="#book">跳至正文</a><div id="shade" hidden></div>
 <aside id="side" aria-label="学习工作台">
 <div class="brand"><a href="#overview"><span>RESEARCH NOTEBOOK</span><strong>AA-EUEN Lab</strong><small>因果推断 × 用户活跃度 · 双模式</small></a><button id="close" aria-label="关闭侧栏">×</button></div>
 <div class="search"><input aria-label="搜索论文或页面" type="search" placeholder="搜索论文或页面..." title="按 / 搜索"></div>
-<div id="matches" hidden></div><nav aria-label="研究章节"><div class="quick"><div class="label">工作台</div><a href="#overview">总览 · 三层研究主线</a><a href="#example">发券决策示例</a><a href="#road">研究思路总览</a><a href="#hyp">AA-EUEN · 核心假设</a></div><details class="folder" open><summary>研究设计</summary><div class="tree"><details class="folder" open><summary>阶段 1 · 现象发现</summary><div class="tree"><a href="#effect">发券与活跃度</a><a href="#duration">短期刺激与持续影响</a><a href="#horizon">短期和长期策略</a></div></details><details class="folder"><summary>阶段 2 · 机制探索</summary><div class="tree"><a href="#mediator">直接与间接路径</a><a href="#feedback">广告与会员反馈</a><a href="#paths">五条研究路径</a><a href="#identify">机制验证与识别条件</a></div></details><details class="folder"><summary>阶段 3 · 方法设计</summary><div class="tree"><a href="#choice">从证据选择模型</a><a href="#network">动态反馈候选网络</a></div></details><details class="folder"><summary>阶段 4 · 效果验证</summary><div class="tree"><a href="#metrics">因果效应评估</a><a href="#measure">机制评估</a><a href="#ranking">短长期决策差异</a><a href="#model">增量排序与校准</a><a href="#value">长期策略价值</a></div></details></div></details><details class="folder"><summary>实验计划</summary><div class="tree"><a href="#experiments">探索性实验 Exp-01 至 06</a><a href="#reversals">跨期验证 Exp-07 至 10</a><a href="#check">数据核查清单</a></div></details><details class="folder"><summary>文献与方法</summary><div class="tree"><a href="#papers">参考文献</a></div></details><div class="repo"><a href="https://github.com/wangwenkai2003/AA-EUEN" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></nav>
+<div id="matches" hidden></div><nav aria-label="研究章节"><div class="quick"><div class="label">工作台</div><a href="#overview">总览 · 三层研究主线</a><a href="#example">发券决策示例</a><a href="#road">研究思路总览</a><a href="#hyp">AA-EUEN · 核心假设</a></div><details class="folder" open><summary>研究设计</summary><div class="tree"><details class="folder" open><summary>阶段 1 · 现象层</summary><div class="tree"><a href="#effect">发券与活跃度</a><a href="#duration">短期刺激与持续影响</a><a href="#horizon">短期和长期策略</a><details class="folder p-menu"><summary>详细实验方案</summary><div class="tree"><a href="#phenomenon-protocol">方案总览</a><a href="#protocol-questions">研究问题与边界</a><a href="#protocol-data">数据需求</a><a href="#protocol-audit">P0 · 随机分流审计</a><a href="#protocol-cohort">队列与观察窗口</a><a href="#protocol-panel">P1 · 构建面板</a><a href="#protocol-offset">Exp-07 · 跨期抵消</a><a href="#protocol-flip">Exp-08 · 累计反转</a><a href="#protocol-robust">P2 · 稳健性复核</a><a href="#protocol-qa">P3 · 交付验收</a><a href="#protocol-report">结果报告模板</a><a href="#protocol-sources">方法出处</a><a href="#protocol-demo">附录 · 合成测试</a></div></details></div></details><details class="folder"><summary>阶段 2 · 机制探索</summary><div class="tree"><a href="#mediator">直接与间接路径</a><a href="#feedback">广告与会员反馈</a><a href="#paths">五条研究路径</a><a href="#identify">机制验证与识别条件</a></div></details><details class="folder"><summary>阶段 3 · 方法设计</summary><div class="tree"><a href="#choice">从证据选择模型</a><a href="#network">动态反馈候选网络</a></div></details><details class="folder"><summary>阶段 4 · 效果验证</summary><div class="tree"><a href="#metrics">因果效应评估</a><a href="#measure">机制评估</a><a href="#ranking">短长期决策差异</a><a href="#model">增量排序与校准</a><a href="#value">长期策略价值</a></div></details></div></details><details class="folder"><summary>实验计划</summary><div class="tree"><a href="#experiments">探索性实验 Exp-01 至 06</a><a href="#reversals">跨期验证 Exp-07 至 10</a><a href="#check">数据核查清单</a></div></details><details class="folder"><summary>文献与方法</summary><div class="tree"><a href="#papers">参考文献</a></div></details><div class="repo"><a href="https://github.com/wangwenkai2003/AA-EUEN" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></nav>
 <div class="sidefoot">本页阅读进度 <span id="percent">0%</span><div><i id="bar"></i></div></div>
 </aside>
 <div class="workspace">
@@ -54,7 +76,7 @@ figure{margin:24px 0;border:1px solid #d6e3e8;border-radius:17px;background:#fff
 <div class="layout"><main id="book" tabindex="-1"><article data-title="总览" data-group="home"><div class="pagehead"><div class="eyebrow">ACTIVITY-AWARE EUEN　/　研究方案</div><h1>免费看券的短期收益，会在长期反转吗？</h1><p class="lead">一张免费看券可能带来广告收入，也可能让用户推迟购买会员。两笔收入发生的时间不同，按前 7 天的净收益发券，可能错过长期更有价值的人群。</p><p class="easy">先看两笔收入如何随时间变化，再追踪用户是否因为券而多看了视频，最后检验这些信息能否帮平台把券发给更合适的人。</p><p class="deep">在同一批随机分组用户中，区分净效应符号反转与人群排序反转。固定发券预算，检验活跃度监督能否提高长期策略价值。</p></div><section id="overview"><h2>一、AA-EUEN 的三层研究主线</h2>
 <div class="tbl focus-table" id="research-focus" role="region" tabindex="0" aria-label="研究层次与核心问题">
 <table><thead><tr><th scope="col">层次</th><th scope="col">核心研究内容</th></tr></thead><tbody>
-<tr><th scope="row"><a href="#horizon">现象层</a></th><td>广告和会员收入的因果效应是否存在跨期抵消与反转？<div><a href="#exp07">Exp-07　双渠道累积曲线</a><a href="#exp08">Exp-08　净效应反转</a></div></td></tr>
+<tr><th scope="row"><a href="#horizon">现象层</a></th><td>广告和会员收入的因果效应是否存在跨期抵消与反转？<div><a href="#exp07">Exp-07　双渠道累积曲线</a><a href="#exp08">Exp-08　净效应反转</a><a href="#phenomenon-protocol">详细实验方案</a></div></td></tr>
 <tr><th scope="row"><a href="#feedback">机制层</a></th><td>干预引起的用户活跃状态变化能否解释这种现象？<div><a href="#identify">机制验证与识别条件</a><a href="#exp10">Exp-10　活跃度的预测价值</a></div></td></tr>
 <tr><th scope="row"><a href="#choice">方法层</a></th><td>能否利用这种机制改善长期因果效应估计与个性化决策？<div><a href="#exp09">Exp-09　长期决策损失</a><a href="#models">M1–M5　模型对照</a></div></td></tr>
 </tbody></table></div>
@@ -129,7 +151,735 @@ figure{margin:24px 0;border:1px solid #d6e3e8;border-radius:17px;background:#fff
 <p class="call">累计 7 天和 30 天的 ATE 不同，无法单独证明决策损失。若短期策略在 7 天占优，长期策略在 30 天胜出，且差异超出统计不确定性，再结合目标人群变化分析哪些用户被遗漏。</p>
 <p><a href="#ref1">Targeting for Long-Term Outcomes</a> 通过两项营销实验研究了如何利用短期信号优化长期订阅收入，可作为策略对比的参考。</p>
 </section>
-<div class="pager"><a href="#overview">← 上一页　总览</a><a href="#mediator">下一页　阶段 2 · 机制探索 →</a></div></article>
+<div class="pager"><a href="#overview">← 上一页　总览</a><a href="#phenomenon-protocol">下一页　现象层 · 详细实验方案 →</a></div></article>
+<article class="protocol" data-title="现象层 · 详细实验方案" data-group="protocol">
+<div class="pagehead"><div class="eyebrow">现象层　/　EXP-07 &amp; EXP-08　·　实验设计</div>
+<h1>广告与会员收入会跨期抵消吗？</h1>
+<p class="lead">假如开放免费看权益后，前 7 天每人多赚 0.15 元，接下来 23 天的会员损失要有多大，才会让整月的增量变成负数？</p>
+<p class="easy">把同一批人跟踪 30 天。先算第一周多赚了多少，再算之后的 23 天补了多少或抵掉多少。最后看两段加在一起，收入增量的方向有没有变。</p>
+<p class="deep">以首次随机分配为起点，在固定队列上估计两个渠道的意向处理效应。用三段窗口、九个相关估计量的同时置信区间检验渠道抵消、分段异向和累计反转。</p>
+<div class="p-actions"><a href="#protocol-data">数据需求</a><a href="#protocol-offset">抵消指标</a><a href="#protocol-flip">反转判定</a><a href="#protocol-qa">实施与验收</a><button class="p-download" data-source="protocol-doc" data-file="AA_EUEN_现象层实验方案_公开版.md">下载完整方案 .md ↓</button></div>
+</div>
+<section id="phenomenon-protocol"><h2>0. 实验流程与实施任务</h2><figure class="p-example">
+<figcaption><strong>后段亏多少，才会改变整月的结论？</strong><small>合成示例 · 元 / 人</small></figcaption>
+<p>固定前 7 天净增量为 +0.15 元，后段广告增量为 +0.05 元。拖动滑块，改变后段的会员收入。</p>
+<label for="p-late">第 8–30 天会员收入增量 <b id="p-vip">−0.35 元</b></label>
+<input id="p-late" type="range" min="-50" max="0" step="1" value="-35" aria-describedby="p-explain">
+<div class="p-scale"><span>−0.50</span><span>0.00</span></div>
+<div class="p-numbers"><div>第 1–7 天<strong>+0.15</strong></div><div>第 8–30 天<strong id="p-net-b">−0.30</strong></div><div>累计 30 天<strong id="p-net-h">−0.15</strong></div></div>
+<p id="p-explain" aria-live="polite">累计由正转负。后段损失超过第一周的增量。</p>
+<div class="p-presets"><button data-v="-10">部分抵消</button><button data-v="-20">恰好抵消</button><button data-v="-35">累计反转</button></div>
+<small>这里演示金额关系。真实实验还需检查 <a href="#protocol-flip">7 天与 30 天的同时置信区间</a>。</small>
+</figure>
+
+<p>请先在现有工程中定位免费看实验的分流、收入抽取与去重逻辑。新建独立目录实现本方案，沿用仓库的 SQL 引擎、配置及日志规范。保留旧评估口径用于对账，不覆盖旧报告、缓存和模型。暂不训练 EUEN、R-EUEN 或策略模型，不依赖预测分数。仅做授权范围内的只读取数，本地或受控数仓内保存结果，公开仓库只放脱敏后的设计材料。</p>
+<ol type="1">
+<li>先完成 <strong>P0 数据审计</strong>。列出能否以同一批随机单位观察完整 7、14、30 天，解释每个数据源的粒度、抽样及缺失。按第 3 节选择估计目标。</li>
+<li><strong>P1 做全体主实验</strong>。先锁定组别、起点、历时、口径、检验族和随机种子，再算三条累计曲线，估计早期、后段和全期效应及联合区间。先交付总体结果，再下钻。</li>
+<li><strong>P2 做预设分群与稳健性复核</strong>。区分预设检验、探索性线索和独立复现。数据不足时交付可验证的子集、阻塞原因、缺失字段及可执行补数方案。不能静默改实验口径。</li>
+<li><strong>P3 交付</strong>。输出代码、配置、审计、聚合 CSV、置信区间、图、报告和自动化测试。所有结论可以由配置和聚合输出复算。请先运行合成测试，再跑真实数据。参考文件 AA_EUEN_exp07_08_reference.py 仅用于核对数值。生产取数需另行实现。</li>
+</ol>
+</section>
+<section id="protocol-questions"><h2>1. 研究问题和判定单位</h2>
+<p>固定一批满足随机分配条件的用户，比较被分配到开放激励广告换取免费看权益与未开放两种方案。主要估计意向处理效应（ITT）。研究的是<strong>获得机会</strong>对人均收入的增量影响，实际曝光、观看、达标、领取、核销均为分组后的事件。若后台实际随机的是另一种策略，按配置重命名处理，不得将开放入口写成所有人都领取了一张券。</p>
+<div class="tbl" tabindex="0" role="region" aria-label="五个研究问题"><table>
+
+<thead>
+<tr>
+<th scope="col">问题</th>
+<th scope="col">比较对象</th>
+<th scope="col">能回答什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1 同窗抵消</td>
+<td>同一窗口的广告效应 A 和会员效应 V</td>
+<td>一项增长是否被另一项损失部分抵消</td>
+</tr>
+<tr>
+<td>Q2 跨期抵消</td>
+<td>早期净效应与后段净效应，分解到两渠道</td>
+<td>后续收益或损失是否抵消早期结果，哪一项贡献了主要变化</td>
+</tr>
+<tr>
+<td>Q3 累计反转（主问题）</td>
+<td>同一批人的 7 天与 30 天累计净效应</td>
+<td>初期盈利是否转为累计亏损，或反向反转</td>
+</tr>
+<tr>
+<td>Q4 单项反转</td>
+<td>分别检查 A、V 的 7 天与 30 天累计效应</td>
+<td>单项本身是否变号，还是两项符号不变、大小关系改变</td>
+</tr>
+<tr>
+<td>Q5 分群反转</td>
+<td>仅按干预前信息固定人群，组内重复 Q1–Q4</td>
+<td>哪些群体出现反转，有无可靠异质性</td>
+</tr>
+</tbody>
+</table></div>
+<p class="call"><strong>边界</strong>　正负号均针对处理组相对对照组的均值差。人均收入本身可以始终为正。不能把同一个人的前后差叫作处理效应，不能从两个实验组估计“多少个体发生了因果反转”。分群通过也只表示该组平均效应反转。按组追踪反转不等于证明短期模型选人错误，后者留给 Exp-09。活跃度是不是原因留给机制层。</p>
+</section>
+<section id="protocol-data"><h2>2. 现有资料与数据需求</h2>
+<h3 id="protocol-2-1">2.1 核对数据来源与历史口径</h3>
+<p>先从实验平台取得处理与对照的真实配置。以 10 月 15 日至 11 月 30 日共 47 天的观测窗口为例，若 12 月初发生实验切换，且 10 月 15 日至 22 日入口曝光有缺口，需核实生效时间、扩量、开关、灰度和是否重分组。曝光缺失时单独检查两项收入的覆盖情况。</p>
+<div class="tbl" tabindex="0" role="region" aria-label="历史来源核查"><table>
+
+<thead>
+<tr>
+<th scope="col">现有数据入口或线索</th>
+<th scope="col">本次用途</th>
+<th scope="col">先确认的事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>历史算法样本表</td>
+<td>定位分组和原收入字段</td>
+<td>是否仅为活跃、可触达、进入场景或被抽中的用户生成记录。若有这种筛选，需补完整分配名单</td>
+</tr>
+<tr>
+<td>会员收入日表</td>
+<td>站内外会员账本候选</td>
+<td>收入归属键与实验键关系，跨端重复、退款、付费时间、会员续费</td>
+</tr>
+<tr>
+<td>非会员激励广告行为日表</td>
+<td>入口、激励广告、行为核查</td>
+<td>非 VIP 范围是否遗漏转会员、跨场景或不再触达用户。不能直接当作全广告账本</td>
+</tr>
+<tr>
+<td>广告收入字段</td>
+<td>旧版总广告标签候选</td>
+<td>查上游 SQL 确认真正覆盖范围、币种、计价倍率、结算时间、是否为跨天窗口值</td>
+</tr>
+<tr>
+<td>会员收入字段</td>
+<td>旧版会员标签候选</td>
+<td>验证是否已含站内外、退款调整和重复订单。逐日流量才能跨天求和</td>
+</tr>
+<tr>
+<td>达标计数 / 领取计数</td>
+<td>执行链路质检</td>
+<td>前者为到达门槛，不能充当成功发券。后者须排查异常。两者都不筛 ITT 分母</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表列出待核实的数据源，具体字段以实际数据字典为准。数据字典需给出字段、表达式、物理类型、主键、单位、时间语义、空值语义、覆盖范围、SQL 文件与对应行号。若引用配置外的转换倍率，交付来源与对账证据。</p>
+<p><strong>必须解释的历史差异</strong></p>
+<ul>
+<li>分清用户天与去重人数。若两组日行数差距随日历时间扩大，核查重复访问、扩量或选样。先看原始首分配的唯一单位是否满足设计比例，再比较逐日回访。行数差距本身不足以说明随机化错误或活跃度增长。</li>
+<li>用两组各自的会员总额除以对应人数，复算人均收入。若与历史报表不符，按分母、覆盖期、收入字段、去重键和抽样条件逐步对账。保留每一步的人数、金额及差额，另行计算本次 ITT。</li>
+<li>旧版最后七天的样本行数与观察到的处理占比，只描述当时的评估记录。核对真实分配概率，按个人入组时间随访，避免用模型训练日或自然日评估窗口代替随访期。</li>
+<li>主分析先报告每个随机单位的元数。旧版按日人均、日均人数及抽样倍率外推的结果仅供对账。核对倍率来源和适用人群后才能做规模换算。</li>
+</ul>
+<h3 id="protocol-2-2">2.2 建立六类逻辑输入</h3>
+<p>以下名称是交付时的标准化别名，不预设它们在数仓中同名存在。</p>
+<div class="tbl" tabindex="0" role="region" aria-label="六类逻辑输入"><table>
+
+<thead>
+<tr>
+<th scope="col">输入</th>
+<th scope="col">主键与必要字段</th>
+<th scope="col">要解决的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>assignment 分配台账，必需</td>
+<td>experiment_id、unit_id、arm、assign_ts、stratum、p_design、ramp_version、eligible_pre、randomization_unit</td>
+<td>所有人在看到权益前如何进入研究。需要实验平台分桶或可证明等价的日志</td>
+</tr>
+<tr>
+<td>ad_daily 广告账本，必需</td>
+<td>unit_id、event_ts 或 biz_date、ad_total、settled_at、currency、广告事件去重键</td>
+<td>全端、全广告流量收入。推荐保留激励与其他广告分项，检查广告之间的替代</td>
+</tr>
+<tr>
+<td>vip_daily 会员账本，必需</td>
+<td>unit_id、支付时间或业务日、order_id、金额、退款、渠道、归属、入账时间</td>
+<td>站内外、首购、续费的净实收。已聚合时提供上游去重契约</td>
+</tr>
+<tr>
+<td>coverage 数据质量表，必需</td>
+<td>source、biz_date、partition_complete、finalized_at、覆盖人群、ID 匹配状态</td>
+<td>证明哪一天可观察，区分真零与丢数，确定结算成熟日</td>
+</tr>
+<tr>
+<td>treatment_history 执行记录，建议</td>
+<td>unit_id、策略开关、assign/change/expiry_ts、曝光、达标、发券、用券、后续分配</td>
+<td>区分持续开放、单次券、切换和交叉污染。若分配台账已记录完整策略史可合并</td>
+</tr>
+<tr>
+<td>baseline 干预前特征，分群必需</td>
+<td>unit_id、cutoff_ts、前 14 天有效观看时长、活跃日、前 30 天广告与会员收入、当时会员状态与剩余到期天数、历史覆盖标志</td>
+<td>用于平衡、A/A、异质性和降方差。缺失这些字段时仍可做可靠的全体 ITT</td>
+</tr>
+</tbody>
+</table></div>
+<p>若需要账户、设备或 其他标识符 的映射，再提供带生效区间的 ID bridge。处理前确定映射策略。实验随机到设备却将同一账户的会员订单重复贴给多设备，会夸大收入。给出一对多、多对一比例、不可匹配比例和跨组共享账户比例。出现跨组干扰时，聚类标准误也不能消除偏差，需要单独界定设备级效应及限制。</p>
+<p><strong>收入口径</strong>　优先选全广告净收入与全会员净实收，两项同币种、同归属范围。同一笔激励广告不能既进入总广告又再加一次。会员收入按实际符号存储，不预先取负。退款主口径建议回冲原订单并设置固定退款成熟期，另做按退款发生日冲减的敏感性分析。避免用 7 日滚动和、累积到当日金额、同一订单多快照相加。若只能取得部分场景收入，在图名和结论中明确范围。这里的净增量只含两项收入，不等于扣完内容、带宽或补贴成本的利润。</p>
+</section>
+<section id="protocol-audit"><h2>3. P0 · 分流和账本能否支持因果分析？</h2>
+<h3 id="protocol-3-1">3.1 先确定谁被随机，以及何时被随机</h3>
+<ol type="1">
+<li>读取实验平台规则、正式开始日、随机键、分层比例、互斥实验及历史策略。随机单位可能是账户、设备或集群。主流程以下按用户级独立随机且持续分桶撰写。</li>
+<li>从完整分配日志构建一人一行的首分配台账。重复同组记录去重，保留首次有效分配。首次出现于导出表不一定是首次随机。历史不完整时向前补日志，不能把老用户在 10/23 的第一次回访当作新入组。</li>
+<li>分配时已固定名单的实验，按统一分配时刻起算。只有在两组相同、发生在处理之前、不会被分配影响的首次资格触发，才能作为滚动入组起点。不能用首次点击、观看、领取或之后的日活定起点。</li>
+<li>仅按事前资格、预定日期和数据可观测条件纳入。付费转会员、流失、不回访、没有兑换、跨组切换均保留初始分配。若后续发生切换，另表标记其性质。不存在固定分组且实际每日重随机时，不得把某次或首次被观察到的组别解释成 30 天持续发券。可以另立“首日分配、后续按既定策略”的一次性 ITT。若要比较始终发与始终不发，需另行设计纵向试验或序列方法。</li>
+</ol>
+<h3 id="protocol-3-2">3.2 分流与账本检查</h3>
+<div class="tbl" tabindex="0" role="region" aria-label="审计检查与异常处理"><table>
+
+<thead>
+<tr>
+<th scope="col">检查</th>
+<th scope="col">具体做法</th>
+<th scope="col">异常处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样本比例失配 SRM</td>
+<td>对首分配唯一单位，按实际设计的分流批次、分层、日期核对预期人数。伯努利分流用精确二项或按设计概率计算期望与方差，固定配额检查配额本身</td>
+<td>总体 p&lt;0.001 为建议告警线，分层多次扫描校正后报告。未解释的严重失配暂停因果表述，不能改用经验 p 掩盖</td>
+</tr>
+<tr>
+<td>干预前平衡</td>
+<td>计算观看、会员状态、历史两项收入、设备等的 SMD、均值、缺失率。连续量用均差除以两组方差平均的平方根</td>
+<td>绝对 SMD&gt;0.1 建议排查，非机械剔除标准。样本极大时同时看业务量级</td>
+</tr>
+<tr>
+<td>时间与串组</td>
+<td>按初始分组统计跨组、重复分配、对照曝光、实验可达率、策略停止时间</td>
+<td>保留初始 ITT，说明稀释。跨方案时不能声称原方案始终有效</td>
+</tr>
+<tr>
+<td>完整性与重复</td>
+<td>每个来源列出日覆盖、缺分区、延迟、ID 未匹配率、订单重复率、各阶段行数和金额</td>
+<td>只有已证实完整的稀疏事件表无事件可填零。错误连接或缺失账本先修复，禁止仅保留活跃用户</td>
+</tr>
+<tr>
+<td>口径守恒</td>
+<td>对同人群同日期比较原子账本、用户日聚合、关联后的两项金额。检查分项之和</td>
+<td>若总广告含激励，不二次累加。币种、倍率和跨端归属不明时暂停总账结论</td>
+</tr>
+<tr>
+<td>负对照</td>
+<td>按将来的分配组重算干预前 7/14 天同口径收入和活跃度差异</td>
+<td>若呈系统差异，查早期干预、时间错位、选择偏差与分桶代码。单次显著不自动否定随机化</td>
+</tr>
+</tbody>
+</table></div>
+<p class="call"><strong>审计出口</strong>　按分析对象分别输出 READY、LIMITED、BLOCKED 和记载原因。完整分配、随访、收入归属不成立时，相应部分只能输出描述统计或补数需求。全体可做而分群特征缺失时，全体照常完成。原始随机配置不明时，先拿实验平台记录或等价的可信设计证据，不能用统计平衡代替随机化证明。</p>
+</section>
+<section id="protocol-cohort"><h2>4. 固定队列和观察窗口</h2>
+<h3 id="protocol-4-1">4.1 时间零点由数据精度决定</h3>
+<ul>
+<li>有精确时间时，D1 为 [t0,t0+24h)，D7 累计为 [t0,t0+7×24h)。记录时区 Asia/Shanghai。两项收入均应满足同一窗口。恰在右边界的事件进入下一个时间段。</li>
+<li>只有自然日流水且日中分配时，为避免计入处理前收入，主分析采用<strong>分配次日至第 H 个完整自然日</strong>。这一估计不包含分配当天的即时收益。同期另报包含分配当日的敏感性结果。若能精确拆分 D0，优先补回真实即时效应。若分配在零点，可用当天作 D1。</li>
+<li>先确定两个账本均已完整结算且实验方案未切换的共同截止日 C。观察期结束不等于结算数据可用，退款成熟和后补入账应单独检查。C 受缺分区或成熟期影响时回退。若切换后仍能获得账本，估计初期分配叠加后续策略的效应时单独标明。</li>
+</ul>
+<div class="tbl" tabindex="0" role="region" aria-label="最晚分配日期示例"><table>
+
+<thead>
+<tr>
+<th scope="col">假设 C 为 2026-11-30</th>
+<th scope="col">次日开始完整自然日时最晚分配日</th>
+<th scope="col">分配当天为完整 D1 时最晚分配日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7 天</td>
+<td>11/23</td>
+<td>11/24</td>
+</tr>
+<tr>
+<td>14 天</td>
+<td>11/16</td>
+<td>11/17</td>
+</tr>
+<tr>
+<td>30 天</td>
+<td>10/31</td>
+<td>11/01</td>
+</tr>
+<tr>
+<td>45 天</td>
+<td>10/16</td>
+<td>10/17</td>
+</tr>
+</tbody>
+</table></div>
+<p>精确时间请直接判断 t0 + H×24h ≤ 数据截止时刻（右开）。在示例的 47 个自然日内，60/90 天同方案无法直接验证。</p>
+<h3 id="protocol-4-2">4.2 建议冻结的方案</h3>
+<ul>
+<li><strong>主队列 C30</strong>。选有资格观察满 30 天的所有首分配单位，按统一规则截取。对这批人一起计算第 1、3、7、14、21、30 天的累计值和每日曲线。主比较 7 vs 30。分群也用这批人。无论是否持续活跃，两个端点名单、权重和分母保持一致。</li>
+<li><strong>扩量复核 C14</strong>。用能完整随访 14 天的更大队列复算 7 vs 14。C14 与 C30 有重叠，不可称独立复现。可另用未进入 C30 的较晚首次分配队列验证 7 vs 14 的短期稳定性。</li>
+<li><strong>可选分期</strong>。以早期放量和稳定期为界分层复核。若 10/23 起才可靠，完整日 C30 的新入组日期只剩 10/23–10/31。不能仅因早期曝光埋点缺失就丢掉账本完整的人，也不能把 11 月下旬所有人补算到 30 天。</li>
+<li><strong>若 C30 太小或不存在</strong>。在查看收入效应前，将 7 vs 14 指定为短窗替代并版本化。不能声称完成月度检验。若实验在所有用户同一天开始，按真实起点建单一队列，不虚构每日首分配批次。</li>
+</ul>
+</section>
+<section id="protocol-panel"><h2>5. P1 · 构建逐日面板与九项结果</h2>
+<p>先分别将广告和订单聚合为 unit_id × day，去重后再连接，禁止明细表直接多对多相乘。大数据优先按分区流式聚合，全年全量笛卡尔积不必要。</p>
+<pre tabindex="0" class="sql"><code>-- 伪 SQL。以下为逻辑视图，函数和列名按引擎映射。
+-- 主例用次日起算，C30 已在 assignment_cohort 中按事前规则固定。
+WITH spine AS (
+  SELECT c.unit_id, c.t, c.stratum, c.start_date, d.day_no,
+         DATE_ADD(c.start_date, d.day_no - 1) AS dt
+  FROM assignment_cohort c CROSS JOIN dim_day_1_to_30 d
+), joined AS (
+  SELECT s.*,
+    CASE WHEN ca.covered = 1 THEN COALESCE(a.amount,0) END AS ad,
+    CASE WHEN cv.covered = 1 THEN COALESCE(v.amount,0) END AS vip
+  FROM spine s
+  LEFT JOIN ad_by_unit_date a ON s.unit_id=a.unit_id AND s.dt=a.dt
+  LEFT JOIN vip_by_unit_date v ON s.unit_id=v.unit_id AND s.dt=v.dt
+  LEFT JOIN ad_coverage ca ON ca.dt=s.dt AND ca.unit_id=s.unit_id
+  LEFT JOIN vip_coverage cv ON cv.dt=s.dt AND cv.unit_id=s.unit_id
+)
+SELECT *, ad + vip AS net FROM joined;</code></pre>
+<p>coverage 可以由分区完整证据、稳定 ID 映射和预先明确的可观察范围合成，无需为每人每天物化覆盖表。若日志只记录当日可触达者，其他用户后续收入未知，不能用全局分区存在代替个人可观察性。保留 NULL 并在任何 SUM 之前断言无未解释缺失。</p>
+<p><strong>内部中间表</strong></p>
+<ol type="1">
+<li>cohort：unit_id、t、t0、start_date、p_design、stratum、cohort_week、eligibility_source、g_pre、followup_end、assignment_version。</li>
+<li>panel：unit_id、day_no、dt、ad、vip、net、coverage_flags。金额用原始精度或定点数，分析转 float64。检查 N×H 行、每键唯一，缺失和真实零分列。</li>
+<li>endpoints：每人一行，early_ad、early_vip、early_net、late_ad、late_vip、late_net、full_ad、full_vip、full_net。该顺序与参考脚本一致。late 指第 8–30 天这一段，full 指第 1–30 天累计。</li>
+<li>reports 只允许用聚合结果，不带明细 ID。记录数据快照、用户集合摘要、分母、参数与代码版本。用户集合摘要相同是对照窗口对齐的验收项。</li>
+</ol>
+</section>
+<section id="protocol-offset"><h2>6. Exp-07 · 两种收入如何跨期抵消？</h2>
+<h3 id="protocol-6-1">6.1 统一两个渠道的估计口径</h3>
+<p>记 A 为广告收入效应、V 为会员收入效应、N 为两者之和。用下标 E、B、H 表示早期、后段和全期。单位统一为元/随机单位/所示窗口。例如 A_E 表示每位合格用户前 7 天累计广告收入的平均处理效应。</p>
+<details class="formula" open><summary>窗口收入与平均因果效应</summary><div class="eq" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>Y</mi><mi>i</mi><mi>c</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>d</mi><mo>=</mo><mi>a</mi></mrow><mi>b</mi></munderover><msubsup><mi>y</mi><mrow><mi>i</mi><mi>d</mi></mrow><mi>c</mi></msubsup><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>τ</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msubsup><mi>Y</mi><mi>i</mi><mi>c</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>;</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msubsup><mi>Y</mi><mi>i</mi><mi>c</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>;</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mi>c</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mi>a</mi><mi>d</mi><mo>,</mo><mi>v</mi><mi>i</mi><mi>p</mi><mo>,</mo><mi>n</mi><mi>e</mi><mi>t</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Y^c_i(a,b)=\sum_{d=a}^b y^c_{id},\quad
+\tau_c(a,b)=E[Y^c_i(a,b;1)-Y^c_i(a,b;0)],\qquad
+c\in\{ad,vip,net\}.
+</annotation></semantics></math></div></details>
+<ul>
+<li>定义 E=[1,7]、B=[8,30]、H=[1,30]。各自另报处理/对照样本量、均值、标准差、零收入率、均值差、SE 与区间。总体和各预设子群同口径。</li>
+<li>简单随机分组使用组均值差。已知分流随阶段、入口或人群变化时，按真实设计分层，先在层内求均值差，再按固定目标人群组成标准化。若有个体概率变化且不能形成同概率层，使用设计概率的 Horvitz–Thompson 估计，并按相应设计计算方差。不能混用经验比例和设计概率。</li>
+<li>下面 s 为随机化分层，w_s 为目标队列该层人数占比。对所有渠道、时间端点使用相同的分层和权重。子群内权重按该子群的层人数重新归一化。</li>
+</ul>
+<details class="formula" open><summary>按分配层标准化的均值差</summary><div class="eq" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><msub><mi>w</mi><mi>s</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><msubsup><mover><mi>Y</mi><mo accent="true">¯</mo></mover><mrow><mn>1</mn><mo>,</mo><mi>s</mi></mrow><mi>c</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msubsup><mover><mi>Y</mi><mo accent="true">¯</mo></mover><mrow><mn>0</mn><mo>,</mo><mi>s</mi></mrow><mi>c</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat\tau_c(a,b)=\sum_s w_s\left(\overline{Y}^c_{1,s}(a,b)-\overline{Y}^c_{0,s}(a,b)\right).
+</annotation></semantics></math></div></details>
+<details class="formula" open><summary>已知设计概率时的 HT 估计量</summary><div class="eq" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mover><mi>τ</mi><mo accent="true">̂</mo></mover><mi>c</mi><mrow><mi>H</mi><mi>T</mi></mrow></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>T</mi><mi>i</mi></msub><msub><mi>p</mi><mi>i</mi></msub></mfrac><mo>−</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mi>T</mi><mi>i</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>i</mi></msub></mrow></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msubsup><mi>Y</mi><mi>i</mi><mi>c</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat\tau^{HT}_c(a,b)=\frac{1}{n}\sum_i\left(\frac{T_i}{p_i}-\frac{1-T_i}{1-p_i}\right)Y^c_i(a,b).
+</annotation></semantics></math></div></details>
+<p>HT 用于已知 0 &lt; p_i &lt; 1 且与设计相符的情形。若只有总体完全随机分配，固定组人数的均值差是首选。若层中有一臂缺失，先查共同支持与稀疏性，不能直接把该层效应设为零。若为集群随机，重抽样和协方差都需按实际随机化单位处理，明确每用户还是每集群的加权目标。</p>
+<h3 id="protocol-6-2">6.2 拆解与指标</h3>
+<div class="tbl" tabindex="0" role="region" aria-label="双渠道与跨期指标"><table>
+
+<thead>
+<tr>
+<th scope="col">输出</th>
+<th scope="col">定义</th>
+<th scope="col">怎样解读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每日效应</td>
+<td>τ_c(d,d)</td>
+<td>变化在哪几天出现，单日噪声较大</td>
+</tr>
+<tr>
+<td>累积效应</td>
+<td>τ_c(1,h)</td>
+<td>到第 h 天为止每人多赚或少赚多少</td>
+</tr>
+<tr>
+<td>后段增量</td>
+<td>τ_c(8,30) = τ_c(1,30) − τ_c(1,7)</td>
+<td>之后 23 天对前 7 天的结果做了多少补充或抵消</td>
+</tr>
+<tr>
+<td>日均速度变化</td>
+<td>τ_c(8,30)/23 − τ_c(1,7)/7</td>
+<td>比较长度不同的区间时衡量每天累积速度，单独对这个线性对比求区间</td>
+</tr>
+<tr>
+<td>同窗抵消额</td>
+<td>O = (abs(A)+abs(V)−abs(N))/2</td>
+<td>同号为 0，异号等于较小一项的绝对值。金额是组均效应间的抵消，不能解释为同一人损失</td>
+</tr>
+<tr>
+<td>相对抵消程度</td>
+<td>C = 2O / (abs(A)+abs(V))</td>
+<td>0 表示同向或一项为零，1 表示完全相抵。分母为 0 或低于预设有意义规模时置 NA</td>
+</tr>
+<tr>
+<td>跨期抵消额</td>
+<td>K = (abs(N_E)+abs(N_B)−abs(N_H))/2</td>
+<td>后段抵消了多少早期净效应。同样可分别计算广告、会员在两个不重叠时段的抵消</td>
+</tr>
+<tr>
+<td>渠道变化贡献</td>
+<td>A_B 与 V_B</td>
+<td>N_H − N_E = A_B + V_B。两项可正可负，分别以元/人呈现，禁止用近零净额作比例分母</td>
+</tr>
+</tbody>
+</table></div>
+<p>抵消额、比例和 K 是描述量，存在绝对值和零点非光滑问题。用有符号原始效应的联合置信区间判定，不以 C 大于某个任意数值、ROI 大于 1 或一次零点穿越代替推断。绝对值只出现在描述量中。</p>
+<h3 id="protocol-6-3">6.3 跨期渠道如何解释</h3>
+<ul>
+<li>同窗 A&gt;0、V&lt;0 说明广告收益与会员损失相抵。若两者置信方向明确，同时净增量为正，称为广告增量超过会员损失。两者反向时按实际方向描述。</li>
+<li>比较 A_E 与 V_B、V_E 与 A_B，列出早期广告收益与后段会员损失、早期会员损失与后段广告收益是否异向。它们是两个交叉观察角度，和同窗抵消额不能重复相加。</li>
+<li>早期净额为正、后段为负时，查看 A_B 和 V_B。若 A_B 仍为正而 V_B 明确为负并覆盖正项，可说“后段会员收入降幅超过广告增量”。两者都为负时报告共同贡献。声称一方明显更大前应为相应有符号对比增加预设区间。</li>
+<li>结果只分解收入变化。不能依据曲线直接宣称用户形成了习惯、用户产生免费依赖、广告引发疲劳，或增量由活跃度中介导致。</li>
+</ul>
+<p class="demo"><strong>可手算的对照例</strong></p>
+<div class="tbl" tabindex="0" role="region" aria-label="手算示例"><table>
+<thead>
+<tr>
+<th scope="col">窗口</th>
+<th style="text-align: right;">A</th>
+<th style="text-align: right;">V</th>
+<th style="text-align: right;">N</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1–7 天</td>
+<td style="text-align: right;">+0.20</td>
+<td style="text-align: right;">−0.05</td>
+<td style="text-align: right;">+0.15</td>
+</tr>
+<tr>
+<td>第 8–30 天</td>
+<td style="text-align: right;">+0.05</td>
+<td style="text-align: right;">−0.35</td>
+<td style="text-align: right;">−0.30</td>
+</tr>
+<tr>
+<td>第 1–30 天</td>
+<td style="text-align: right;">+0.25</td>
+<td style="text-align: right;">−0.40</td>
+<td style="text-align: right;">−0.15</td>
+</tr>
+</tbody>
+</table></div>
+<p>前 30 天累计有 0.25 元/人同窗抵消，C 约 0.769。两个时段间有 0.15 元/人净额抵消。广告累计为正、会员累计为负，两项本身均未变号，净效应却由正转负。将后段会员改成 −0.10，则后段净额 −0.05，全期净额 +0.10，属于部分抵消。这两个案例的统计结论还取决于区间。</p>
+</section>
+<section id="protocol-flip"><h2>7. Exp-08 · 累计效应是否反转？</h2>
+<h3 id="protocol-7-1">7.1 预设规则</h3>
+<p>对一个候选量定义可靠正为同时区间下界大于 0，可靠负为上界小于 0。其余为方向不确定。预先给定业务最小重要增量 δ 时，额外以 +δ 和 −δ 重做判定。可以为 7 天与 30 天设置不同业务门槛。金额阈值未确定时只出统计结论，不能声称业务显著。</p>
+<div class="tbl" tabindex="0" role="region" aria-label="反转判定规则"><table>
+
+<thead>
+<tr>
+<th scope="col">条件</th>
+<th scope="col">标记</th>
+<th scope="col">允许写入结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同期 A、V 一正一负，方向均可靠</td>
+<td>opposite</td>
+<td>渠道效应相互抵消</td>
+</tr>
+<tr>
+<td>分项可靠异号且净效应区间严格落在预设 (−ε,+ε) 内</td>
+<td>near_cancellation</td>
+<td>业务等效范围内接近完全抵消</td>
+</tr>
+<tr>
+<td>N_E 与 N_B 可靠异向</td>
+<td>segment_net_flip</td>
+<td>两个不重叠时段净效应相反</td>
+</tr>
+<tr>
+<td>N_E 下界 &gt; 0 且 N_H 上界 &lt; 0</td>
+<td>positive_to_negative</td>
+<td>短期正增量转为长期累计负增量</td>
+</tr>
+<tr>
+<td>N_E 上界 &lt; 0 且 N_H 下界 &gt; 0</td>
+<td>negative_to_positive</td>
+<td>短期负增量转为长期累计正增量</td>
+</tr>
+<tr>
+<td>两端同时可靠同号</td>
+<td>same_sign_at_endpoints</td>
+<td>指定端点未反转，不排除中间变号</td>
+</tr>
+<tr>
+<td>一端或两端的区间包含零</td>
+<td>inconclusive</td>
+<td>证据不足。记录点估计方向，不能报“无效”或“完全抵消”</td>
+</tr>
+</tbody>
+</table></div>
+<p>同样的端点规则用于广告和会员。累计反转与后段变号分开标记。点估计变号但区间跨零、两个区间互相重叠与否、后段变化显著，均不单独构成累计反转证据。若预设 δ 或 ε，说明由谁在何时依据哪项业务成本确定，避免看完结果再设门槛。</p>
+<p class="call"><strong>变号时间</strong>　逐日累计点估计首次穿零只记录为候选日期。若要报告有依据的变号区间，先为整条累计净效应曲线求同时置信带。取先前可靠同号日与首次可靠相反日之间的时间范围。允许多次穿越，不作唯一精确变点断言。未做全曲线校正时只报告预设端点。</p>
+<h3 id="protocol-7-2">7.2 保留窗口与渠道相关性</h3>
+<p>为每个随机单位生成一条 9 维向量 Z，按早期、后段、全期排列，每段依次为广告、会员、净额。A、V 与三个窗口高度相关。主检验族 F0 固定为这 9 个均值差，整体错误率目标 5%。同一套区间实现 Q1 至 Q4，派生各标志不再重复检验。日均速度对比、逐日穿越、分群各自注明探索性或独立检验族，不能一起当作单个 5% 全局结论。</p>
+<p><strong>大样本主实现</strong>　对独立用户随机、层内同概率且样本充分时，按每个分层和处理臂累积人数、9 维均值与样本协方差 S。计算联合协方差估计</p>
+<details class="formula" open><summary>九个效应的联合协方差</summary><div class="eq" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>Σ</mi><mo accent="true">̂</mo></mover><mo>=</mo><munder><mo>∑</mo><mi>s</mi></munder><msubsup><mi>w</mi><mi>s</mi><mn>2</mn></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msub><mi>S</mi><mrow><mn>1</mn><mo>,</mo><mi>s</mi></mrow></msub><msub><mi>n</mi><mrow><mn>1</mn><mo>,</mo><mi>s</mi></mrow></msub></mfrac><mo>+</mo><mfrac><msub><mi>S</mi><mrow><mn>0</mn><mo>,</mo><mi>s</mi></mrow></msub><msub><mi>n</mi><mrow><mn>0</mn><mo>,</mo><mi>s</mi></mrow></msub></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\widehat\Sigma=\sum_s w_s^2 \left(\frac{S_{1,s}}{n_{1,s}}+\frac{S_{0,s}}{n_{0,s}}\right).
+</annotation></semantics></math></div></details>
+<p>对任意预定线性对比 l，SE 为根号下 lᵀΣl。例如后段 SE 必须考虑两个累计端点间的协方差。不能用两个标准误直接相加或把两个端点当独立样本。</p>
+<ol type="1">
+<li>由 Σ 得相关矩阵 R。因净额等于两项之和、全期等于两段之和，矩阵可能奇异。用特征分解保留零特征值，裁剪舍入导致的极小负值，明显负值回查数据。零方差列标记退化，查结构性零、大量缺失及可支持性。不得伪造窄区间。</li>
+<li>固定随机种子，生成至少 20,000 个 N(0,R) 样本。取各样本的最大绝对坐标之 95% 分位数 c。各效应使用估计值 ± c×SE 得大样本同时区间。报告 c、样本量及随机种子。若生产实现尚不支持联合仿真，可先用 Bonferroni 的双侧临界值作保守对照。</li>
+<li>这是基于大样本正态近似的 max-|t| 校准，不能当作精确小样本检验。稀疏付费、极端长尾或聚类时，加做下述复核。无足够独立单位时输出不确定，不靠增加模拟次数解决。</li>
+<li>每日图可把同一人第 1–30 天的累计值作为另一向量，按相同方法对图中所有需要推断的坐标一起校准。图例须标 pointwise 或 simultaneous 及覆盖范围。探索图不反向修改 F0。</li>
+</ol>
+<p><strong>独立复核</strong>　在真实设计允许时，按随机化层 × 处理臂有放回抽取完整随机单位。每个抽中单位携带所有天、两项收入和基线，一次抽样复用到全部端点。至少 2,000 次试跑，建议 5,000 次复核临界结果。用中心化的 (重抽样估计值−原估计值)/原 SE 的最大绝对值分位数构建另一套同时区间。样本量很大时先物化每人 9 列，不要反复读原始流水，更不要同时申请 B×N×30 数组。按批抽权重或用分块乘子法。若原始设计为配对、集群或时间重随机，必须尊重对应的随机化结构，不能机械套用独立用户公式。</p>
+</section>
+<section id="protocol-robust"><h2>P2 · 分群与稳健性复核</h2>
+<h3 id="protocol-7-3">7.3 预设分群与独立复现</h3>
+<ul>
+<li>F1 建议先用一个主分群轴。优先选分配前完整 14 天的活跃天数，按 0、1–3、4–9、10–14 天固定划分。覆盖不足列为 unknown，不能归为 0。若实验资格排除了不活跃者，明确实际人群。可把基线会员状态、距到期日作为次级拆解，仅限确实有覆盖的人群。</li>
+<li>分群在发券前冻结。禁用发券后的实际观看增长、付费金额、是否领券、高收入订单或后续留存作为分组条件。若使用历史预测分数，必须在入组前已经可用，且未用同一随访期的结果训练或选阈值。</li>
+<li>对 K 个预设互斥群体的两个净效应端点共同控制 2K 个坐标的家族错误率。可用 Bonferroni，或在联合重抽样中取整个 2K 向量的最大标准化偏差。若还要宣称群体内某渠道也可靠变号，扩展校正集合。预设群体与事后发现分表。</li>
+<li>断言“某组与另一组不同”需直接估计组间差及区间，例如比较两组后段净效应差或组别 × 处理 × 时段对比。不能用一组显著、另一组不显著来证明异质性。若要证明<strong>人群排序反转</strong>，对同一对人群的短期组间差和长期组间差做联合异号判定。</li>
+<li>在完全未用于选群、选窗口的后续新用户或独立随机批次上冻结复现。无法取得新批次时，按随机单位、在结果分析之前划分探索与留出样本。已经看过的历史窗口按回顾性研究报告，随机拆分不能消除先前看数产生的选择影响。</li>
+</ul>
+<h3 id="protocol-7-4">7.4 功效、长尾和伪反转检查</h3>
+<ol type="1">
+<li><strong>功效</strong>。用历史未干预数据或盲化先导估计 SE。单坐标 80% 功效的近似 MDE = (c + 0.84) × SE。反转要求两端同时达标，需用两端协方差与预设正负场景模拟联合检出率。给定同号或边界场景也估误报率。按总体及各群报告，不凭总行数断言够用。</li>
+<li><strong>长尾</strong>。汇报零收入比例、付费人数、P99/P99.9、前 0.1% 金额贡献、按批次删除影响。原始未截尾金额为业务主结果。用事前固定阈值双臂一致地截尾作敏感性分析，截尾改变了估计对象，不得替换主结果。若少量订单能决定方向，标注不稳定，核对续费、退款和冲正。</li>
+<li><strong>时间稳定性</strong>。按入组周、扩量阶段分组，做逐批留一法。保持相同成熟度。对节假日、月初、续费集中日、权益到期、埋点更换、广告结算滞后做时间标注。日历日差异与入组后第 d 天差异分开画。</li>
+<li><strong>负对照与 A/A</strong>。主分析全流程在处理前收入上做伪起点检查，按真实随机化机制在层内打乱分组做无效应场景测试。置换是在检验流程和尖锐零假设，不能单独替代弱原假设下的联合区间。可用 1,000 次合成零效应重复估计误报率和其二项区间。</li>
+<li><strong>收入范围</strong>。复核全广告与激励广告、全会员与站内外分项、支付日与退款回冲等口径。旧口径只用于解释历史差异，不以哪个显著来选主指标。</li>
+<li><strong>可选降方差</strong>。先交付未经调整的主分析。再用发券前收入、观看或付费记录做 CUPED 或预设回归调整。若拟合灵活模型需交叉拟合。对所有线性关系使用同一批用户和一致的调整方式，净额与全期通过分项求和。不得输入处理后活跃度。</li>
+</ol>
+</section>
+<section id="protocol-qa"><h2>8. P3 · 代码接口与交付验收</h2>
+<h3 id="protocol-8-1">8.1 目录和配置</h3>
+<p>建议在现有工程的独立分析目录 aa_euen/phenomenon/ 中实现。真实表名放私有映射文件，以下配置为模板。null 表示审计后填写。不得把空阈值当作已验证的业务门槛。</p>
+<button class="p-download" data-source="protocol-yaml" data-file="config.yaml">下载 YAML 配置模板 ↓</button><pre tabindex="0" class="yaml" id="protocol-yaml"><code>experiment:
+  treatment: null  # 在私有配置中填写处理组编号
+  control: null  # 在私有配置中填写对照组编号
+  timezone: Asia/Shanghai
+  unit_key: null
+  assignment_rule: null
+  randomization_design: null
+  design_probability_field: null
+  assignment_log_start: null
+  planned_end_inclusive: &quot;2026-11-30&quot;
+  verified_outcome_cutoff_inclusive: null
+  cutoff_basis: null
+outcomes:
+  source_map: null
+  time_alignment: next_full_calendar_day
+  refund_rule: null
+  currency: CNY
+analysis:
+  primary_cohort: C30
+  short_days: 7
+  long_days: 30
+  plot_days: [1, 3, 7, 14, 21, 30]
+  secondary_days: [7, 14]
+  strata: []
+  subgroup_axis: active_days_pre14
+  subgroup_bins: [&quot;0&quot;, &quot;1-3&quot;, &quot;4-9&quot;, &quot;10-14&quot;, &quot;unknown&quot;]
+  alpha: 0.05
+  primary_family: [early_ad, early_vip, early_net, late_ad, late_vip, late_net, full_ad, full_vip, full_net]
+  seed: 20261231
+  gaussian_draws: 20000
+  resampling_reps: 5000
+  srm_alert: 0.001
+  meaningful_delta_cny_per_unit: null
+  equivalence_epsilon_cny_per_unit: null
+  offset_ratio_floor: null</code></pre>
+<p>若仅有日表，next_full_calendar_day 要求分配次日起算。若有时间戳，优先改成 exact_elapsed 并记录差异。若有多轮扩量，配置必须列明真实分层。offset_ratio_floor 未设时可只给抵消额。若全体首次分桶同日且样本固定，禁止重设 t0。</p>
+<p><strong>命令约定</strong>（供实现，当前并无这些生产命令）</p>
+<pre tabindex="0" class="bash"><code>python -m phenomenon.run audit --config config.yaml --out runs/v1
+python -m phenomenon.run build --config config.yaml --out runs/v1
+python -m phenomenon.run estimate --config config.yaml --out runs/v1
+python -m phenomenon.run validate --config config.yaml --out runs/v1
+python -m phenomenon.run report --config config.yaml --out runs/v1</code></pre>
+<p>建议拆分 sql/01_assignment、02_ad、03_vip、04_panel、05_baseline，以及 Python 的 cohort、estimators、inference、decision、plots、tests。保留配置快照和版本，支持仅更新图表时复用估计结果。</p>
+<h3 id="protocol-8-2">8.2 必交付文件</h3>
+<div class="tbl" tabindex="0" role="region" aria-label="交付文件清单"><table>
+
+<thead>
+<tr>
+<th scope="col">产物</th>
+<th scope="col">最低要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>data_contract.md、audit.json</td>
+<td>实际字段、时间零点、分配规则、缺分区、样本抽样、干预可识别性、历史差异、阻塞原因</td>
+</tr>
+<tr>
+<td>cohort_flow.csv</td>
+<td>每步处理和对照唯一人数、去重、排除原因、跨组数、完整 7/14/30 天可用人数、确定的截止日</td>
+</tr>
+<tr>
+<td>balance.csv、coverage.csv</td>
+<td>设计概率、分流量、SRM、SMD、缺失率、订单与激励广告守恒、预处理负对照</td>
+</tr>
+<tr>
+<td>daily_effects.csv、window_effects.csv</td>
+<td>cohort、group、start_day、end_day、window_type、channel、n_t、n_c、mean_t、mean_c、estimate、se、point_lo/hi、sim_lo/hi、family、unit、estimator</td>
+</tr>
+<tr>
+<td>cancellation.csv</td>
+<td>每窗口带符号的 A/V/N、抵消额、C、K、跨期交叉方向、分母告警、是否有可靠抵消证据</td>
+</tr>
+<tr>
+<td>reversals.csv</td>
+<td>群体、渠道、早期/后段/全期估计及同时区间、端点反转、分段异向、实际重要性门槛、点估计过零日、可支持的变号区间、确认级别</td>
+</tr>
+<tr>
+<td>covariance.npz、inference.json</td>
+<td>坐标顺序、联合协方差、临界值、校正范围、随机种子、MDE、功效情景</td>
+</tr>
+<tr>
+<td>robustness.csv、qa.json</td>
+<td>稳健性结果、负对照、未通过项目、金额与样本守恒误差、合成测试通过情况</td>
+</tr>
+<tr>
+<td>report.md 与 figures/</td>
+<td>首屏先写可识别范围、证据强度、结论及主要局限，再给图表与复现方式。不输出个人明细</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>图 1</strong>　三条累计收入效应曲线，共用元/人纵轴、零线和主窗口竖线，标注固定分母、置信带类型。<br />
+<strong>图 2</strong>　从前 7 天净额起步，依次加后段广告和后段会员，落到 30 天净额的瀑布图。<br />
+<strong>图 3</strong>　各预设群体 7 天与 30 天净效应双点区间图，按事前业务顺序排列，标出不确定结论。<br />
+<strong>图 4</strong>　入组周 × 随访天数热图，未成熟留白，明确哪些单元格可比较。<br />
+<strong>附图</strong>　每日增量、三项后段日均速率、样本与覆盖漏斗、长尾敏感性。正负号含义在图例明示。</p>
+<h3 id="protocol-8-3">8.3 自动测试最低集合</h3>
+<div class="tbl" tabindex="0" role="region" aria-label="自动测试用例"><table>
+
+<thead>
+<tr>
+<th scope="col">用例</th>
+<th scope="col">预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E 净 +0.15、B 净 −0.30</td>
+<td>H 净 −0.15。区间足够窄时累计由正转负</td>
+</tr>
+<tr>
+<td>E 净 +0.15、B 净 −0.05</td>
+<td>H 净 +0.10。有跨期抵消，无指定端点反转</td>
+</tr>
+<tr>
+<td>以上净额同时取负</td>
+<td>正确识别反方向</td>
+</tr>
+<tr>
+<td>广告 +0.20、会员 −0.20</td>
+<td>分项可靠异号时存在抵消。净额接近零需等效界值支持</td>
+</tr>
+<tr>
+<td>两项同号，或两项都接近零</td>
+<td>同号抵消额为零，小分母不输出误导性比例</td>
+</tr>
+<tr>
+<td>点估计过零但同时区间含零</td>
+<td>inconclusive</td>
+</tr>
+<tr>
+<td>D7 末、D8 初、D30 末、D31 初的边界事件</td>
+<td>无重计无漏计，D31 不进入 C30</td>
+</tr>
+<tr>
+<td>缺一天结算分区、用户未出现、真实零交易</td>
+<td>分区缺失阻塞对应窗口，完整账本上的零交易保留为零</td>
+</tr>
+<tr>
+<td>同一订单关联多设备，重复分配及真实串组</td>
+<td>重复金额被检测。真实串组不改变初始 ITT</td>
+</tr>
+<tr>
+<td>两批分流概率不同，且收入基线不同</td>
+<td>各批层内差均为零时，标准化后仍为零。朴素组差可能有偏</td>
+</tr>
+<tr>
+<td>7、30 天人数恰好相等但 ID 集合不同</td>
+<td>集合校验失败</td>
+</tr>
+<tr>
+<td>选择高活跃回访者才有分析行</td>
+<td>测试能识别错误的处理后筛选与分母变化</td>
+</tr>
+</tbody>
+</table></div>
+<p>机械不变量逐项断言，货币聚合阶段使用定点核对，浮点估计阶段使用相对及绝对容差。包括 A+V=N、E+B=H、每日之和=累计、子群按人数加权重构可比总体（当整体与子组标准化使用一致的细分层或相同单位权重时）、Var(N)=Var(A)+Var(V)+2Cov(A,V)、Var(B)=Var(H)+Var(E)−2Cov(H,E)。若分层估计在总体与子群内采用不同权重，不强求有限样本完全相等，另列统一细分层对账结果。</p>
+</section>
+<section id="protocol-report"><h2>9. 首轮结果报告模板</h2>
+<div class="pending">待填结果 · 真实实验尚未评估</div><p>先给一张主表，分项使用带符号的均值差，括号内给 95% 同时区间。</p>
+<div class="tbl" tabindex="0" role="region" aria-label="首轮报告模板"><table>
+<thead>
+<tr>
+<th scope="col">固定人群</th>
+<th scope="col">处理/对照数</th>
+<th scope="col">广告增量</th>
+<th scope="col">会员增量</th>
+<th scope="col">净增量</th>
+<th scope="col">判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C30 第 1–7 天</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>同窗抵消？</td>
+</tr>
+<tr>
+<td>C30 第 8–30 天</td>
+<td>同上</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>抵消前段？</td>
+</tr>
+<tr>
+<td>C30 第 1–30 天</td>
+<td>同上</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>累计反转？</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后回答五个问题。</p>
+<ol type="1">
+<li>本次识别的是单次券、持续开放，还是一次分配叠加后续策略？能可靠观察多长时间？</li>
+<li>广告和会员两项是否在同一窗口相抵？哪个时段和哪个渠道推动了净额变化？</li>
+<li>总体或哪些预设群体有可靠累计反转证据，哪些只是点估计穿零？</li>
+<li>排除账本时间差、分群筛选、长尾订单与扩量构成影响后，结论是否稳定？</li>
+<li>哪些结果支持进入机制研究？若只有抵消，下一步研究渠道竞争。若可靠反转，优先复现并研究活跃度。若同号但排名可疑，可单独开展 Exp-09。若证据不足，先报功效与补数需求。</li>
+</ol>
+</section>
+<section id="protocol-sources"><h2>10. 方法出处</h2>
+<ul>
+<li>Fabijan 等，<a rel="noopener" target="_blank" href="https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/">Diagnosing Sample Ratio Mismatch in Online Controlled Experiments</a>，用于分流与选样排查。</li>
+<li><a rel="noopener" target="_blank" href="https://www.microsoft.com/en-us/research/publication/pitfalls-of-long-term-online-controlled-experiments/">Pitfalls of Long-Term Online Controlled Experiments</a>，用于长期实验的可比性与解释风险。</li>
+<li>Chernozhukov、Chetverikov、Kato，<a rel="noopener" target="_blank" href="https://arxiv.org/abs/1212.6906">Gaussian Approximations and Multiplier Bootstrap for Maxima of Sums of High-Dimensional Random Vectors</a>，用于最大统计量与联合推断的理论背景。</li>
+</ul>
+<p>分组日期、7/30 天、活跃度分层边界及告警阈值是本项目的建议设计，均需在看效应结果前冻结。文献未声称本项目已经存在跨期反转。</p>
+</section>
+<section id="protocol-demo"><h2>附录 · 参考实现与合成测试</h2>
+<p>使用 Python 3.10+ 和 NumPy 1.22+。下载下方脚本，在脚本所在目录执行以下命令，无需业务数据。</p><button class="p-download" data-source="protocol-python" data-file="AA_EUEN_exp07_08_reference.py">下载 Python 参考实现 ↓</button>
+<pre tabindex="0" class="bash"><code>python AA_EUEN_exp07_08_reference.py
+python AA_EUEN_exp07_08_reference.py --null-check</code></pre>
+<ul>
+<li>基础测试已通过，覆盖正转负、负转正、后段为负但全期仍为正、宽区间不判定、协方差恒等式、重复单位、缺窗、非有限值和无共同支持。</li>
+<li>固定随机种子，1,000 次高斯零效应模拟，每次 2,000 个独立单位、9 个相关效应、3,000 次联合临界值抽样。本次运行中 56 次至少有一个区间未覆盖零，0 次误报累计净反转。首项的比例 5.6% 对应 1,000 次有限模拟的波动，不代表真实长尾收入的误报率。生产建议仍用 20,000 次以上临界值抽样。</li>
+<li>两个 100 人的分层，第一层收入为 0，第二层收入为 8，处理比例分别为 90% 和 10%。层内均无处理效应。直接合并会得到 −6.4，按固定分层权重估计恢复为 0。</li>
+<li>脚本中的处理矩阵只用于数值验收，调用者负责随机单位真实性、完整随访、无缺失 ID、账本与权重审计。真实数据必须另外验证稀疏付费、极端金额和实验分配结构下的区间覆盖。</li>
+</ul>
+</section>
+<div class="pager"><a href="#effect">← 上一页　阶段 1 · 现象发现</a><a href="#mediator">下一页　阶段 2 · 机制探索 →</a></div></article>
 <article data-title="阶段 2 · 机制探索" data-group="mechanism"><div class="pagehead"><div class="eyebrow">MECHANISM</div><h1>活跃度、广告与会员如何相互影响？</h1><p class="easy">用户可能因为免费而多看视频，也可能因为广告中断而减少下次观看。沿着图中的箭头，把当天发生的事和下一次访问分开。</p><p class="deep">区分收入结果、用户行为和体验。发券的随机性可以帮助识别总效应，识别中介与反馈还需核查时序、共同原因和后续干预。</p></div><section id="mediator"><h2>一、发券通过哪些路径影响收入？</h2>
 <p>免费权益可能直接带来广告机会，也可能替代原本的会员付费。用户还可能因为观看门槛降低而看得更多，随后改变广告消费和会员购买。后一条路径中的活跃度是候选中介变量。</p>
 <figure class="diagram g0"><figcaption>图 1　免费权益与收入的直接、间接路径</figcaption><div class="scroll"><svg role="group" aria-label="免费权益与收入的直接、间接路径"
@@ -394,7 +1144,7 @@ figure{margin:24px 0;border:1px solid #d6e3e8;border-radius:17px;background:#fff
 <p class="call">即使发券随机，未观测需求仍可能同时影响活跃度与收入。先核查中介先于结果、充分控制共同原因等条件，并做<a href="#ref3">敏感性分析</a>。若早期处理还会改变后续混杂因素，需评估纵向中介方法是否适用。</p>
 <h3 id="identify-3">4.3 第三层 · 额外随机实验</h3><div class="tbl t13" tabindex="0" role="region" aria-label="表格 14"><table><thead><tr><th>实验</th><th>控制变量</th><th>改变变量</th><th>验证机制</th></tr></thead><tbody><tr><td>A</td><td>用户资格、观察周期</td><td>是否提供免费看权益</td><td>发券对活跃度的影响</td></tr><tr><td>B</td><td>免费解锁内容和时长</td><td>广告负载</td><td>广告体验对未来活跃度的影响</td></tr><tr><td>C</td><td>广告规则</td><td>免费权益持续时间</td><td>消费习惯的形成</td></tr><tr><td>D</td><td>其他权益和推荐策略</td><td>是否提供临时会员体验</td><td>会员体验对活跃度的影响</td></tr></tbody></table></div>
 <p>每次只改变一个可控条件。临时授予会员体验和用户主动购买会员对应不同的因果问题，应分别陈述结论。</p></section>
-<div class="pager"><a href="#effect">← 上一页　阶段 1 · 现象发现</a><a href="#choice">下一页　阶段 3 · 方法设计 →</a></div></article>
+<div class="pager"><a href="#phenomenon-protocol">← 上一页　现象层 · 详细实验方案</a><a href="#choice">下一页　阶段 3 · 方法设计 →</a></div></article>
 <article data-title="阶段 3 · 方法设计" data-group="method"><div class="pagehead"><div class="eyebrow">METHODOLOGY</div><h1>从行为证据到候选网络</h1><p class="easy">先用简单模型回答「发券能多赚多少」，再看预测「用户会多看多少」是否有帮助。只有反馈路径得到支持，才进一步模拟未来状态。</p><p class="deep">固定数据、预测窗口和预算，依次检验收入拆分、行为监督、异质性响应与跨期状态更新的边际贡献。</p></div><section id="choice"><h2>一、哪些证据值得增加一个网络模块？</h2>
 <p>先以相同时间窗口的收入模型作基线。根据行为变化、异质性与跨期反馈的证据逐项增加模块，记录每项改动能否带来独立测试集上的策略收益。</p>
 <div class="tbl t14" tabindex="0" role="region" aria-label="表格 15"><table><thead><tr><th>前期实验发现</th><th>对应的模型设计</th><th>设计依据</th></tr></thead><tbody><tr><td>发券显著影响活跃度</td><td>多任务 Uplift 网络</td><td>引入行为监督信号</td></tr><tr><td>活跃度增量具有显著异质性</td><td>Activity Uplift Tower</td><td>单独学习行为响应</td></tr><tr><td>活跃度具有可识别的中介效应</td><td>Causal Mediation Network</td><td>显式建模中介作用</td></tr><tr><td>广告与会员存在竞争关系</td><td>MMoE / PLE 等多任务结构</td><td>缓解任务冲突</td></tr><tr><td>活跃度和变现行为存在动态反馈</td><td>时序因果模型</td><td>学习跨时间状态变化</td></tr><tr><td>短期最优与长期最优不一致</td><td>多时间窗口 Uplift / Long-term Targeting</td><td>优化长期决策</td></tr><tr><td>存在连续多次发券决策</td><td>Dynamic Treatment Regime</td><td>优化序列干预策略</td></tr></tbody></table></div>
@@ -647,11 +1397,11 @@ V_H(\pi_{long})-V_H(\pi_{short})</annotation></semantics></math></div></details>
 <p class="call">如果短期和长期策略选人不同，但长期价值差的置信区间仍很宽，结论应保留为证据不足。先检查样本量和随访完整性，再决定是否增加模型复杂度。</p></section>
 <section id="reversals"><h2>二、跨期验证 · Exp-07 至 Exp-10</h2>
 <p>以下为待验证的实验设计。以 7 天和 30 天为例，按实际可用的完整随访期预先确定窗口。比较时始终使用同一批合格用户，保留未领券和未观看的随机分组用户。</p>
-<h3 id="exp07">2.1　Exp-07 · 两种收入何时抵消？</h3>
+<p><a href="#phenomenon-protocol">查看现象层详细实验方案 →</a></p><h3 id="exp07">2.1　Exp-07 · 两种收入何时抵消？</h3>
 <p>从随机分组日开始，逐日画出广告收入、会员收入和两者之和的累计处理效应，标出权益结束日。会员收入减少时保留负号。若两项异号，比较新增广告收入能否覆盖会员损失，并用分段增量定位差距变化的时间。</p>
-<h3 id="exp08">2.2　Exp-08 · 同一人群的净效应会变号吗？</h3>
+<p><a href="#protocol-offset">查看 Exp-07 的计算步骤与指标 →</a></p><h3 id="exp08">2.2　Exp-08 · 同一人群的净效应会变号吗？</h3>
 <p>用发券前的观看时长和会员历史预先分组，在独立样本上比较每组 7 天和 30 天的净 GATE。按随机化单位配对重抽样，保留同一用户两个窗口的关联。只有两个窗口的同时置信区间分居零的两侧，才将该组标记为有反转证据。多组检验时校正多重比较。</p>
-<h3 id="exp09">2.3　Exp-09 · 排序变化是否带来收入损失？</h3>
+<p><a href="#protocol-flip">查看 Exp-08 的联合区间与判定规则 →</a></p><h3 id="exp09">2.3　Exp-09 · 排序变化是否带来收入损失？</h3>
 <p>在相同发券比例下比较短期与长期策略。用 Spearman 和 Top-K 重合率描述选人差异，用同一长期窗口的<a href="#value">策略价值</a>之差和配对置信区间判断经济影响。即使两份名单差别很大，也可能没有可检测的收入差。</p>
 <h3 id="exp10">2.4　Exp-10 · 活跃度能帮助识别反转吗？</h3>
 <p>固定发券前特征、训练样本、优化预算和测试窗口。仅在训练时提供发券后的活跃度标签。对比各模型预测的分组短长期效应与独立实验估计，并比较同一预算下的长期总账增量。</p>
@@ -851,4 +1601,624 @@ window.addEventListener('load',track);
 document.addEventListener('toggle',e=>{if(e.target.matches('.formula'))requestAnimationFrame(track)},true);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 route();
+</script><script type="text/plain" id="protocol-doc"># AA-EUEN｜现象层实验实施方案
+
+**交付对象**　负责免费看实验数据和离线评估的 Codex  
+**范围**　Exp-07 双渠道跨期抵消、Exp-08 累计效应反转。复用 Exp-01 至 06 的基础审计。版本 1.0。  
+**工作状态**　研究设计。尚未访问原始分流日志或用户级账本，文内算例均为合成数据。公开版采用逻辑别名，真实实验编号、表名和历史金额由受控环境中的映射与对账记录提供。
+
+## 0. 实验流程与实施任务
+
+请先在现有工程中定位免费看实验的分流、收入抽取与去重逻辑。新建独立目录实现本方案，沿用仓库的 SQL 引擎、配置及日志规范。保留旧评估口径用于对账，不覆盖旧报告、缓存和模型。暂不训练 EUEN、R-EUEN 或策略模型，不依赖预测分数。仅做授权范围内的只读取数，本地或受控数仓内保存结果，公开仓库只放脱敏后的设计材料。
+
+1. 先完成 **P0 数据审计**。列出能否以同一批随机单位观察完整 7、14、30 天，解释每个数据源的粒度、抽样及缺失。按第 3 节选择估计目标。
+2. **P1 做全体主实验**。先锁定组别、起点、历时、口径、检验族和随机种子，再算三条累计曲线，估计早期、后段和全期效应及联合区间。先交付总体结果，再下钻。
+3. **P2 做预设分群与稳健性复核**。区分预设检验、探索性线索和独立复现。数据不足时交付可验证的子集、阻塞原因、缺失字段及可执行补数方案。不能静默改实验口径。
+4. **P3 交付**。输出代码、配置、审计、聚合 CSV、置信区间、图、报告和自动化测试。所有结论可以由配置和聚合输出复算。请先运行合成测试，再跑真实数据。参考文件 AA_EUEN_exp07_08_reference.py 仅用于核对数值。生产取数需另行实现。
+
+## 1. 研究问题和判定单位
+
+固定一批满足随机分配条件的用户，比较被分配到开放激励广告换取免费看权益与未开放两种方案。主要估计意向处理效应（ITT）。研究的是**获得机会**对人均收入的增量影响，实际曝光、观看、达标、领取、核销均为分组后的事件。若后台实际随机的是另一种策略，按配置重命名处理，不得将开放入口写成所有人都领取了一张券。
+
+| 问题 | 比较对象 | 能回答什么 |
+|---|---|---|
+| Q1 同窗抵消 | 同一窗口的广告效应 A 和会员效应 V | 一项增长是否被另一项损失部分抵消 |
+| Q2 跨期抵消 | 早期净效应与后段净效应，分解到两渠道 | 后续收益或损失是否抵消早期结果，哪一项贡献了主要变化 |
+| Q3 累计反转（主问题） | 同一批人的 7 天与 30 天累计净效应 | 初期盈利是否转为累计亏损，或反向反转 |
+| Q4 单项反转 | 分别检查 A、V 的 7 天与 30 天累计效应 | 单项本身是否变号，还是两项符号不变、大小关系改变 |
+| Q5 分群反转 | 仅按干预前信息固定人群，组内重复 Q1–Q4 | 哪些群体出现反转，有无可靠异质性 |
+
+**边界**　正负号均针对处理组相对对照组的均值差。人均收入本身可以始终为正。不能把同一个人的前后差叫作处理效应，不能从两个实验组估计“多少个体发生了因果反转”。分群通过也只表示该组平均效应反转。按组追踪反转不等于证明短期模型选人错误，后者留给 Exp-09。活跃度是不是原因留给机制层。
+
+## 2. 现有资料与数据需求
+
+### 2.1 核对数据来源与历史口径
+
+先从实验平台取得处理与对照的真实配置。以 10 月 15 日至 11 月 30 日共 47 天的观测窗口为例，若 12 月初发生实验切换，且 10 月 15 日至 22 日入口曝光有缺口，需核实生效时间、扩量、开关、灰度和是否重分组。曝光缺失时单独检查两项收入的覆盖情况。
+
+| 现有数据入口或线索 | 本次用途 | 先确认的事项 |
+|---|---|---|
+| 历史算法样本表 | 定位分组和原收入字段 | 是否仅为活跃、可触达、进入场景或被抽中的用户生成记录。若有这种筛选，需补完整分配名单 |
+| 会员收入日表 | 站内外会员账本候选 | 收入归属键与实验键关系，跨端重复、退款、付费时间、会员续费 |
+| 非会员激励广告行为日表 | 入口、激励广告、行为核查 | 非 VIP 范围是否遗漏转会员、跨场景或不再触达用户。不能直接当作全广告账本 |
+| 广告收入字段 | 旧版总广告标签候选 | 查上游 SQL 确认真正覆盖范围、币种、计价倍率、结算时间、是否为跨天窗口值 |
+| 会员收入字段 | 旧版会员标签候选 | 验证是否已含站内外、退款调整和重复订单。逐日流量才能跨天求和 |
+| 达标计数 / 领取计数 | 执行链路质检 | 前者为到达门槛，不能充当成功发券。后者须排查异常。两者都不筛 ITT 分母 |
+
+上表列出待核实的数据源，具体字段以实际数据字典为准。数据字典需给出字段、表达式、物理类型、主键、单位、时间语义、空值语义、覆盖范围、SQL 文件与对应行号。若引用配置外的转换倍率，交付来源与对账证据。
+
+**必须解释的历史差异**
+
+- 分清用户天与去重人数。若两组日行数差距随日历时间扩大，核查重复访问、扩量或选样。先看原始首分配的唯一单位是否满足设计比例，再比较逐日回访。行数差距本身不足以说明随机化错误或活跃度增长。
+- 用两组各自的会员总额除以对应人数，复算人均收入。若与历史报表不符，按分母、覆盖期、收入字段、去重键和抽样条件逐步对账。保留每一步的人数、金额及差额，另行计算本次 ITT。
+- 旧版最后七天的样本行数与观察到的处理占比，只描述当时的评估记录。核对真实分配概率，按个人入组时间随访，避免用模型训练日或自然日评估窗口代替随访期。
+- 主分析先报告每个随机单位的元数。旧版按日人均、日均人数及抽样倍率外推的结果仅供对账。核对倍率来源和适用人群后才能做规模换算。
+
+### 2.2 建立六类逻辑输入
+
+以下名称是交付时的标准化别名，不预设它们在数仓中同名存在。
+
+| 输入 | 主键与必要字段 | 要解决的问题 |
+|---|---|---|
+| assignment 分配台账，必需 | experiment_id、unit_id、arm、assign_ts、stratum、p_design、ramp_version、eligible_pre、randomization_unit | 所有人在看到权益前如何进入研究。需要实验平台分桶或可证明等价的日志 |
+| ad_daily 广告账本，必需 | unit_id、event_ts 或 biz_date、ad_total、settled_at、currency、广告事件去重键 | 全端、全广告流量收入。推荐保留激励与其他广告分项，检查广告之间的替代 |
+| vip_daily 会员账本，必需 | unit_id、支付时间或业务日、order_id、金额、退款、渠道、归属、入账时间 | 站内外、首购、续费的净实收。已聚合时提供上游去重契约 |
+| coverage 数据质量表，必需 | source、biz_date、partition_complete、finalized_at、覆盖人群、ID 匹配状态 | 证明哪一天可观察，区分真零与丢数，确定结算成熟日 |
+| treatment_history 执行记录，建议 | unit_id、策略开关、assign/change/expiry_ts、曝光、达标、发券、用券、后续分配 | 区分持续开放、单次券、切换和交叉污染。若分配台账已记录完整策略史可合并 |
+| baseline 干预前特征，分群必需 | unit_id、cutoff_ts、前 14 天有效观看时长、活跃日、前 30 天广告与会员收入、当时会员状态与剩余到期天数、历史覆盖标志 | 用于平衡、A/A、异质性和降方差。缺失这些字段时仍可做可靠的全体 ITT |
+
+若需要账户、设备或 其他标识符 的映射，再提供带生效区间的 ID bridge。处理前确定映射策略。实验随机到设备却将同一账户的会员订单重复贴给多设备，会夸大收入。给出一对多、多对一比例、不可匹配比例和跨组共享账户比例。出现跨组干扰时，聚类标准误也不能消除偏差，需要单独界定设备级效应及限制。
+
+**收入口径**　优先选全广告净收入与全会员净实收，两项同币种、同归属范围。同一笔激励广告不能既进入总广告又再加一次。会员收入按实际符号存储，不预先取负。退款主口径建议回冲原订单并设置固定退款成熟期，另做按退款发生日冲减的敏感性分析。避免用 7 日滚动和、累积到当日金额、同一订单多快照相加。若只能取得部分场景收入，在图名和结论中明确范围。这里的净增量只含两项收入，不等于扣完内容、带宽或补贴成本的利润。
+
+## 3. P0 · 分流和账本能否支持因果分析？
+
+### 3.1 先确定谁被随机，以及何时被随机
+
+1. 读取实验平台规则、正式开始日、随机键、分层比例、互斥实验及历史策略。随机单位可能是账户、设备或集群。主流程以下按用户级独立随机且持续分桶撰写。
+2. 从完整分配日志构建一人一行的首分配台账。重复同组记录去重，保留首次有效分配。首次出现于导出表不一定是首次随机。历史不完整时向前补日志，不能把老用户在 10/23 的第一次回访当作新入组。
+3. 分配时已固定名单的实验，按统一分配时刻起算。只有在两组相同、发生在处理之前、不会被分配影响的首次资格触发，才能作为滚动入组起点。不能用首次点击、观看、领取或之后的日活定起点。
+4. 仅按事前资格、预定日期和数据可观测条件纳入。付费转会员、流失、不回访、没有兑换、跨组切换均保留初始分配。若后续发生切换，另表标记其性质。不存在固定分组且实际每日重随机时，不得把某次或首次被观察到的组别解释成 30 天持续发券。可以另立“首日分配、后续按既定策略”的一次性 ITT。若要比较始终发与始终不发，需另行设计纵向试验或序列方法。
+
+### 3.2 分流与账本检查
+
+| 检查 | 具体做法 | 异常处理 |
+|---|---|---|
+| 样本比例失配 SRM | 对首分配唯一单位，按实际设计的分流批次、分层、日期核对预期人数。伯努利分流用精确二项或按设计概率计算期望与方差，固定配额检查配额本身 | 总体 p<0.001 为建议告警线，分层多次扫描校正后报告。未解释的严重失配暂停因果表述，不能改用经验 p 掩盖 |
+| 干预前平衡 | 计算观看、会员状态、历史两项收入、设备等的 SMD、均值、缺失率。连续量用均差除以两组方差平均的平方根 | 绝对 SMD>0.1 建议排查，非机械剔除标准。样本极大时同时看业务量级 |
+| 时间与串组 | 按初始分组统计跨组、重复分配、对照曝光、实验可达率、策略停止时间 | 保留初始 ITT，说明稀释。跨方案时不能声称原方案始终有效 |
+| 完整性与重复 | 每个来源列出日覆盖、缺分区、延迟、ID 未匹配率、订单重复率、各阶段行数和金额 | 只有已证实完整的稀疏事件表无事件可填零。错误连接或缺失账本先修复，禁止仅保留活跃用户 |
+| 口径守恒 | 对同人群同日期比较原子账本、用户日聚合、关联后的两项金额。检查分项之和 | 若总广告含激励，不二次累加。币种、倍率和跨端归属不明时暂停总账结论 |
+| 负对照 | 按将来的分配组重算干预前 7/14 天同口径收入和活跃度差异 | 若呈系统差异，查早期干预、时间错位、选择偏差与分桶代码。单次显著不自动否定随机化 |
+
+**审计出口**　按分析对象分别输出 READY、LIMITED、BLOCKED 和记载原因。完整分配、随访、收入归属不成立时，相应部分只能输出描述统计或补数需求。全体可做而分群特征缺失时，全体照常完成。原始随机配置不明时，先拿实验平台记录或等价的可信设计证据，不能用统计平衡代替随机化证明。
+
+## 4. 固定队列和观察窗口
+
+### 4.1 时间零点由数据精度决定
+
+- 有精确时间时，D1 为 [t0,t0+24h)，D7 累计为 [t0,t0+7×24h)。记录时区 Asia/Shanghai。两项收入均应满足同一窗口。恰在右边界的事件进入下一个时间段。
+- 只有自然日流水且日中分配时，为避免计入处理前收入，主分析采用**分配次日至第 H 个完整自然日**。这一估计不包含分配当天的即时收益。同期另报包含分配当日的敏感性结果。若能精确拆分 D0，优先补回真实即时效应。若分配在零点，可用当天作 D1。
+- 先确定两个账本均已完整结算且实验方案未切换的共同截止日 C。观察期结束不等于结算数据可用，退款成熟和后补入账应单独检查。C 受缺分区或成熟期影响时回退。若切换后仍能获得账本，估计初期分配叠加后续策略的效应时单独标明。
+
+| 假设 C 为 2026-11-30 | 次日开始完整自然日时最晚分配日 | 分配当天为完整 D1 时最晚分配日 |
+|---|---|---|
+| 7 天 | 11/23 | 11/24 |
+| 14 天 | 11/16 | 11/17 |
+| 30 天 | 10/31 | 11/01 |
+| 45 天 | 10/16 | 10/17 |
+
+精确时间请直接判断 t0 + H×24h ≤ 数据截止时刻（右开）。在示例的 47 个自然日内，60/90 天同方案无法直接验证。
+
+### 4.2 建议冻结的方案
+
+- **主队列 C30**。选有资格观察满 30 天的所有首分配单位，按统一规则截取。对这批人一起计算第 1、3、7、14、21、30 天的累计值和每日曲线。主比较 7 vs 30。分群也用这批人。无论是否持续活跃，两个端点名单、权重和分母保持一致。
+- **扩量复核 C14**。用能完整随访 14 天的更大队列复算 7 vs 14。C14 与 C30 有重叠，不可称独立复现。可另用未进入 C30 的较晚首次分配队列验证 7 vs 14 的短期稳定性。
+- **可选分期**。以早期放量和稳定期为界分层复核。若 10/23 起才可靠，完整日 C30 的新入组日期只剩 10/23–10/31。不能仅因早期曝光埋点缺失就丢掉账本完整的人，也不能把 11 月下旬所有人补算到 30 天。
+- **若 C30 太小或不存在**。在查看收入效应前，将 7 vs 14 指定为短窗替代并版本化。不能声称完成月度检验。若实验在所有用户同一天开始，按真实起点建单一队列，不虚构每日首分配批次。
+
+## 5. P1 · 构建逐日面板与九项结果
+
+先分别将广告和订单聚合为 unit_id × day，去重后再连接，禁止明细表直接多对多相乘。大数据优先按分区流式聚合，全年全量笛卡尔积不必要。
+
+~~~sql
+-- 伪 SQL。以下为逻辑视图，函数和列名按引擎映射。
+-- 主例用次日起算，C30 已在 assignment_cohort 中按事前规则固定。
+WITH spine AS (
+  SELECT c.unit_id, c.t, c.stratum, c.start_date, d.day_no,
+         DATE_ADD(c.start_date, d.day_no - 1) AS dt
+  FROM assignment_cohort c CROSS JOIN dim_day_1_to_30 d
+), joined AS (
+  SELECT s.*,
+    CASE WHEN ca.covered = 1 THEN COALESCE(a.amount,0) END AS ad,
+    CASE WHEN cv.covered = 1 THEN COALESCE(v.amount,0) END AS vip
+  FROM spine s
+  LEFT JOIN ad_by_unit_date a ON s.unit_id=a.unit_id AND s.dt=a.dt
+  LEFT JOIN vip_by_unit_date v ON s.unit_id=v.unit_id AND s.dt=v.dt
+  LEFT JOIN ad_coverage ca ON ca.dt=s.dt AND ca.unit_id=s.unit_id
+  LEFT JOIN vip_coverage cv ON cv.dt=s.dt AND cv.unit_id=s.unit_id
+)
+SELECT *, ad + vip AS net FROM joined;
+~~~
+
+coverage 可以由分区完整证据、稳定 ID 映射和预先明确的可观察范围合成，无需为每人每天物化覆盖表。若日志只记录当日可触达者，其他用户后续收入未知，不能用全局分区存在代替个人可观察性。保留 NULL 并在任何 SUM 之前断言无未解释缺失。
+
+**内部中间表**
+
+1. cohort：unit_id、t、t0、start_date、p_design、stratum、cohort_week、eligibility_source、g_pre、followup_end、assignment_version。
+2. panel：unit_id、day_no、dt、ad、vip、net、coverage_flags。金额用原始精度或定点数，分析转 float64。检查 N×H 行、每键唯一，缺失和真实零分列。
+3. endpoints：每人一行，early_ad、early_vip、early_net、late_ad、late_vip、late_net、full_ad、full_vip、full_net。该顺序与参考脚本一致。late 指第 8–30 天这一段，full 指第 1–30 天累计。
+4. reports 只允许用聚合结果，不带明细 ID。记录数据快照、用户集合摘要、分母、参数与代码版本。用户集合摘要相同是对照窗口对齐的验收项。
+
+## 6. Exp-07 · 两种收入如何跨期抵消？
+
+### 6.1 统一两个渠道的估计口径
+
+记 A 为广告收入效应、V 为会员收入效应、N 为两者之和。用下标 E、B、H 表示早期、后段和全期。单位统一为元/随机单位/所示窗口。例如 A_E 表示每位合格用户前 7 天累计广告收入的平均处理效应。
+
+$$
+Y^c_i(a,b)=\sum_{d=a}^b y^c_{id},\quad
+\tau_c(a,b)=E[Y^c_i(a,b;1)-Y^c_i(a,b;0)],\qquad
+c\in\{ad,vip,net\}.
+$$
+
+- 定义 E=[1,7]、B=[8,30]、H=[1,30]。各自另报处理/对照样本量、均值、标准差、零收入率、均值差、SE 与区间。总体和各预设子群同口径。
+- 简单随机分组使用组均值差。已知分流随阶段、入口或人群变化时，按真实设计分层，先在层内求均值差，再按固定目标人群组成标准化。若有个体概率变化且不能形成同概率层，使用设计概率的 Horvitz–Thompson 估计，并按相应设计计算方差。不能混用经验比例和设计概率。
+- 下面 s 为随机化分层，w_s 为目标队列该层人数占比。对所有渠道、时间端点使用相同的分层和权重。子群内权重按该子群的层人数重新归一化。
+
+$$
+\widehat\tau_c(a,b)=\sum_s w_s\left(\overline{Y}^c_{1,s}(a,b)-\overline{Y}^c_{0,s}(a,b)\right).
+$$
+
+$$
+\widehat\tau^{HT}_c(a,b)=\frac{1}{n}\sum_i\left(\frac{T_i}{p_i}-\frac{1-T_i}{1-p_i}\right)Y^c_i(a,b).
+$$
+
+HT 用于已知 0 < p_i < 1 且与设计相符的情形。若只有总体完全随机分配，固定组人数的均值差是首选。若层中有一臂缺失，先查共同支持与稀疏性，不能直接把该层效应设为零。若为集群随机，重抽样和协方差都需按实际随机化单位处理，明确每用户还是每集群的加权目标。
+
+### 6.2 拆解与指标
+
+| 输出 | 定义 | 怎样解读 |
+|---|---|---|
+| 每日效应 | τ_c(d,d) | 变化在哪几天出现，单日噪声较大 |
+| 累积效应 | τ_c(1,h) | 到第 h 天为止每人多赚或少赚多少 |
+| 后段增量 | τ_c(8,30) = τ_c(1,30) − τ_c(1,7) | 之后 23 天对前 7 天的结果做了多少补充或抵消 |
+| 日均速度变化 | τ_c(8,30)/23 − τ_c(1,7)/7 | 比较长度不同的区间时衡量每天累积速度，单独对这个线性对比求区间 |
+| 同窗抵消额 | O = (abs(A)+abs(V)−abs(N))/2 | 同号为 0，异号等于较小一项的绝对值。金额是组均效应间的抵消，不能解释为同一人损失 |
+| 相对抵消程度 | C = 2O / (abs(A)+abs(V)) | 0 表示同向或一项为零，1 表示完全相抵。分母为 0 或低于预设有意义规模时置 NA |
+| 跨期抵消额 | K = (abs(N_E)+abs(N_B)−abs(N_H))/2 | 后段抵消了多少早期净效应。同样可分别计算广告、会员在两个不重叠时段的抵消 |
+| 渠道变化贡献 | A_B 与 V_B | N_H − N_E = A_B + V_B。两项可正可负，分别以元/人呈现，禁止用近零净额作比例分母 |
+
+抵消额、比例和 K 是描述量，存在绝对值和零点非光滑问题。用有符号原始效应的联合置信区间判定，不以 C 大于某个任意数值、ROI 大于 1 或一次零点穿越代替推断。绝对值只出现在描述量中。
+
+### 6.3 跨期渠道如何解释
+
+- 同窗 A>0、V<0 说明广告收益与会员损失相抵。若两者置信方向明确，同时净增量为正，称为广告增量超过会员损失。两者反向时按实际方向描述。
+- 比较 A_E 与 V_B、V_E 与 A_B，列出早期广告收益与后段会员损失、早期会员损失与后段广告收益是否异向。它们是两个交叉观察角度，和同窗抵消额不能重复相加。
+- 早期净额为正、后段为负时，查看 A_B 和 V_B。若 A_B 仍为正而 V_B 明确为负并覆盖正项，可说“后段会员收入降幅超过广告增量”。两者都为负时报告共同贡献。声称一方明显更大前应为相应有符号对比增加预设区间。
+- 结果只分解收入变化。不能依据曲线直接宣称用户形成了习惯、用户产生免费依赖、广告引发疲劳，或增量由活跃度中介导致。
+
+**可手算的对照例**
+
+| 窗口 | A | V | N |
+|---|---:|---:|---:|
+| 第 1–7 天 | +0.20 | −0.05 | +0.15 |
+| 第 8–30 天 | +0.05 | −0.35 | −0.30 |
+| 第 1–30 天 | +0.25 | −0.40 | −0.15 |
+
+前 30 天累计有 0.25 元/人同窗抵消，C 约 0.769。两个时段间有 0.15 元/人净额抵消。广告累计为正、会员累计为负，两项本身均未变号，净效应却由正转负。将后段会员改成 −0.10，则后段净额 −0.05，全期净额 +0.10，属于部分抵消。这两个案例的统计结论还取决于区间。
+
+## 7. Exp-08 · 累计效应是否反转？
+
+### 7.1 预设规则
+
+对一个候选量定义可靠正为同时区间下界大于 0，可靠负为上界小于 0。其余为方向不确定。预先给定业务最小重要增量 δ 时，额外以 +δ 和 −δ 重做判定。可以为 7 天与 30 天设置不同业务门槛。金额阈值未确定时只出统计结论，不能声称业务显著。
+
+| 条件 | 标记 | 允许写入结论 |
+|---|---|---|
+| 同期 A、V 一正一负，方向均可靠 | opposite | 渠道效应相互抵消 |
+| 分项可靠异号且净效应区间严格落在预设 (−ε,+ε) 内 | near_cancellation | 业务等效范围内接近完全抵消 |
+| N_E 与 N_B 可靠异向 | segment_net_flip | 两个不重叠时段净效应相反 |
+| N_E 下界 > 0 且 N_H 上界 < 0 | positive_to_negative | 短期正增量转为长期累计负增量 |
+| N_E 上界 < 0 且 N_H 下界 > 0 | negative_to_positive | 短期负增量转为长期累计正增量 |
+| 两端同时可靠同号 | same_sign_at_endpoints | 指定端点未反转，不排除中间变号 |
+| 一端或两端的区间包含零 | inconclusive | 证据不足。记录点估计方向，不能报“无效”或“完全抵消” |
+
+同样的端点规则用于广告和会员。累计反转与后段变号分开标记。点估计变号但区间跨零、两个区间互相重叠与否、后段变化显著，均不单独构成累计反转证据。若预设 δ 或 ε，说明由谁在何时依据哪项业务成本确定，避免看完结果再设门槛。
+
+**变号时间**　逐日累计点估计首次穿零只记录为候选日期。若要报告有依据的变号区间，先为整条累计净效应曲线求同时置信带。取先前可靠同号日与首次可靠相反日之间的时间范围。允许多次穿越，不作唯一精确变点断言。未做全曲线校正时只报告预设端点。
+
+### 7.2 保留窗口与渠道相关性
+
+为每个随机单位生成一条 9 维向量 Z，按早期、后段、全期排列，每段依次为广告、会员、净额。A、V 与三个窗口高度相关。主检验族 F0 固定为这 9 个均值差，整体错误率目标 5%。同一套区间实现 Q1 至 Q4，派生各标志不再重复检验。日均速度对比、逐日穿越、分群各自注明探索性或独立检验族，不能一起当作单个 5% 全局结论。
+
+**大样本主实现**　对独立用户随机、层内同概率且样本充分时，按每个分层和处理臂累积人数、9 维均值与样本协方差 S。计算联合协方差估计
+
+$$
+\widehat\Sigma=\sum_s w_s^2 \left(\frac{S_{1,s}}{n_{1,s}}+\frac{S_{0,s}}{n_{0,s}}\right).
+$$
+
+对任意预定线性对比 l，SE 为根号下 lᵀΣl。例如后段 SE 必须考虑两个累计端点间的协方差。不能用两个标准误直接相加或把两个端点当独立样本。
+
+1. 由 Σ 得相关矩阵 R。因净额等于两项之和、全期等于两段之和，矩阵可能奇异。用特征分解保留零特征值，裁剪舍入导致的极小负值，明显负值回查数据。零方差列标记退化，查结构性零、大量缺失及可支持性。不得伪造窄区间。
+2. 固定随机种子，生成至少 20,000 个 N(0,R) 样本。取各样本的最大绝对坐标之 95% 分位数 c。各效应使用估计值 ± c×SE 得大样本同时区间。报告 c、样本量及随机种子。若生产实现尚不支持联合仿真，可先用 Bonferroni 的双侧临界值作保守对照。
+3. 这是基于大样本正态近似的 max-|t| 校准，不能当作精确小样本检验。稀疏付费、极端长尾或聚类时，加做下述复核。无足够独立单位时输出不确定，不靠增加模拟次数解决。
+4. 每日图可把同一人第 1–30 天的累计值作为另一向量，按相同方法对图中所有需要推断的坐标一起校准。图例须标 pointwise 或 simultaneous 及覆盖范围。探索图不反向修改 F0。
+
+**独立复核**　在真实设计允许时，按随机化层 × 处理臂有放回抽取完整随机单位。每个抽中单位携带所有天、两项收入和基线，一次抽样复用到全部端点。至少 2,000 次试跑，建议 5,000 次复核临界结果。用中心化的 (重抽样估计值−原估计值)/原 SE 的最大绝对值分位数构建另一套同时区间。样本量很大时先物化每人 9 列，不要反复读原始流水，更不要同时申请 B×N×30 数组。按批抽权重或用分块乘子法。若原始设计为配对、集群或时间重随机，必须尊重对应的随机化结构，不能机械套用独立用户公式。
+
+### 7.3 P2 · 预设分群与独立复现
+
+- F1 建议先用一个主分群轴。优先选分配前完整 14 天的活跃天数，按 0、1–3、4–9、10–14 天固定划分。覆盖不足列为 unknown，不能归为 0。若实验资格排除了不活跃者，明确实际人群。可把基线会员状态、距到期日作为次级拆解，仅限确实有覆盖的人群。
+- 分群在发券前冻结。禁用发券后的实际观看增长、付费金额、是否领券、高收入订单或后续留存作为分组条件。若使用历史预测分数，必须在入组前已经可用，且未用同一随访期的结果训练或选阈值。
+- 对 K 个预设互斥群体的两个净效应端点共同控制 2K 个坐标的家族错误率。可用 Bonferroni，或在联合重抽样中取整个 2K 向量的最大标准化偏差。若还要宣称群体内某渠道也可靠变号，扩展校正集合。预设群体与事后发现分表。
+- 断言“某组与另一组不同”需直接估计组间差及区间，例如比较两组后段净效应差或组别 × 处理 × 时段对比。不能用一组显著、另一组不显著来证明异质性。若要证明**人群排序反转**，对同一对人群的短期组间差和长期组间差做联合异号判定。
+- 在完全未用于选群、选窗口的后续新用户或独立随机批次上冻结复现。无法取得新批次时，按随机单位、在结果分析之前划分探索与留出样本。已经看过的历史窗口按回顾性研究报告，随机拆分不能消除先前看数产生的选择影响。
+
+### 7.4 功效、长尾和伪反转检查
+
+1. **功效**。用历史未干预数据或盲化先导估计 SE。单坐标 80% 功效的近似 MDE = (c + 0.84) × SE。反转要求两端同时达标，需用两端协方差与预设正负场景模拟联合检出率。给定同号或边界场景也估误报率。按总体及各群报告，不凭总行数断言够用。
+2. **长尾**。汇报零收入比例、付费人数、P99/P99.9、前 0.1% 金额贡献、按批次删除影响。原始未截尾金额为业务主结果。用事前固定阈值双臂一致地截尾作敏感性分析，截尾改变了估计对象，不得替换主结果。若少量订单能决定方向，标注不稳定，核对续费、退款和冲正。
+3. **时间稳定性**。按入组周、扩量阶段分组，做逐批留一法。保持相同成熟度。对节假日、月初、续费集中日、权益到期、埋点更换、广告结算滞后做时间标注。日历日差异与入组后第 d 天差异分开画。
+4. **负对照与 A/A**。主分析全流程在处理前收入上做伪起点检查，按真实随机化机制在层内打乱分组做无效应场景测试。置换是在检验流程和尖锐零假设，不能单独替代弱原假设下的联合区间。可用 1,000 次合成零效应重复估计误报率和其二项区间。
+5. **收入范围**。复核全广告与激励广告、全会员与站内外分项、支付日与退款回冲等口径。旧口径只用于解释历史差异，不以哪个显著来选主指标。
+6. **可选降方差**。先交付未经调整的主分析。再用发券前收入、观看或付费记录做 CUPED 或预设回归调整。若拟合灵活模型需交叉拟合。对所有线性关系使用同一批用户和一致的调整方式，净额与全期通过分项求和。不得输入处理后活跃度。
+
+## 8. P3 · 代码接口与交付验收
+
+### 8.1 目录和配置
+
+建议在现有工程的独立分析目录 aa_euen/phenomenon/ 中实现。真实表名放私有映射文件，以下配置为模板。null 表示审计后填写。不得把空阈值当作已验证的业务门槛。
+
+~~~yaml
+experiment:
+  treatment: null  # 在私有配置中填写处理组编号
+  control: null  # 在私有配置中填写对照组编号
+  timezone: Asia/Shanghai
+  unit_key: null
+  assignment_rule: null
+  randomization_design: null
+  design_probability_field: null
+  assignment_log_start: null
+  planned_end_inclusive: "2026-11-30"
+  verified_outcome_cutoff_inclusive: null
+  cutoff_basis: null
+outcomes:
+  source_map: null
+  time_alignment: next_full_calendar_day
+  refund_rule: null
+  currency: CNY
+analysis:
+  primary_cohort: C30
+  short_days: 7
+  long_days: 30
+  plot_days: [1, 3, 7, 14, 21, 30]
+  secondary_days: [7, 14]
+  strata: []
+  subgroup_axis: active_days_pre14
+  subgroup_bins: ["0", "1-3", "4-9", "10-14", "unknown"]
+  alpha: 0.05
+  primary_family: [early_ad, early_vip, early_net, late_ad, late_vip, late_net, full_ad, full_vip, full_net]
+  seed: 20261231
+  gaussian_draws: 20000
+  resampling_reps: 5000
+  srm_alert: 0.001
+  meaningful_delta_cny_per_unit: null
+  equivalence_epsilon_cny_per_unit: null
+  offset_ratio_floor: null
+~~~
+
+若仅有日表，next_full_calendar_day 要求分配次日起算。若有时间戳，优先改成 exact_elapsed 并记录差异。若有多轮扩量，配置必须列明真实分层。offset_ratio_floor 未设时可只给抵消额。若全体首次分桶同日且样本固定，禁止重设 t0。
+
+**命令约定**（供实现，当前并无这些生产命令）
+
+~~~bash
+python -m phenomenon.run audit --config config.yaml --out runs/v1
+python -m phenomenon.run build --config config.yaml --out runs/v1
+python -m phenomenon.run estimate --config config.yaml --out runs/v1
+python -m phenomenon.run validate --config config.yaml --out runs/v1
+python -m phenomenon.run report --config config.yaml --out runs/v1
+~~~
+
+建议拆分 sql/01_assignment、02_ad、03_vip、04_panel、05_baseline，以及 Python 的 cohort、estimators、inference、decision、plots、tests。保留配置快照和版本，支持仅更新图表时复用估计结果。
+
+### 8.2 必交付文件
+
+| 产物 | 最低要求 |
+|---|---|
+| data_contract.md、audit.json | 实际字段、时间零点、分配规则、缺分区、样本抽样、干预可识别性、历史差异、阻塞原因 |
+| cohort_flow.csv | 每步处理和对照唯一人数、去重、排除原因、跨组数、完整 7/14/30 天可用人数、确定的截止日 |
+| balance.csv、coverage.csv | 设计概率、分流量、SRM、SMD、缺失率、订单与激励广告守恒、预处理负对照 |
+| daily_effects.csv、window_effects.csv | cohort、group、start_day、end_day、window_type、channel、n_t、n_c、mean_t、mean_c、estimate、se、point_lo/hi、sim_lo/hi、family、unit、estimator |
+| cancellation.csv | 每窗口带符号的 A/V/N、抵消额、C、K、跨期交叉方向、分母告警、是否有可靠抵消证据 |
+| reversals.csv | 群体、渠道、早期/后段/全期估计及同时区间、端点反转、分段异向、实际重要性门槛、点估计过零日、可支持的变号区间、确认级别 |
+| covariance.npz、inference.json | 坐标顺序、联合协方差、临界值、校正范围、随机种子、MDE、功效情景 |
+| robustness.csv、qa.json | 稳健性结果、负对照、未通过项目、金额与样本守恒误差、合成测试通过情况 |
+| report.md 与 figures/ | 首屏先写可识别范围、证据强度、结论及主要局限，再给图表与复现方式。不输出个人明细 |
+
+**图 1**　三条累计收入效应曲线，共用元/人纵轴、零线和主窗口竖线，标注固定分母、置信带类型。  
+**图 2**　从前 7 天净额起步，依次加后段广告和后段会员，落到 30 天净额的瀑布图。  
+**图 3**　各预设群体 7 天与 30 天净效应双点区间图，按事前业务顺序排列，标出不确定结论。  
+**图 4**　入组周 × 随访天数热图，未成熟留白，明确哪些单元格可比较。  
+**附图**　每日增量、三项后段日均速率、样本与覆盖漏斗、长尾敏感性。正负号含义在图例明示。
+
+### 8.3 自动测试最低集合
+
+| 用例 | 预期 |
+|---|---|
+| E 净 +0.15、B 净 −0.30 | H 净 −0.15。区间足够窄时累计由正转负 |
+| E 净 +0.15、B 净 −0.05 | H 净 +0.10。有跨期抵消，无指定端点反转 |
+| 以上净额同时取负 | 正确识别反方向 |
+| 广告 +0.20、会员 −0.20 | 分项可靠异号时存在抵消。净额接近零需等效界值支持 |
+| 两项同号，或两项都接近零 | 同号抵消额为零，小分母不输出误导性比例 |
+| 点估计过零但同时区间含零 | inconclusive |
+| D7 末、D8 初、D30 末、D31 初的边界事件 | 无重计无漏计，D31 不进入 C30 |
+| 缺一天结算分区、用户未出现、真实零交易 | 分区缺失阻塞对应窗口，完整账本上的零交易保留为零 |
+| 同一订单关联多设备，重复分配及真实串组 | 重复金额被检测。真实串组不改变初始 ITT |
+| 两批分流概率不同，且收入基线不同 | 各批层内差均为零时，标准化后仍为零。朴素组差可能有偏 |
+| 7、30 天人数恰好相等但 ID 集合不同 | 集合校验失败 |
+| 选择高活跃回访者才有分析行 | 测试能识别错误的处理后筛选与分母变化 |
+
+机械不变量逐项断言，货币聚合阶段使用定点核对，浮点估计阶段使用相对及绝对容差。包括 A+V=N、E+B=H、每日之和=累计、子群按人数加权重构可比总体（当整体与子组标准化使用一致的细分层或相同单位权重时）、Var(N)=Var(A)+Var(V)+2Cov(A,V)、Var(B)=Var(H)+Var(E)−2Cov(H,E)。若分层估计在总体与子群内采用不同权重，不强求有限样本完全相等，另列统一细分层对账结果。
+
+## 9. 首轮结果报告模板
+
+先给一张主表，分项使用带符号的均值差，括号内给 95% 同时区间。
+
+| 固定人群 | 处理/对照数 | 广告增量 | 会员增量 | 净增量 | 判定 |
+|---|---|---|---|---|---|
+| C30 第 1–7 天 | 待填 | 待填 | 待填 | 待填 | 同窗抵消？ |
+| C30 第 8–30 天 | 同上 | 待填 | 待填 | 待填 | 抵消前段？ |
+| C30 第 1–30 天 | 同上 | 待填 | 待填 | 待填 | 累计反转？ |
+
+最后回答五个问题。
+
+1. 本次识别的是单次券、持续开放，还是一次分配叠加后续策略？能可靠观察多长时间？
+2. 广告和会员两项是否在同一窗口相抵？哪个时段和哪个渠道推动了净额变化？
+3. 总体或哪些预设群体有可靠累计反转证据，哪些只是点估计穿零？
+4. 排除账本时间差、分群筛选、长尾订单与扩量构成影响后，结论是否稳定？
+5. 哪些结果支持进入机制研究？若只有抵消，下一步研究渠道竞争。若可靠反转，优先复现并研究活跃度。若同号但排名可疑，可单独开展 Exp-09。若证据不足，先报功效与补数需求。
+
+## 10. 方法出处
+
+- Fabijan 等，[Diagnosing Sample Ratio Mismatch in Online Controlled Experiments](https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/)，用于分流与选样排查。
+- [Pitfalls of Long-Term Online Controlled Experiments](https://www.microsoft.com/en-us/research/publication/pitfalls-of-long-term-online-controlled-experiments/)，用于长期实验的可比性与解释风险。
+- Chernozhukov、Chetverikov、Kato，[Gaussian Approximations and Multiplier Bootstrap for Maxima of Sums of High-Dimensional Random Vectors](https://arxiv.org/abs/1212.6906)，用于最大统计量与联合推断的理论背景。
+
+分组日期、7/30 天、活跃度分层边界及告警阈值是本项目的建议设计，均需在看效应结果前冻结。文献未声称本项目已经存在跨期反转。
+
+## 附录 · 参考实现与合成测试
+
+在 Python + NumPy 环境下执行以下命令，无需业务数据。
+
+~~~bash
+python AA_EUEN_exp07_08_reference.py
+python AA_EUEN_exp07_08_reference.py --null-check
+~~~
+
+- 基础测试已通过，覆盖正转负、负转正、后段为负但全期仍为正、宽区间不判定、协方差恒等式、重复单位、缺窗、非有限值和无共同支持。
+- 固定随机种子，1,000 次高斯零效应模拟，每次 2,000 个独立单位、9 个相关效应、3,000 次联合临界值抽样。本次运行中 56 次至少有一个区间未覆盖零，0 次误报累计净反转。首项的比例 5.6% 对应 1,000 次有限模拟的波动，不代表真实长尾收入的误报率。生产建议仍用 20,000 次以上临界值抽样。
+- 两个 100 人的分层，第一层收入为 0，第二层收入为 8，处理比例分别为 90% 和 10%。层内均无处理效应。直接合并会得到 −6.4，按固定分层权重估计恢复为 0。
+- 脚本中的处理矩阵只用于数值验收，调用者负责随机单位真实性、完整随访、无缺失 ID、账本与权重审计。真实数据必须另外验证稀疏付费、极端金额和实验分配结构下的区间覆盖。
+</script>
+<script type="text/plain" id="protocol-python">"""AA-EUEN Exp-07/08 数值对照，Python 3.10+ / NumPy 1.22+。
+只接受已审计且随访完整的独立随机单位。分层为预先给定的大样本层。
+不替代样本构造、分流审计、缺失处理、混杂识别或业务结论。
+运行 python AA_EUEN_exp07_08_reference.py，执行合成验收。
+"""
+import numpy as np
+
+NAMES = tuple(f"{w}_{j}" for w in ("early", "late", "full")
+              for j in ("ad", "vip", "net"))
+
+
+def components(ad, vip, short=7, horizon=30):
+    """ad、vip 均为 (n, days) 每日流量收入。列 0 是第一个合格的观察日。"""
+    a, v = (np.asarray(x, dtype=float) for x in (ad, vip))
+    if a.ndim != 2 or a.shape != v.shape or not 0 < short < horizon <= a.shape[1]:
+        raise ValueError("BAD_WINDOW_OR_SHAPE")
+    if not np.isfinite(a[:, :horizon]).all() or not np.isfinite(v[:, :horizon]).all():
+        raise ValueError("INCOMPLETE_OUTCOMES")
+    out = []
+    for l, r in [(0, short), (short, horizon), (0, horizon)]:
+        x, y = a[:, l:r].sum(axis=1), v[:, l:r].sum(axis=1)
+        out.extend([x, y, x+y])
+    return np.column_stack(out)
+
+
+def estimate(uid, treatment, matrix, strata=None):
+    """条件于各层样本量的标准化均值差及 Neyman 协方差。"""
+    ids, t, z = np.asarray(uid), np.asarray(treatment), np.asarray(matrix, dtype=float)
+    n = len(ids)
+    if not n or ids.shape != (n,) or len(np.unique(ids)) != n:
+        raise ValueError("CHECK_UNIT_ID")
+    if t.shape != (n,) or not np.isin(t, [0, 1]).all():
+        raise ValueError("CHECK_ARM")
+    if z.ndim != 2 or len(z) != n or not np.isfinite(z).all():
+        raise ValueError("CHECK_MATRIX")
+    s = np.zeros(n, dtype=int) if strata is None else np.asarray(strata)
+    if s.shape != (n,) or np.isin(s.astype(str), ["", "nan", "None", "NaT"]).any():
+        raise ValueError("CHECK_STRATA")
+    k = z.shape[1]
+    theta, cov = np.zeros(k), np.zeros((k,k))
+    for h in np.unique(s):
+        sub = s == h
+        weight = sub.mean()
+        for arm in (0, 1):
+            y = z[sub & (t == arm)]
+            m = len(y)
+            if m < 2:
+                raise ValueError("INSUFFICIENT_STRATUM_SUPPORT")
+            avg = y.mean(axis=0)
+            theta += (2*arm-1)*weight*avg
+            residual = y-avg
+            cov += weight**2*(residual.T@residual)/(m*(m-1))
+    return theta, cov
+
+
+def simultaneous(theta, cov, draws=20000, seed=20261231, alpha=.05):
+    """低维正态 max-|t| 模拟。支持净额线性相关导致的奇异矩阵。"""
+    theta, cov = np.asarray(theta), np.asarray(cov)
+    if draws < 1000 or not 0 < alpha < 1:
+        raise ValueError("CHECK_SIMULATION")
+    se = np.sqrt(np.maximum(np.diag(cov), 0))
+    if not np.isfinite(cov).all() or (se <= 0).any():
+        raise ValueError("DEGENERATE_FAMILY")
+    corr = cov / np.outer(se, se)
+    w, q = np.linalg.eigh((corr+corr.T)/2)
+    if min(w) < -1e-8:
+        raise ValueError("CHECK_COVARIANCE")
+    root = q*np.sqrt(np.maximum(w,0))
+    draws_z = np.random.default_rng(seed).standard_normal((draws,len(se)))@root.T
+    crit = np.quantile(np.abs(draws_z).max(axis=1), 1-alpha, method="higher")
+    return np.column_stack([theta-crit*se,theta+crit*se]), se, crit
+
+
+def classify(ci, delta=0., eps=None):
+    """期初与累计终点，早期段与后期段，三类比较独立出标。"""
+    b = np.asarray(ci)
+    if b.shape != (9,2) or not np.isfinite(b).all() or (b[:,0] > b[:,1]).any() or delta < 0:
+        raise ValueError("CHECK_BANDS")
+    def sign(i, d=0.):
+        return 1 if b[i,0] > d else (-1 if b[i,1] < -d else 0)
+    def flip(i,j,d=0.):
+        a, c = sign(i,d), sign(j,d)
+        if not a or not c:
+            return "inconclusive"
+        if a == c:
+            return "same_sign_at_endpoints"
+        return "positive_to_negative" if a > 0 else "negative_to_positive"
+    out = {"net_flip":flip(2,8), "ad_flip":flip(0,6), "vip_flip":flip(1,7),
+           "segment_net_flip":flip(2,5), "material_net_flip":flip(2,8,delta),
+           "early_ad_vs_late_vip":flip(0,4), "early_vip_vs_late_ad":flip(1,3)}
+    for start in (0,3,6):
+        p = NAMES[start].split("_")[0]
+        a, v = sign(start), sign(start+1)
+        out[p+"_channels"] = ("opposite" if a*v < 0 else
+                               "same_direction" if a*v > 0 else "inconclusive")
+        if eps is not None and eps > 0:
+            out[p+"_near_cancellation"] = bool(a*v < 0 and
+                b[start+2,0] > -eps and b[start+2,1] < eps)
+    return out
+
+
+def demo():
+    """第一周正、后段负，三十天仍正与真正反转的区别。"""
+    n = 4000
+    uid = np.arange(n)
+    t = uid % 2
+    s = uid // 1000
+    rng = np.random.default_rng(404)
+    # 仅造数用配对基础噪声，保证示例的点估计可手算。
+    base = lambda: np.repeat(rng.uniform(.05,.12,(n//2,30)),2,axis=0)
+    a, v = base(), base()
+    a[:,0] += .20*t
+    v[:,6] -= .05*t
+    a[:,7] += .05*t
+    v2 = v.copy()
+    v[:,29] -= .35*t
+    v2[:,29] -= .10*t
+    def run(x):
+        mat = components(a,x)
+        theta,cov = estimate(uid,t,mat,s)
+        np.testing.assert_allclose(mat[:,6:9],mat[:,:3]+mat[:,3:6])
+        np.testing.assert_allclose(cov[8,8],cov[2,2]+cov[5,5]+2*cov[2,5])
+        np.testing.assert_allclose(cov[8,8],cov[6,6]+cov[7,7]+2*cov[6,7])
+        bands,se,c = simultaneous(theta,cov)
+        return theta,classify(bands),c
+    theta,tag,c = run(v)
+    np.testing.assert_allclose(theta,[.20,-.05,.15,.05,-.35,-.30,.25,-.40,-.15],atol=1e-10)
+    assert tag["net_flip"]=="positive_to_negative" and tag["vip_flip"]=="same_sign_at_endpoints"
+    theta2,tag2,_ = run(v2)
+    np.testing.assert_allclose(theta2[8],.10,atol=1e-10)
+    assert tag2["segment_net_flip"]=="positive_to_negative"
+    assert tag2["net_flip"]=="same_sign_at_endpoints"
+    rev=classify(np.stack([-theta-.01,-theta+.01],axis=1))
+    assert rev["net_flip"]=="negative_to_positive"
+    ambiguous=classify(np.stack([theta-.5,theta+.5],axis=1))
+    assert ambiguous["net_flip"]=="inconclusive"
+    failed=0
+    for fn in [lambda:estimate(uid//2,t,components(a,v)),
+               lambda:components(a,v[:,:20]),
+               lambda:components(a,v*np.nan),
+               lambda:estimate(uid,t,components(a,v),t)]:
+        try:
+            fn()
+        except ValueError:
+            failed+=1
+    assert failed==4
+    print("PASS synthetic tests only. Critical value:", round(c,3))
+    print("Case A 7d/30d:",theta[[2,8]].round(4),tag["net_flip"])
+    print("Case B 7d/30d:",theta2[[2,8]].round(4),tag2["net_flip"])
+
+
+def null_check():
+
+    rng=np.random.default_rng(731)
+    n=2000; t=np.arange(n)%2; u=np.arange(n)
+    risks=flips=0
+    for j in range(1000):
+        # Both arms sampled from the same distribution
+        raw=rng.normal(size=(n,4))
+        a,v,b,w=raw.T
+        mat=np.stack((a,v,a+v,b,w,b+w,a+b,v+w,a+b+v+w),axis=1)
+        x,c=estimate(u,t,mat)
+        ci,se,crit=simultaneous(x,c,draws=3000,seed=4000+j)
+        risks+=int(((ci[:,0]>0)|(ci[:,1]<0)).any())
+        flips+=int('_to_' in classify(ci)['net_flip'])
+    print('joint false alarms, false net flips',risks, flips)
+
+    # two mutually offsetting strata, unequal arm fractions
+    s=np.repeat([0,1],100)
+    tt=np.r_[np.arange(100)<90,np.arange(100)<10].astype(int)
+    balance=s[:,None]*8.0
+    adj,_=estimate(np.arange(200),tt,balance,s)
+    unadj,_=estimate(np.arange(200),tt,balance)
+    assert abs(adj[0])<1e-8 and abs(unadj[0]+6.4)<1e-8
+    print('unadjusted, stratified',unadj,adj)
+
+
+if __name__=="__main__":
+    import sys
+    demo()
+    if "--null-check" in sys.argv:
+        null_check()
+</script>
+<script>
+(()=>{
+ const slider=document.getElementById('p-late');
+ const display=v=>(v<0?'−':v>0?'+':'')+(Math.abs(v)/100).toFixed(2);
+ const cases=document.querySelectorAll('.p-presets button');
+ function change(){
+   const v=slider.valueAsNumber,late=5+v,total=15+late;
+   const shown=display(v)+' 元';
+   slider.setAttribute('aria-valuetext',shown);
+   document.getElementById('p-vip').textContent=shown;
+   for(const [target,val] of [['p-net-b',late],['p-net-h',total]]){
+     const el=document.getElementById(target);
+     el.textContent=display(val);
+     el.dataset.sign=val<0?'loss':'gain';
+   }
+   document.getElementById('p-explain').textContent=total<0?'累计由正转负。后段损失超过第一周的增量。':
+     total===0?'恰好抵消。整月净增量为零，尚未转负。':
+     late<0?'部分抵消。后段净增量为负，整月仍有正增量。':
+     late===0?'后段广告和会员增量相抵，整月保留第一周的增量。':'后段继续增加收入，整月净增量高于第一周。';
+   cases.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.v)===v)));
+ }
+ cases.forEach(btn=>btn.onclick=()=>{slider.value=btn.dataset.v;change()});
+ slider.oninput=change;change();
+ document.querySelectorAll('.p-download').forEach(btn=>btn.onclick=()=>{
+   const src=document.getElementById(btn.dataset.source).textContent;
+   const url=URL.createObjectURL(new Blob([src],{type:'text/plain;charset=utf-8'}));
+   const a=document.createElement('a');a.href=url;a.download=btn.dataset.file;
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ });
+ let collapsed=[];
+ window.addEventListener('beforeprint',()=>{
+   collapsed=Array.from(document.querySelectorAll('article.protocol:not([hidden]) .formula:not([open])'));
+   collapsed.forEach(el=>el.open=true);
+ });
+ window.addEventListener('afterprint',()=>{collapsed.forEach(el=>el.open=false);collapsed=[]});
+})();
+
 </script></body></html>
