@@ -37,19 +37,30 @@ figure{margin:24px 0;border:1px solid #d6e3e8;border-radius:17px;background:#fff
 @media(max-width:700px){.plot{display:block}.choice{margin-top:14px;display:flex;gap:5px 12px;align-items:center;flex-wrap:wrap}.choice strong{font-size:21px;margin:0}.choice div{font-size:14px}.choice p{width:100%;margin:3px 0 0;padding-top:7px}.chart{padding:14px}.charthead h2{font-size:19px}.legend{font-size:12px;gap:8px}.legend small{font-size:10px}.hy{display:block}.hy dt{padding-bottom:0}.hy dd{border:0;padding-top:5px}.route{gap:8px}.route a{padding:12px}.route span{font-size:12px}body,.pagehead .lead{font-size:15px}.tbl td,.tbl th{padding:10px 12px;min-width:102px}.call{padding:14px}.eq{font-size:17px}.calc output{margin-left:0}.pager{font-size:13px}.chart figcaption{font-size:11px}}
 @media(max-width:605px){#crumb,#print span{display:none}.topbar{gap:4px;padding:0 7px}.topbar button{font-size:12px;padding:6px}.actions{gap:4px}.mode button{padding:5px 7px}h1{font-size:24px}}
 @media print{#side,.topbar,#toc,.pager,#shade,.seg,.skip,.diagram footer{display:none!important}.workspace{margin:0}.layout{display:block;padding:0}article{padding:0;border:0;box-shadow:none}body{background:white;font-size:11pt}.dim{opacity:1}.tbl,.scroll,.eq{overflow:visible}table{font-size:9pt}th,td{min-width:0;padding:6px}th{white-space:normal}figure,tr,.call,.formula,.route,.tbl{break-inside:avoid}h2,h3,.demo,.pending{break-after:avoid}.diagram svg{max-height:65vh;min-width:0}.route{grid-template-columns:repeat(2,1fr)}*{print-color-adjust:exact}}
+
+.focus-table{margin:18px 0 20px}.focus-table th,.focus-table td{font-size:15px;padding:15px 20px}.focus-table th:first-child{width:18%}.focus-table tbody th{background:#f3f8f8;border-top:1px solid var(--line)}.focus-table tbody th a{color:#19685e;font-weight:700}.focus-table td div{display:flex;flex-wrap:wrap;column-gap:19px;row-gap:4px;margin-top:6px}.focus-table td div a{font-size:12.5px;color:#346b90}.focus-table td div a:after{content:" →"}@media(max-width:700px){.focus-table th,.focus-table td{padding:12px 9px;font-size:14px}.focus-table th:first-child{width:66px;min-width:66px}.focus-table td div a{font-size:12px}.focus-table tbody th{vertical-align:top}}
 </style></head><body>
 <a class="skip" href="#book">跳至正文</a><div id="shade" hidden></div>
 <aside id="side" aria-label="学习工作台">
 <div class="brand"><a href="#overview"><span>RESEARCH NOTEBOOK</span><strong>AA-EUEN Lab</strong><small>因果推断 × 用户活跃度 · 双模式</small></a><button id="close" aria-label="关闭侧栏">×</button></div>
 <div class="search"><input aria-label="搜索论文或页面" type="search" placeholder="搜索论文或页面..." title="按 / 搜索"></div>
-<div id="matches" hidden></div><nav aria-label="研究章节"><div class="quick"><div class="label">工作台</div><a href="#overview">总览</a><a href="#road">研究思路总览</a><a href="#hyp">AA-EUEN · 核心假设</a></div><details class="folder" open><summary>研究设计</summary><div class="tree"><details class="folder" open><summary>阶段 1 · 现象发现</summary><div class="tree"><a href="#effect">发券与活跃度</a><a href="#duration">短期刺激与持续影响</a><a href="#horizon">短期和长期策略</a></div></details><details class="folder"><summary>阶段 2 · 机制探索</summary><div class="tree"><a href="#mediator">直接与间接路径</a><a href="#feedback">广告与会员反馈</a><a href="#paths">五条研究路径</a><a href="#identify">机制验证与识别条件</a></div></details><details class="folder"><summary>阶段 3 · 方法设计</summary><div class="tree"><a href="#choice">从证据选择模型</a><a href="#network">动态反馈候选网络</a></div></details><details class="folder"><summary>阶段 4 · 效果验证</summary><div class="tree"><a href="#metrics">因果效应评估</a><a href="#measure">机制评估</a><a href="#ranking">短长期决策差异</a><a href="#model">增量排序与校准</a><a href="#value">长期策略价值</a></div></details></div></details><details class="folder"><summary>实验计划</summary><div class="tree"><a href="#experiments">探索性实验 Exp-01 至 06</a><a href="#check">数据核查清单</a></div></details><details class="folder"><summary>文献与方法</summary><div class="tree"><a href="#papers">参考文献</a></div></details><div class="repo"><a href="https://github.com/wangwenkai2003/AA-EUEN" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></nav>
+<div id="matches" hidden></div><nav aria-label="研究章节"><div class="quick"><div class="label">工作台</div><a href="#overview">总览 · 三层研究主线</a><a href="#example">发券决策示例</a><a href="#road">研究思路总览</a><a href="#hyp">AA-EUEN · 核心假设</a></div><details class="folder" open><summary>研究设计</summary><div class="tree"><details class="folder" open><summary>阶段 1 · 现象发现</summary><div class="tree"><a href="#effect">发券与活跃度</a><a href="#duration">短期刺激与持续影响</a><a href="#horizon">短期和长期策略</a></div></details><details class="folder"><summary>阶段 2 · 机制探索</summary><div class="tree"><a href="#mediator">直接与间接路径</a><a href="#feedback">广告与会员反馈</a><a href="#paths">五条研究路径</a><a href="#identify">机制验证与识别条件</a></div></details><details class="folder"><summary>阶段 3 · 方法设计</summary><div class="tree"><a href="#choice">从证据选择模型</a><a href="#network">动态反馈候选网络</a></div></details><details class="folder"><summary>阶段 4 · 效果验证</summary><div class="tree"><a href="#metrics">因果效应评估</a><a href="#measure">机制评估</a><a href="#ranking">短长期决策差异</a><a href="#model">增量排序与校准</a><a href="#value">长期策略价值</a></div></details></div></details><details class="folder"><summary>实验计划</summary><div class="tree"><a href="#experiments">探索性实验 Exp-01 至 06</a><a href="#reversals">跨期验证 Exp-07 至 10</a><a href="#check">数据核查清单</a></div></details><details class="folder"><summary>文献与方法</summary><div class="tree"><a href="#papers">参考文献</a></div></details><div class="repo"><a href="https://github.com/wangwenkai2003/AA-EUEN" target="_blank" rel="noopener">GitHub 仓库 ↗</a></div></nav>
 <div class="sidefoot">本页阅读进度 <span id="percent">0%</span><div><i id="bar"></i></div></div>
 </aside>
 <div class="workspace">
 <header class="topbar"><button id="menu" aria-label="展开侧栏" aria-controls="side">☰</button><span id="crumb">学习工作台 / 总览</span>
 <div class="actions"><div class="mode" role="group" aria-label="阅读模式"><button data-mode="easy" aria-pressed="true">入门</button><button data-mode="deep" aria-pressed="false">精读</button></div>
 <button id="outline" aria-controls="toc" aria-expanded="false">目录</button><button id="back">↑ 回顶部</button><button id="print">打印<span>当前页</span></button></div></header>
-<div class="layout"><main id="book" tabindex="-1"><article data-title="总览" data-group="home"><div class="pagehead"><div class="eyebrow">ACTIVITY-AWARE EUEN　/　研究方案</div><h1>免费看券如何改变用户活跃度与长期收益？</h1><p class="lead">免费权益降低了观看门槛。用户可能多看视频，也可能推迟购买会员。如果只看前七天的收入，我们会错过哪些长期有价值的用户？</p><p class="easy">一个人平时常看视频，和他拿到券后会多看多少，是两个不同的问题。下面用一张券、两位用户讲清楚区别。</p><p class="deep">在固定发券预算下，比较不同收入窗口和行为监督对策略价值的影响。四条假设均待验证，图表中的示例用于说明决策逻辑。</p></div><section id="overview"><h2>一、不同观察窗口下的发券选择</h2><figure class="chart">
+<div class="layout"><main id="book" tabindex="-1"><article data-title="总览" data-group="home"><div class="pagehead"><div class="eyebrow">ACTIVITY-AWARE EUEN　/　研究方案</div><h1>免费看券的短期收益，会在长期反转吗？</h1><p class="lead">一张免费看券可能带来广告收入，也可能让用户推迟购买会员。两笔收入发生的时间不同，按前 7 天的净收益发券，可能错过长期更有价值的人群。</p><p class="easy">先看两笔收入如何随时间变化，再追踪用户是否因为券而多看了视频，最后检验这些信息能否帮平台把券发给更合适的人。</p><p class="deep">在同一批随机分组用户中，区分净效应符号反转与人群排序反转。固定发券预算，检验活跃度监督能否提高长期策略价值。</p></div><section id="overview"><h2>一、AA-EUEN 的三层研究主线</h2>
+<div class="tbl focus-table" id="research-focus" role="region" tabindex="0" aria-label="研究层次与核心问题">
+<table><thead><tr><th scope="col">层次</th><th scope="col">核心研究内容</th></tr></thead><tbody>
+<tr><th scope="row"><a href="#horizon">现象层</a></th><td>广告和会员收入的因果效应是否存在跨期抵消与反转？<div><a href="#exp07">Exp-07　双渠道累积曲线</a><a href="#exp08">Exp-08　净效应反转</a></div></td></tr>
+<tr><th scope="row"><a href="#feedback">机制层</a></th><td>干预引起的用户活跃状态变化能否解释这种现象？<div><a href="#identify">机制验证与识别条件</a><a href="#exp10">Exp-10　活跃度的预测价值</a></div></td></tr>
+<tr><th scope="row"><a href="#choice">方法层</a></th><td>能否利用这种机制改善长期因果效应估计与个性化决策？<div><a href="#exp09">Exp-09　长期决策损失</a><a href="#models">M1–M5　模型对照</a></div></td></tr>
+</tbody></table></div>
+<p class="call"><b>怎样区分两种反转？</b> 同一类用户的发券净增量从负变正或从正变负，称为符号反转。两类用户的发券优先顺序发生交换，称为排序反转。即使两类人始终都能带来正收益，也可能发生排序反转。</p>
+</section>
+<section id="example"><h2>二、不同观察窗口下的发券选择</h2><figure class="chart">
 <div class="charthead"><div><small>决策示例　/　假设数据</small><h3 id="coupon-case">只有一张券，应该发给谁？</h3></div>
 <div class="seg" role="group" aria-label="观察窗口"><button aria-pressed="true">7 天</button><button aria-pressed="false">30 天</button><button aria-pressed="false">90 天</button></div></div>
 <div class="plot">
@@ -68,16 +79,16 @@ figure{margin:24px 0;border:1px solid #d6e3e8;border-radius:17px;background:#fff
 </div><figcaption>连线只连接三个假设观察点。真实实验中，同一用户只能观测到发券或不发券的一种结果。</figcaption>
 </figure>
 </section>
-<section id="road"><h2>二、研究路线</h2>
+<section id="road"><h2>三、研究路线</h2>
 <div class="route">
-<a href="#effect"><b>01</b><strong>现象发现</strong><span>确定行为变化与持续时间</span></a>
-<a href="#mediator"><b>02</b><strong>机制探索</strong><span>追踪广告与会员的反馈</span></a>
+<a href="#effect"><b>01</b><strong>现象发现</strong><span>比较跨期增量与排序</span></a>
+<a href="#mediator"><b>02</b><strong>机制探索</strong><span>追踪活跃度与变现反馈</span></a>
 <a href="#choice"><b>03</b><strong>方法设计</strong><span>依据证据选择网络结构</span></a>
 <a href="#metrics"><b>04</b><strong>效果验证</strong><span>比较相同预算下的收益</span></a>
 </div>
-<p>前两步回答用户是否改变、为什么改变，以及这些变化能否影响长期收入。再决定怎样建模，最后通过因果效应估计、机制与模块消融、长期策略评估检验改进。<a href="#experiments">查看六个探索性实验 →</a></p>
+<p>前三个阶段分别研究现象、机制和方法。第四阶段用独立数据检验三层判断，重点比较预算相同时的长期收入。<a href="#experiments">基础实验 01–06</a>　<a href="#reversals">跨期实验 07–10 →</a></p>
 </section>
-<section id="hyp"><h2>三、四条待验证假设</h2>
+<section id="hyp"><h2>四、四条待验证假设</h2>
 <dl class="hy">
 <dt>H1　行为响应</dt><dd>免费看券会改变内容消费，不同历史状态的用户对发券的响应幅度不同。</dd>
 <dt>H2　动态反馈</dt><dd>新增观看会影响广告消费与会员购买，广告体验和会员权益也会改变后续活跃度。</dd>
@@ -630,11 +641,30 @@ V_H(\pi_{long})-V_H(\pi_{short})</annotation></semantics></math></div></details>
 <h3 id="value-1">5.1 最终对照实验</h3><div class="pending">待填结果 · 独立测试集</div><div class="tbl t20" tabindex="0" role="region" aria-label="表格 21"><table><thead><tr><th>方法</th><th>7D 净增量</th><th>30D 净增量</th><th>60D 净增量</th><th>30D 留存增量</th></tr></thead><tbody><tr><td>Random</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>EUEN-Short</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>EUEN-Long</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>TARNet-Long</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>R-Learner-Long</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>Multi-task EUEN</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr><tr><td>Ours</td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td><td><span title="尚未评估">—</span></td></tr></tbody></table></div>
 <p>统一发券预算、测试人群、随访窗口和数据截点，模型选择与最终测试分离。比较两项策略时在同一批用户上估计差值及其配对置信区间。最后以在线随机实验验证实际业务增量。</p></section>
 <div class="pager"><a href="#choice">← 上一页　阶段 3 · 方法设计</a><a href="#experiments">下一页　实验计划 →</a></div></article>
-<article data-title="实验计划" data-group="plan"><div class="pagehead"><div class="eyebrow">FIELD NOTES</div><h1>六个探索性实验与数据准备</h1><p class="easy">先确认能把同一用户发券前后的行为连起来，再看随访够不够长。下方清单可以记录本机的核查进度。</p><p class="deep">先确认随机单位、分配概率、干预历史和完整随访，再冻结主要观察窗口与预算。探索性结果和最终测试分开报告。</p></div><section id="experiments"><h2>一、先做六个探索性实验</h2>
+<article data-title="实验计划" data-group="plan"><div class="pagehead"><div class="eyebrow">FIELD NOTES</div><h1>探索性实验与跨期验证</h1><p class="easy">先确认能把同一用户发券前后的行为连起来，再看随访够不够长。下方清单可以记录本机的核查进度。</p><p class="deep">先确认随机单位、分配概率、干预历史和完整随访，再冻结主要观察窗口与预算。探索性结果和最终测试分开报告。</p></div><section id="experiments"><h2>一、先做六个探索性实验</h2>
 <p>先验证发券影响谁、影响持续多久，再判断短期与长期目标是否会产生不同决策。以下均为计划，未填入真实实验结果。</p>
 <div class="tbl t21" tabindex="0" role="region" aria-label="表格 22"><table><thead><tr><th>编号</th><th>实验名称</th><th>核心指标</th><th>目的</th></tr></thead><tbody><tr><td>Exp-01</td><td>发券对活跃度的影响</td><td>ATE、95% CI</td><td>验证活跃度变化</td></tr><tr><td>Exp-02</td><td>活跃度变化持续性</td><td>Dynamic ATE</td><td>验证长期行为影响</td></tr><tr><td>Exp-03</td><td>活跃度响应异质性</td><td>GATE、交互效应</td><td>验证不同用户的响应差异</td></tr><tr><td>Exp-04</td><td>多时间窗口收入分析</td><td>Cumulative ATE</td><td>验证收益随时间的变化</td></tr><tr><td>Exp-05</td><td>短期与长期策略一致性</td><td>Spearman、Overlap@K</td><td>验证目标用户是否改变</td></tr><tr><td>Exp-06</td><td>短期策略长期收益损失</td><td>Policy Value、95% CI</td><td>验证研究的实际业务价值</td></tr></tbody></table></div>
 <p class="call">如果短期和长期策略选人不同，但长期价值差的置信区间仍很宽，结论应保留为证据不足。先检查样本量和随访完整性，再决定是否增加模型复杂度。</p></section>
-<section id="check"><h2>二、实验前的数据核查</h2>
+<section id="reversals"><h2>二、跨期验证 · Exp-07 至 Exp-10</h2>
+<p>以下为待验证的实验设计。以 7 天和 30 天为例，按实际可用的完整随访期预先确定窗口。比较时始终使用同一批合格用户，保留未领券和未观看的随机分组用户。</p>
+<h3 id="exp07">2.1　Exp-07 · 两种收入何时抵消？</h3>
+<p>从随机分组日开始，逐日画出广告收入、会员收入和两者之和的累计处理效应，标出权益结束日。会员收入减少时保留负号。若两项异号，比较新增广告收入能否覆盖会员损失，并用分段增量定位差距变化的时间。</p>
+<h3 id="exp08">2.2　Exp-08 · 同一人群的净效应会变号吗？</h3>
+<p>用发券前的观看时长和会员历史预先分组，在独立样本上比较每组 7 天和 30 天的净 GATE。按随机化单位配对重抽样，保留同一用户两个窗口的关联。只有两个窗口的同时置信区间分居零的两侧，才将该组标记为有反转证据。多组检验时校正多重比较。</p>
+<h3 id="exp09">2.3　Exp-09 · 排序变化是否带来收入损失？</h3>
+<p>在相同发券比例下比较短期与长期策略。用 Spearman 和 Top-K 重合率描述选人差异，用同一长期窗口的<a href="#value">策略价值</a>之差和配对置信区间判断经济影响。即使两份名单差别很大，也可能没有可检测的收入差。</p>
+<h3 id="exp10">2.4　Exp-10 · 活跃度能帮助识别反转吗？</h3>
+<p>固定发券前特征、训练样本、优化预算和测试窗口。仅在训练时提供发券后的活跃度标签。对比各模型预测的分组短长期效应与独立实验估计，并比较同一预算下的长期总账增量。</p>
+<div class="tbl" id="models" tabindex="0" role="region" aria-label="五组模型对照"><table><thead><tr><th>模型</th><th>收入监督</th><th>活跃度监督</th><th>比较目的</th></tr></thead><tbody>
+<tr><td>M1</td><td>短期总收入</td><td>无</td><td>短期基线</td></tr>
+<tr><td>M2</td><td>长期总收入</td><td>无</td><td>检验延长标签窗口的价值</td></tr>
+<tr><td>M3</td><td>多窗口总收入</td><td>无</td><td>检验联合学习不同时间窗口的价值</td></tr>
+<tr><td>M4</td><td>多窗口广告、会员分项收入</td><td>无</td><td>检验拆分收入渠道的价值</td></tr>
+<tr><td>M5</td><td>多窗口广告、会员分项收入</td><td>有</td><td>检验活跃度监督的额外价值</td></tr>
+</tbody></table></div>
+<p class="call"><b>重点比较 M5 和 M4。</b> 如果加入活跃度监督后策略收益提高，说明它在本次实验中有助于决策。要判断活跃度是否导致收益反转，还需单独检验<a href="#identify">中介效应的识别条件</a>。</p>
+</section>
+<section id="check"><h2>三、实验前的数据核查</h2>
 <div class="checktop"><span id="count" aria-live="polite">已核查 0 / 7</span><small id="save">勾选状态仅保存在当前浏览器</small></div>
 <div class="checks">
 <label><input type="checkbox">能否通过用户 ID 跨天追踪同一用户？</label>
